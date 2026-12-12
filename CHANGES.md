@@ -1,6 +1,14 @@
 # FreeShape revisions
 
 
+## Unreleased
+
+- **Sketch: the snap mark says what it is** — the dot at the cursor was the same whatever it had snapped to.
+  It now has a mark round it: a square at the end of a line or arc (or a corner of the face), a circle at a
+  centre, a triangle at a midpoint, a diamond at a circle's quadrant, a cross where two curves meet, an
+  hourglass somewhere along a curve or an edge, a circle under a line for a tangent, and a circle with four
+  ticks at the origin or a point on its own. No labels.
+
 ## 3.2.0
 
 **FreeShape 3.2: frames, and the community's first big round.** Structural frames after Onshape's (members along

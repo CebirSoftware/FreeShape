@@ -366,3 +366,40 @@ def test_snap_preview_keeps_native_marker_and_dashed_guides_without_labels(monke
     s.draw_overlay(VP, painter)
     painter.drawText.assert_not_called()
     painter.drawRoundedRect.assert_not_called()
+
+
+def test_the_mark_round_the_cursor_says_what_it_is_snapped_to():
+    from unittest.mock import Mock
+
+    sk = Sketch()
+    a, b, c, d = [sk.add_point(*q) for q in [(10, 10), (30, 30), (10, 30), (30, 10)]]
+    sk.add_line(a, b), sk.add_line(c, d)
+    sk.add_line(sk.add_point(40, 40), sk.add_point(40, 60))
+    centre = sk.add_point(60, 20)
+    sk.add_circle(centre, 10)
+    alone = sk.add_point(90, 40)
+    s = _sketcher(sk)
+    s.set_tool("point")
+    seen = {}
+    for q, kind in [([10, 10], "end"), ([60, 20], "centre"), ([40, 50], "mid"), ([70, 20], "quadrant"),
+                    ([20, 20], "intersection"), ([26, 26], "on"), ([90, 40], "node"), ([0, 0], "node"),
+                    ([120, 80], None)]:
+        s.mouse_move(VP, *_at(s, q, 1, 1), _Ev())
+        assert s.snap_kind() == kind, (q, s.snap_info)
+        painter = Mock()
+        s._draw_snap_mark(VP, painter)
+        x, y = s.scr(VP, s.cursor_uv)
+        calls = [(name, [(round(v.x() - x), round(v.y() - y)) for v in args[0].toList()] if name == "drawPolygon"
+                  else len(args)) for name, args, _kw in painter.method_calls if name.startswith("draw")]
+        assert bool(calls) == (kind is not None)
+        assert not painter.drawText.called                       # a mark, never a label
+        if kind is not None:
+            assert seen.setdefault(kind, calls) == calls         # one mark per kind,
+    assert len({str(v) for v in seen.values()}) == len(seen) == 7    # each of them its own shape
+    assert alone in sk.points
+
+    s.set_tool("select")                                         # nothing is being placed: no mark
+    s.snap_info = ("point", a)
+    painter = Mock()
+    s._draw_snap_mark(VP, painter)
+    assert not painter.method_calls
