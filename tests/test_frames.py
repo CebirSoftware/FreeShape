@@ -80,6 +80,25 @@ def test_cold_formed_sections_are_a_bent_strip(family, size, straight, bends):
         FR.entry_faces(PL.custom_entry("cold_c", dict(c_w=60, c_h=30, c_t=2.5, c_lip=18, c_r=3)))
 
 
+@pytest.mark.parametrize("dims", [None, dict(h=250, b=75, c=22, s=60, e=18, t=2.5, r=4),
+                                  dict(h=150, b=50, c=15, s=35, e=10, t=1.5, r=0)])
+def test_the_sigma_section_is_a_bent_strip_with_45_degree_folds(dims):
+    """Σ: a lipped channel whose web's middle is set in by two 45° folds. Its area is the thickness times the
+    strip's middle line: straight runs, quarter bends at the flanges and lips, eighth bends at the folds."""
+    fam = PL.families()["cold_sigma"]
+    entry = PL.entry("cold_sigma", fam["default"]) if dims is None else PL._entry(fam, "x", dims, "")
+    h, b, c, s, e, t, r = (entry["dims"][k] for k in "hbcsetr")
+    k, rm = math.sqrt(2) - 1, r + t / 2
+    line = (2 * (c - t / 2) + 2 * (b - t) + 2 * (s - t / 2 - t * k / 2) + 2 * e * math.sqrt(2)
+            + (h - 2 * s + t * k - 2 * e))
+    line += 4 * rm * (math.pi / 2 - 2) + 4 * rm * (math.pi / 4 - 2 * k)       # (a bend in place of its corner)
+    faces = FR.entry_faces(entry)
+    assert len(faces) == 1 and K.face_info(faces[0])["area"] == pytest.approx(t * line, rel=1e-6)
+    assert not fam.get("custom")                         # (no boxes for the folds: sizes are rows of the table)
+    with pytest.raises(Exception, match="bends and thickness don't fit"):       # (folds that run into each other)
+        FR.entry_faces(PL._entry(fam, "x", dict(h=100, b=50, c=15, s=45, e=15, t=2, r=2), ""))
+
+
 def test_every_library_size_builds():
     for fam in PL.families().values():
         assert fam["default"] in fam["sizes"]

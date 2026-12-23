@@ -44,9 +44,11 @@
   IPE (to 600), HEA / HEB (to 400), HEM, UPN and UPE (to 300): 20 families and 254 sizes, their areas checked
   against the published tables.
 - **Cold-formed sections** — the library has the drawings of a channel (U), a lipped channel (C), a lipped zed
-  (Z) and a hat (omega): one thickness, bent with an inside radius. They come with one size each, as a start —
+  (Z), a hat (omega) and a sigma (Σ: a lipped channel whose web's middle is set in by two 45° folds): one
+  thickness, bent with an inside radius. They come with one size each, as a start —
   the sizes are a maker's, so add your own rows in the Profile library window or from a spreadsheet, or use
-  *Custom…*, which has a *Lip length* box for the lips and the hat's brims.
+  *Custom…*, which has a *Lip length* box for the lips and the hat's brims (the sigma has no *Custom…*: its
+  folds have no boxes, so its sizes are rows of the table).
 - **Frame: the angle on loops and faces, and a reference along the path** — one reference direction can't be the
   same thing to every side of a closed loop or a face's outline (up is out of the loop at the top and into it at
   the bottom), so the members stood differently and their miters didn't meet. There the members now stand as

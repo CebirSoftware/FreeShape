@@ -20,7 +20,7 @@ def test_the_built_in_library_lists_the_standard_families_in_order():
     fams = PL.families()
     assert list(fams) == ["shs", "rhs", "chs", "angle", "angle_unequal", "t_section", "upn", "upe", "uap", "ipn",
                           "ipe", "ipea", "ipeo", "heaa", "hea", "heb", "hem", "cold_u", "cold_c", "cold_z",
-                          "cold_omega", "flat", "square", "round"]
+                          "cold_omega", "cold_sigma", "flat", "square", "round"]
     shs = fams["shs"]
     assert shs["label"] == "Square tube (SHS)" and shs["short"] == "SHS" and shs["standard"] == "EN 10219"
     assert shs["shape"] == "sketch" and shs["default"] == "40x40x3"
@@ -30,8 +30,9 @@ def test_the_built_in_library_lists_the_standard_families_in_order():
         # every one is a sketch whose dimensions follow the family's variables, with a word for each column
         assert fam["shape"] == "sketch" and fam["default"] in fam["sizes"]
         used = {n for c in fam["sketch"]["constraints"] for n in PL_vars(c.get("expr") or "")}
-        assert used == set(fam["dims"]) == set(fam["labels"]) == set(fam["custom"]), fam["id"]
-        assert fam["regions"] and fam["limits"] and fam["custom_name"]
+        assert used == set(fam["dims"]) == set(fam["labels"]), fam["id"]
+        assert fam["custom"] == {} or set(fam["custom"]) == used, fam["id"]       # (the sigma's folds have no boxes)
+        assert fam["regions"] and fam["limits"] and bool(fam["custom_name"]) == bool(fam["custom"])
 
 
 def PL_vars(expr):
@@ -44,7 +45,7 @@ def test_the_built_in_sketches_are_the_ones_the_script_draws():
     import make_profile_sketches as M
     for fam in PL.builtin().values():
         got = M.drawn(fam["id"], list(fam["dims"]), fam["sizes"][fam["default"]])
-        assert got["regions"] == fam["regions"] and got["limits"] == fam["limits"] and got["custom"] == fam["custom"]
+        assert got["regions"] == fam["regions"] and got["limits"] == fam["limits"] and got.get("custom", {}) == fam["custom"]
         assert [c.get("expr") for c in got["sketch"]["constraints"]] \
             == [c.get("expr") for c in fam["sketch"]["constraints"]]
 

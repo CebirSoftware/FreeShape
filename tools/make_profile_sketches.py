@@ -72,8 +72,9 @@ class Drawing:
         self.curves.append(self.s.add_arc(self.point(*centre), self.point(*a), self.point(*b)))
 
     def outline(self, corners, radii=None):
-        """A closed outline of horizontal and vertical lines through `corners` ((ex, ey) pairs), each corner
-        rounded with its radius in `radii` (an expression, or None). Returns the ids of its curves."""
+        """A closed outline of lines through `corners` ((ex, ey) pairs), each corner rounded with its radius in
+        `radii` (an expression, or None). Lines are horizontal and vertical, or slanted (see slant_corner) as they
+        are drawn. Returns the ids of its curves."""
         first, n = len(self.curves), len(corners)
         radii = radii or [None] * n
         ends = []                                        # per corner: (where its line in arrives, … leaves)
@@ -83,6 +84,10 @@ class Drawing:
                 ends.append(((ex, ey), (ex, ey)))
                 continue
             x, y = self.xy((ex, ey))
+            if any(min(abs(qx - x), abs(qy - y)) > 1e-9 for qx, qy in (self.xy(corners[i - 1]),
+                                                                        self.xy(corners[(i + 1) % n]))):
+                ends.append(self.slant_corner((ex, ey), corners[i - 1], corners[(i + 1) % n], r))
+                continue
             cuts = []
             for j in (i - 1, (i + 1) % n):               # towards the corner before, and the one after
                 qx, qy = self.xy(corners[j])
@@ -97,6 +102,29 @@ class Drawing:
         for i in range(n):
             self.line(ends[i][1], ends[(i + 1) % n][0])
         return self.curves[first:]
+
+    def slant_corner(self, corner, before, after, r):
+        """A corner of an outline with a slanted line, rounded with the radius r: its arc, and (where the line from
+        `before` arrives, where the one to `after` leaves). The lines' directions are taken as they are drawn, and
+        stay so at every size (a 45° fold stays 45°): the arc meets each line r / tan(half the corner's angle) from
+        the corner, and its centre is on the corner's bisector."""
+        x, y = self.xy(corner)
+        u = []
+        for q in (before, after):
+            qx, qy = self.xy(q)
+            k = math.hypot(qx - x, qy - y)
+            u.append(((qx - x) / k, (qy - y) / k))
+        half = math.acos(max(-1.0, min(1.0, u[0][0] * u[1][0] + u[0][1] * u[1][1]))) / 2
+        bx, by = u[0][0] + u[1][0], u[0][1] + u[1][1]
+        kb = math.hypot(bx, by)
+
+        def at(cx, cy):                                  # the corner moved by (cx, cy) times r
+            return tuple(e if abs(c) < 1e-12 else f"({e}) {'+' if c > 0 else '-'} {abs(c):.15g}*({r})"
+                         for e, c in zip(corner, (cx, cy)))
+        reach = 1 / math.tan(half)
+        a, b = at(u[0][0] * reach, u[0][1] * reach), at(u[1][0] * reach, u[1][1] * reach)
+        self.arc(at(bx / kb / math.sin(half), by / kb / math.sin(half)), a, b)
+        return a, b
 
     def circle(self, radius):
         """A circle about the origin, as two half circles between points (so its size is just where they are)."""
@@ -328,6 +356,26 @@ def omega(d):
                 lambda r: [f"#b - 2*#t - 2*({r})", f"#h - 2*#t - 2*({r})", f"#f - ({r})"])
 
 
+FOLD = "(sqrt(2) - 1)"                                # tan 22.5°: where a 45° fold's faces meet, per thickness
+
+
+def sigma(d):
+    """Σ, opening towards +X: a lipped channel whose web has its middle set in (e) by two 45° folds, after a
+    straight part (s, over the outside) at each flange."""
+    k = FOLD
+    lo, hi = (f"#s - #t*{k}", f"#s + #e - #t*{k}"), (f"#h - #s + #t*{k}", f"#h - #s - #e + #t*{k}")
+    pts = [("0", "0"), ("#b", "0"), ("#b", "#c"), ("#b - #t", "#c"), ("#b - #t", "#t"), ("#t", "#t"),
+           ("#t", lo[0]), ("#e + #t", lo[1]), ("#e + #t", hi[1]), ("#t", hi[0]),
+           ("#t", "#h - #t"), ("#b - #t", "#h - #t"), ("#b - #t", "#h - #c"), ("#b", "#h - #c"), ("#b", "#h"),
+           ("0", "#h"), ("0", "#h - #s"), ("#e", "#h - #s - #e"), ("#e", "#s + #e"), ("0", "#s")]
+    turns = ["out", "out", None, None, "in", "in", "in", "out", "out", "in",
+             "in", "in", None, None, "out", "out", "out", "in", "in", "out"]
+    return bent(d, pts, turns, "#b/2", "#h/2",
+                lambda r: [f"#b - 2*#t - 2*({r})", f"#c - #t - ({r})", "#h - 2*#c",
+                           f"#s - (1 + {k})*(#t + ({r}))", f"#e*sqrt(2) - {k}*(2*({r}) + #t)",
+                           f"#h - 2*#s - 2*#e - 2*{k}*({r})", "#b - 2*#t - #e"])
+
+
 def flat_bar(d):
     return d.outline(rect("#w", "#h")), [("#w", POSITIVE), ("#h", POSITIVE)]
 
@@ -366,6 +414,10 @@ SHAPES.update(
             dict(COLD, b="flange width (over the outside)", c="lip length (over the outside)")),
     cold_omega=(omega, dict(h="c_h", b="c_w", f="c_lip", t="c_t", r="c_r"), "{b}x{h}x{f}x{t}",
                 dict(COLD, b="crown width (over the outside)", f="brim width (from the web's outside)")),
+    # (no custom size: the Frame dialog has no boxes for the web's folds; sizes are rows of the table)
+    cold_sigma=(sigma, {}, "", dict(COLD, c="lip length (over the outside)",
+                                    s="straight web at each flange (over the outside)",
+                                    e="how far the web's middle is set in (over the outside)")),
 )
 SHAPES["angle_unequal"] = SHAPES["angle"]
 SHAPES["ipn"] = (taper_beam, dict(h="c_h", b="c_w", tw="c_t", tf="c_tf", r="c_r", r2=0, slope=0), "{h}x{b}x{tw}x{tf}",
@@ -387,12 +439,14 @@ for _fid in ("ipe", "hea", "heb", "hem", "ipea", "ipeo", "heaa"):
 def drawn(fid, dims, at):
     """What the family `fid` gets from here, drawn at the sizes `at`: sketch, regions, limits, custom, labels."""
     draw, custom, name, labels = SHAPES[fid]
-    assert set(custom) == set(dims) == set(labels), (fid, dims)
+    assert (not custom or set(custom) == set(dims)) and set(dims) == set(labels), (fid, dims)
     d = Drawing(at)
     outer, limits = draw(d)
     assert d.s.solve(), fid
-    return dict(sketch=d.s.to_dict(), regions=[sorted(outer)], limits=[list(pair) for pair in limits],
-                custom=custom, custom_name=name, labels=labels)
+    out = dict(sketch=d.s.to_dict(), regions=[sorted(outer)], limits=[list(pair) for pair in limits])
+    if custom:                                           # (none: no Custom… for the family, as a library writes it)
+        out.update(custom=custom, custom_name=name)
+    return dict(out, labels=labels)
 
 
 def tube_radius(t):

@@ -4956,6 +4956,10 @@ Outline: the section as it is now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cold-formed sigma (Σ)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Flat bar</source>
         <translation>扁钢</translation>
     </message>
