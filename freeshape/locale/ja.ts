@@ -2916,6 +2916,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cold-formed sigma (Σ)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Flat bar</source>
         <translation>平鋼</translation>
     </message>
