@@ -410,6 +410,10 @@
         <translation>Mostra regioni di schizzo</translation>
     </message>
     <message>
+        <source>Custom…</source>
+        <translation>Personalizzato…</translation>
+    </message>
+    <message>
         <source>Group {i} — trimmed by the groups before it</source>
         <translation>Gruppo {i} — tagliato dai gruppi precedenti</translation>
     </message>
@@ -4866,6 +4870,102 @@ Outline: the section as it is now.</source>
     <message>
         <source>Frames</source>
         <translation>Telai</translation>
+    </message>
+    <message>
+        <source>Square tube (SHS)</source>
+        <translation>Tubo quadro (SHS)</translation>
+    </message>
+    <message>
+        <source>Rectangular tube (RHS)</source>
+        <translation>Tubo rettangolare (RHS)</translation>
+    </message>
+    <message>
+        <source>Round tube (CHS)</source>
+        <translation>Tubo tondo (CHS)</translation>
+    </message>
+    <message>
+        <source>Equal angle (L)</source>
+        <translation>Angolare a lati uguali (L)</translation>
+    </message>
+    <message>
+        <source>Unequal angle (L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>T-section (T)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UPN)</source>
+        <translation>Profilo a U (UPN)</translation>
+    </message>
+    <message>
+        <source>Channel (UPE)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UAP)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, tapered flanges (IPN)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam (IPE)</source>
+        <translation>Trave a I (IPE)</translation>
+    </message>
+    <message>
+        <source>I-beam, light (IPE A)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, heavy (IPE O)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HE AA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEA)</source>
+        <translation>Trave ad ali larghe (HEA)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEB)</source>
+        <translation>Trave ad ali larghe (HEB)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEM)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed channel (U)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped channel (C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped zed (Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed hat (omega)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flat bar</source>
+        <translation>Piatto</translation>
+    </message>
+    <message>
+        <source>Square bar</source>
+        <translation>Barra quadra</translation>
+    </message>
+    <message>
+        <source>Round bar</source>
+        <translation>Barra tonda</translation>
     </message>
     <message>
         <source>A curve&apos;s end can&apos;t be deleted on its own — to remove a constraint, select its badge (hover the point to see them); to delete the curve, select the curve</source>

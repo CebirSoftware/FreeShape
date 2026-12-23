@@ -2832,6 +2832,102 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Square tube (SHS)</source>
+        <translation>角形鋼管 (SHS)</translation>
+    </message>
+    <message>
+        <source>Rectangular tube (RHS)</source>
+        <translation>長方形鋼管 (RHS)</translation>
+    </message>
+    <message>
+        <source>Round tube (CHS)</source>
+        <translation>円形鋼管 (CHS)</translation>
+    </message>
+    <message>
+        <source>Equal angle (L)</source>
+        <translation>等辺山形鋼 (L)</translation>
+    </message>
+    <message>
+        <source>Unequal angle (L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>T-section (T)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UPN)</source>
+        <translation>溝形鋼 (UPN)</translation>
+    </message>
+    <message>
+        <source>Channel (UPE)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UAP)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, tapered flanges (IPN)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam (IPE)</source>
+        <translation>I 形鋼 (IPE)</translation>
+    </message>
+    <message>
+        <source>I-beam, light (IPE A)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, heavy (IPE O)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HE AA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEA)</source>
+        <translation>H 形鋼 (HEA)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEB)</source>
+        <translation>H 形鋼 (HEB)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEM)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed channel (U)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped channel (C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped zed (Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed hat (omega)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flat bar</source>
+        <translation>平鋼</translation>
+    </message>
+    <message>
+        <source>Square bar</source>
+        <translation>角鋼</translation>
+    </message>
+    <message>
+        <source>Round bar</source>
+        <translation>丸鋼</translation>
+    </message>
+    <message>
         <source>Size of the sketch circles</source>
         <translation>スケッチの円のサイズ</translation>
     </message>
@@ -4224,6 +4320,10 @@
     <message>
         <source>Show sketch regions</source>
         <translation>スケッチ領域を表示</translation>
+    </message>
+    <message>
+        <source>Custom…</source>
+        <translation>カスタム…</translation>
     </message>
     <message>
         <source>Group {i} — trimmed by the groups before it</source>

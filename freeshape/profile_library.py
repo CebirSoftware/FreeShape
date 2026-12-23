@@ -37,6 +37,8 @@ import math
 import os
 import re
 
+from .i18n import tr
+
 BUILTIN = os.path.join(os.path.dirname(__file__), "assets", "profiles.json")
 
 
@@ -424,6 +426,13 @@ def families():
     out = {fid: own.get(fid, fam) for fid, fam in builtin().items()}
     out.update({fid: fam for fid, fam in own.items() if fid not in out})
     return out
+
+
+def shown_label(fam) -> str:
+    """The family's name as the Frame dialog lists it: a built-in family's in the interface's language, one of yours
+    (or a built-in one you renamed) as it is written."""
+    own = builtin().get(fam["id"])
+    return tr(fam["label"]) if own is not None and own["label"] == fam["label"] else fam["label"]
 
 
 def entry(family, size):

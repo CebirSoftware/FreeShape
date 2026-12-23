@@ -51,7 +51,7 @@ def schemas(num, choice, check, flip, sel, segments):
         return visible
 
     def families(dlg):
-        out = [(k, v["label"]) for k, v in PL.families().items()]
+        out = [(k, PL.shown_label(v)) for k, v in PL.families().items()]
         kept = FR.kept_entry(dlg.feature["params"])       # (its own copy of a family the library no longer has)
         if kept is not None and kept["family"] not in PL.families():
             out.append((kept["family"], kept.get("label") or kept["family"]))
@@ -64,7 +64,7 @@ def schemas(num, choice, check, flip, sel, segments):
         kept = FR.kept_entry(p)                           # (… or of a size it no longer has)
         if kept is not None and kept["name"] not in names:
             names.append(kept["name"])
-        return [(name, name) for name in names] + ([("custom", "Custom…")] if fam and fam.get("custom") else [])
+        return [(name, name) for name in names] + ([("custom", tr("Custom…"))] if fam and fam.get("custom") else [])
 
     def kept_note(p):
         state, kept = FR.entry_state(p), FR.kept_entry(p)
