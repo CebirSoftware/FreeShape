@@ -184,6 +184,10 @@
         <translation>Блокировка: только добавлять</translation>
     </message>
     <message>
+        <source>Remove lost picks</source>
+        <translation>Убрать потерянные выборы</translation>
+    </message>
+    <message>
         <source>{label} — its reference could not be found. Click × to remove it</source>
         <translation>{label} — опора не найдена. Нажмите ×, чтобы убрать</translation>
     </message>
@@ -940,6 +944,10 @@
     <message>
         <source>Highlight boundary edges</source>
         <translation>Выделять граничные рёбра</translation>
+    </message>
+    <message>
+        <source>Show seam edges</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Perspective view</source>
@@ -4843,6 +4851,30 @@
         <translation>Каркасы</translation>
     </message>
     <message>
+        <source>A curve&apos;s end can&apos;t be deleted on its own — to remove a constraint, select its badge (hover the point to see them); to delete the curve, select the curve</source>
+        <translation>Конец кривой нельзя удалить отдельно — чтобы убрать ограничение, выберите его значок (наведите на точку, чтобы их увидеть); чтобы удалить кривую, выберите кривую</translation>
+    </message>
+    <message>
+        <source>a part</source>
+        <translation>детали</translation>
+    </message>
+    <message>
+        <source>Where {part} crosses the sketch — it moves with it</source>
+        <translation>Где {part} пересекает эскиз — движется вместе с ней</translation>
+    </message>
+    <message>
+        <source>Where a face of {part} crosses the sketch — it moves with that face</source>
+        <translation>Где грань {part} пересекает эскиз — движется вместе с этой гранью</translation>
+    </message>
+    <message>
+        <source>Projected from an edge of {part} — it moves with that edge</source>
+        <translation>Спроецировано с ребра {part} — движется вместе с этим ребром</translation>
+    </message>
+    <message>
+        <source>Already held in place: the sketch&apos;s constraints and dimensions fix it, so Fix adds nothing</source>
+        <translation>Уже закреплено: ограничения и размеры эскиза задают его положение, поэтому Фиксация ничего не добавляет</translation>
+    </message>
+    <message>
         <source>Added as a driven (reference) dimension: the sketch already sets this size. Right-click it to make it driving</source>
         <translation>Добавлен как справочный размер: эскиз уже задаёт эту величину. Щёлкните правой кнопкой, чтобы сделать его управляющим</translation>
     </message>
@@ -4853,14 +4885,6 @@
     <message>
         <source>A driven (reference) dimension only shows the size. Right-click it to make it driving</source>
         <translation>Справочный размер только показывает величину. Щёлкните правой кнопкой, чтобы сделать его управляющим</translation>
-    </message>
-    <message>
-        <source>Projected: follows the part edge it came from</source>
-        <translation>Спроецировано: следует за ребром детали, из которого получено</translation>
-    </message>
-    <message>
-        <source>Intersected: follows the face it came from</source>
-        <translation>Пересечение: следует за гранью, из которой получено</translation>
     </message>
 </context>
 </TS>

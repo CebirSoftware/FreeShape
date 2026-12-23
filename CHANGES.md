@@ -51,6 +51,126 @@
   each of them from that; the reference only switches the angle on. On an open path, a member that runs along
   the reference can't face it and stood by another rule than its neighbours (an I-beam upright next to one on
   its side): it now takes the reference from the member round the corner, turned with the path.
+- **Clicking in big models is quick again** (#181): in a model of more than about 400 features, every click on a face
+  or edge froze the window, from several seconds to over a minute. To mark the feature that made what you picked,
+  FreeShape rebuilt the model around every feature. Now it reads what each feature did from the model it already has.
+  The feature that gets marked is the same. Thanks to appositeit for the fix.
+- **A selection box round a detailed part no longer stalls** (#182): FreeShape worked out a reference for every face,
+  edge and corner in the box, only to find that such a mix has no single measurement. Now it checks that first. What
+  the corner bar shows is the same. Thanks to appositeit for the fix.
+
+## 3.4.0
+
+**FreeShape 3.4: in your browser, and sketches that behave.** FreeShape Online (beta) runs in a web browser with
+nothing to install; drag to roll the view; long feature dialogs scroll; seam edges can be shown; plugin settings fold
+away in groups; and many sketch and geometry fixes. Thanks to otaolafranc, Tanops, thomaaz81 and JanYorrick95 for the
+reports and ideas.
+
+- **FreeShape Online (beta)** — the program in a web browser, at <https://freeshape.github.io/>: nothing to install, no
+  account. It runs completely on your own computer, not on a server: files are opened from and saved to your PC like
+  normal, and never uploaded. For Chrome, Edge and Firefox. The desktop program is still the main one: it starts faster, works offline and has simulation, which the online version doesn't have yet.
+- **Five geometry cases put right** (#179), all found by Tanops, with thanks:
+  - *Up to next* and *Up to part* where the part covers only some of the profile went round it and on for a long
+    way. Now it's an error that says so. The same goes for the other *Up to* ends, revolves and surfaces.
+  - A pattern or mirror of a pocket together with a boss standing in it left the boss out of the copies. Features are
+    now repeated in the order they were made.
+  - *Move face* right through a part left an empty part in the list. Now it's an error, and the part stays as it was.
+  - A fillet on as many inside corners as outside ones was refused with "The fillet didn't change the part".
+  - An extrude with a depth of almost nothing, or a revolve of 0°, gave a raw OpenCascade message. Now they say what's
+    wrong.
+- **Show seam edges** (#119): a new option under View ▸ Display (and in the view cube's menu and Graphics
+  preferences) draws the seam edges, the line where a cylinder, cone, sphere or torus closes on itself. OpenCascade
+  needs them, but they aren't real edges, so FreeShape leaves them out. With the option on you can see where
+  they are, for example before meshing for a simulation. They still can't be selected, and the option is
+  remembered. Thanks to otaolafranc for the suggestion.
+- **Roll the view by dragging** (#178): **Shift+right-drag** turns the view about the middle of the screen, and the
+  model follows the mouse round it, as dragging outside the circle does in Inventor and Abaqus. A small marker
+  shows the centre while it turns. Before, the only way to roll the view was the view cube's curved arrows, 90° at
+  a time. It works in every mouse style: Shift+right-drag, or Shift+middle-drag in the CAD and OpenSCAD styles,
+  whose Shift+right-drag already did something. Thanks to JanYorrick95 for the idea.
+- **Fix adds only what isn't held already** (#175): fixing a circle that had a diameter also gave it a radius,
+  and Fix on something already fully defined still added a fix and a radius, with no warning. Now Fix adds a fix
+  or a radius only where it holds something more: a circle with a diameter just has its centre fixed. When
+  nothing would be added, it says the sketch already holds it in place and adds nothing. Thanks to otaolafranc for
+  spotting it.
+- **Deleting a projected corner deletes only that one** (#173): parts' corners projected into a sketch are points
+  on their own, and deleting one of them, or any curve, also deleted every other such point in the sketch. Now
+  only what was deleted goes, with the points of deleted curves that nothing else uses. Thanks to otaolafranc for
+  spotting it.
+- **No extra region around a sketch on a tilted plane** (#174): a sketch on a plane at an angle, such as a 3-point
+  plane, could show a large square region around its curves, which could be selected and used like any other.
+  It was the area outside all the curves, which isn't a region. Thanks to otaolafranc for spotting it.
+- **A point's badges can be reached** (#168): hovering a sketch point shows its Coincident, Point-on and join badges,
+  but moving the mouse from the point to one of them crossed the point's curve on the way, so the badges vanished
+  and the curve lit up instead. Now they stay while the mouse is between the point and its badges, and the curve
+  doesn't light up there. Thanks to otaolafranc for spotting it.
+- **Collapsible groups for plugin settings** (#166): a plugin feature with many settings can put them in groups
+  with `api.group(label, fields, collapsed=False)`. Click a group's heading to fold its settings away or bring
+  them back, so a long dialog stays short. A group can start folded, and the dialog remembers how each was left.
+  A folded group's values still count, and a selection box folded away stops taking clicks. The plugin API is now
+  version 3 (see PLUGINS.md). Thanks to thomaaz81 for the idea.
+- **Small follow-ups in sketches and selection boxes** (#111, #123, #161, #169):
+  - Hovering a constraint's badge now lights up its points as clearly as its curves: a Midpoint's point, for
+    example.
+  - A curve fixed with the Fix tool has one badge on the curve, not one on each end. Deleting it frees the curve.
+  - Hovering a projected or intersected badge says where it comes from, such as "Projected from an edge of
+    Part 1 (Extrude 1)", and lights up that edge or face in the model.
+  - Right-click a selection box for **Remove lost picks**, which takes out every pick whose reference has gone, in
+    one go. A lost pick's row stays red when it's selected.
+
+  Thanks to otaolafranc for these.
+- **Tall feature dialogs scroll, and picks fade while previewing** (#166):
+  - A feature dialog taller than the view, such as a plugin feature with twenty settings on a laptop screen,
+    couldn't be seen to the bottom. Now its settings scroll, and the title, ✓ / ✕, message and Preview slider stay
+    in place. It fits itself again when the window is resized, and dialogs that fit don't scroll.
+  - A feature's picked faces now fade as its Preview slider goes towards After (solid at Before, half by
+    default, little more than an outline at After), so what the feature makes can be seen through them. Their
+    edges stay drawn in full.
+
+  Thanks to thomaaz81 for asking.
+- **Sketch fixes** (#141, #167, #168, #170):
+  - **Tangent** between a line and a circle did nothing when the circle was picked first. It works either way now,
+    and sketches saved with one like that are put right when opened.
+  - **Equal, Parallel, Perpendicular, Concentric and Tangent** change the second pick to suit the first, as in
+    Onshape: two circles of R5 and R10 made equal both become R5, not R7.83.
+  - **Delete on a curve's end or centre point** no longer deletes the curve. As in Onshape, it does nothing to the
+    point, and says so. Hover the point to see its badges, including Coincident ones and, where curves meet, the
+    join itself. Select a badge and press Delete to remove just that constraint; deleting the join pulls the lines
+    apart, so lines drawn joined can be separated again. To delete the curve, select the curve.
+
+  Thanks to Tanops and otaolafranc for reporting these.
+- **Projected and intersected curves use the Use and Intersect icons** (#160) — their badge in a sketch is now the
+  icon of the tool that made them, so there is one icon for each, and your own `use.png` / `use_intersect.png` from
+  the icons folder are the badge too. Save the built-in icons no longer writes a separate `projected.png` and
+  `intersected.png`. Thanks to otaolafranc for spotting it.
+
+## 3.3.0
+
+**FreeShape 3.3: seven languages, and sketches that keep up with the model.** The interface in German, Spanish,
+French, Italian, Japanese, Russian and Simplified Chinese; projected and intersected edges that follow their part;
+driven dimensions, angles measured in the corner they're placed in, and copy and paste inside a sketch; better
+picking where parts touch; Shift+Enter for another of the same feature; and many fillet, shell, draft and mirror
+cases that failed quietly now work or say why. Thanks to Tanops, otaolafranc and asa4321 for the reports and files.
+
+- **Seven more languages** (#148) — View ▸ Language chooses the language FreeShape starts in: German, Spanish, French,
+  Italian, Japanese, Russian or Simplified Chinese, as well as English. Translated so far: the menus, home screen,
+  side panels, tool search, every toolbar, all the feature dialogs, the S menu and Customize toolbar. Messages and the
+  Assembly, Drawing and Simulation panels are still in English. Every language says "(unchecked)" until a native
+  speaker has been through it: corrections are very welcome, see [docs/TRANSLATING.md](docs/TRANSLATING.md). Thanks to
+  asa4321 for asking and offering to check the Japanese, and to mirivlad, whose PR #58 showed the way.
+- **Long labels in dialogs are no longer cut off** — they wrap, and a dialog opens wider when a tick box needs it
+  ("Tangent propagation…" in Fillet and Chamfer, "Keep orientation…" in Curve pattern).
+- **A sketch point dragged onto a yellow guide stays there** (#151) — let go of a point or a circle's centre on a
+  horizontal or vertical guide and the Horizontal / Vertical constraint is added, as it already was for a point being
+  drawn; before, the guide showed but nothing was added. Nothing is added where the sketch's constraints already keep
+  it level, or don't allow it, and Shift drags without guides. The dot also stays on a point its constraints hold,
+  rather than following the mouse and jumping back when let go. Thanks to otaolafranc for reporting it.
+- **Clearer constraint badges in sketches** (#160, #161, #162):
+  - Hovering a constraint's badge lights up the curves and points it applies to, as in Onshape.
+  - A projected or intersected curve has one badge, on the curve, rather than one on each fixed end. Deleting
+    that badge removes the whole link.
+  - Badges are drawn with the constraint's icon, the same as its tool in the toolbar, instead of a letter. Your
+    own icons from the icons folder are used there too.
 
 
 ## 3.2.0
