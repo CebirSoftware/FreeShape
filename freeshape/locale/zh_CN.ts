@@ -438,6 +438,47 @@
         <translation>覆盖 {i}: 框架</translation>
     </message>
     <message>
+        <source>Save profile to library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your families of this kind, or the name of a new one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
+Outline: the section as it is now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: sizes from {variables}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline: the section as it is now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the section is called in the family: the Size in the Frame dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>{n} row</source>
         <translation>{n} 行</translation>
     </message>
@@ -1911,6 +1952,10 @@
         <translation>切割清单表 — 移动或隐藏列，复制表格或导出 CSV</translation>
     </message>
     <message>
+        <source>Profile library — the sections Frame offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
         <translation>钣金 — 由草图生成平板（厚度、折弯半径、K 因子）</translation>
     </message>
@@ -2425,6 +2470,14 @@
     <message>
         <source>Open the cut list table: move or hide columns, copy it or export CSV.</source>
         <translation>打开切割清单表: 移动或隐藏列、复制或导出 CSV。</translation>
+    </message>
+    <message>
+        <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Helix</source>
@@ -4571,52 +4624,8 @@
         <translation>草图轮廓</translation>
     </message>
     <message>
-        <source>Square tube (SHS)</source>
-        <translation>方管 (SHS)</translation>
-    </message>
-    <message>
-        <source>Rectangular tube (RHS)</source>
-        <translation>矩形管 (RHS)</translation>
-    </message>
-    <message>
-        <source>Round tube (CHS)</source>
-        <translation>圆管 (CHS)</translation>
-    </message>
-    <message>
-        <source>Equal angle (L)</source>
-        <translation>等边角钢 (L)</translation>
-    </message>
-    <message>
-        <source>Channel (UPN)</source>
-        <translation>槽钢 (UPN)</translation>
-    </message>
-    <message>
-        <source>I-beam (IPE)</source>
-        <translation>工字钢 (IPE)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEA)</source>
-        <translation>宽翼缘 H 型钢 (HEA)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEB)</source>
-        <translation>宽翼缘 H 型钢 (HEB)</translation>
-    </message>
-    <message>
-        <source>Flat bar</source>
-        <translation>扁钢</translation>
-    </message>
-    <message>
-        <source>Square bar</source>
-        <translation>方钢</translation>
-    </message>
-    <message>
-        <source>Round bar</source>
-        <translation>圆钢</translation>
-    </message>
-    <message>
-        <source>Custom…</source>
-        <translation>自定义…</translation>
+        <source>Use the library&apos;s sizes</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -4631,12 +4640,20 @@
         <translation>翼缘厚度</translation>
     </message>
     <message>
+        <source>Lip length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>角半径</translation>
     </message>
     <message>
         <source>Sketch profile (closed sketch region)</source>
         <translation>草图轮廓（闭合草图区域）</translation>
+    </message>
+    <message>
+        <source>Save to library…</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>

@@ -438,6 +438,47 @@
         <translation>Замена {i}: каркасы</translation>
     </message>
     <message>
+        <source>Save profile to library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your families of this kind, or the name of a new one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
+Outline: the section as it is now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: sizes from {variables}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline: the section as it is now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the section is called in the family: the Size in the Frame dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>{n} row</source>
         <translation>Строк: {n}</translation>
     </message>
@@ -1911,6 +1952,10 @@
         <translation>Таблица заготовок — переместить или скрыть столбцы, скопировать таблицу или экспортировать CSV</translation>
     </message>
     <message>
+        <source>Profile library — the sections Frame offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
         <translation>Листовой металл — плоский лист из эскиза (толщина, радиус гиба, K-фактор)</translation>
     </message>
@@ -2425,6 +2470,14 @@
     <message>
         <source>Open the cut list table: move or hide columns, copy it or export CSV.</source>
         <translation>Открыть таблицу заготовок: переместить или скрыть столбцы, скопировать или экспортировать в CSV.</translation>
+    </message>
+    <message>
+        <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Helix</source>
@@ -4571,52 +4624,8 @@
         <translation>Профиль из эскиза</translation>
     </message>
     <message>
-        <source>Square tube (SHS)</source>
-        <translation>Квадратная труба (SHS)</translation>
-    </message>
-    <message>
-        <source>Rectangular tube (RHS)</source>
-        <translation>Прямоугольная труба (RHS)</translation>
-    </message>
-    <message>
-        <source>Round tube (CHS)</source>
-        <translation>Круглая труба (CHS)</translation>
-    </message>
-    <message>
-        <source>Equal angle (L)</source>
-        <translation>Равнополочный уголок (L)</translation>
-    </message>
-    <message>
-        <source>Channel (UPN)</source>
-        <translation>Швеллер (UPN)</translation>
-    </message>
-    <message>
-        <source>I-beam (IPE)</source>
-        <translation>Двутавр (IPE)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEA)</source>
-        <translation>Широкополочный двутавр (HEA)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEB)</source>
-        <translation>Широкополочный двутавр (HEB)</translation>
-    </message>
-    <message>
-        <source>Flat bar</source>
-        <translation>Полоса</translation>
-    </message>
-    <message>
-        <source>Square bar</source>
-        <translation>Квадратный пруток</translation>
-    </message>
-    <message>
-        <source>Round bar</source>
-        <translation>Круглый пруток</translation>
-    </message>
-    <message>
-        <source>Custom…</source>
-        <translation>Свой…</translation>
+        <source>Use the library&apos;s sizes</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -4631,12 +4640,20 @@
         <translation>Толщина полки</translation>
     </message>
     <message>
+        <source>Lip length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Радиус угла</translation>
     </message>
     <message>
         <source>Sketch profile (closed sketch region)</source>
         <translation>Профиль из эскиза (замкнутая область)</translation>
+    </message>
+    <message>
+        <source>Save to library…</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>

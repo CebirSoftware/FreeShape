@@ -265,32 +265,33 @@ class SaveProfile(QDialog):
     def __init__(self, dialog):
         super().__init__(dialog)
         self.dialog, self.saved = dialog, None             # saved: (family id, size name) once it is in the library
-        self.setWindowTitle("Save profile to library")
+        self.setWindowTitle(tr("Save profile to library"))
         p = dialog.feature["params"]
         self.entry = FR.sketch_entry(dialog.base_state, p)
         lay = QVBoxLayout(self)
         form = QFormLayout()
         self.family = QComboBox()
         self.family.setEditable(True)
-        self.family.setToolTip("One of your families of this kind, or the name of a new one")
+        self.family.setToolTip(tr("One of your families of this kind, or the name of a new one"))
         self.kind = QComboBox()
-        self.kind.setToolTip("Parametric: the family keeps the sketch, and each size is a row of values for its "
-                             "variables — more sizes are added in the Profile library window.\n"
-                             "Outline: the section as it is now.")
+        self.kind.setToolTip(tr("Parametric: the family keeps the sketch, and each size is a row of values for its "
+                                "variables — more sizes are added in the Profile library window.\n"
+                                "Outline: the section as it is now."))
         par = self.entry["parametric"]
         if par:
-            self.kind.addItem("Parametric: sizes from " + ", ".join("#" + n for n in par["values"]), PL.SKETCH)
-        self.kind.addItem("Outline: the section as it is now", PL.CONTOUR)
+            self.kind.addItem(tr("Parametric: sizes from {variables}").format(
+                variables=", ".join("#" + n for n in par["values"])), PL.SKETCH)
+        self.kind.addItem(tr("Outline: the section as it is now"), PL.CONTOUR)
         self.kind.currentIndexChanged.connect(lambda _i: self._families())
         self._families()
         self.name = QLineEdit()
-        self.name.setToolTip("What the section is called in the family: the Size in the Frame dialog")
+        self.name.setToolTip(tr("What the section is called in the family: the Size in the Frame dialog"))
         sketch = dialog.main.doc.feature(FR.profile_sketch(p)) or {}
         self.name.setText(self.entry["description"] or sketch.get("name") or "")
         if par:
-            form.addRow("Keep as", self.kind)
-        form.addRow("Family", self.family)
-        form.addRow("Name", self.name)
+            form.addRow(tr("Keep as"), self.kind)
+        form.addRow(tr("Family"), self.family)
+        form.addRow(tr("Name"), self.name)
         lay.addLayout(form)
         self.note = QLabel("")
         self.note.setWordWrap(True)
@@ -298,7 +299,7 @@ class SaveProfile(QDialog):
         lay.addWidget(self.note)
         row = QHBoxLayout()
         row.addStretch(1)
-        ok, cancel = QPushButton("Save"), QPushButton("Cancel")
+        ok, cancel = QPushButton(tr("Save")), QPushButton(tr("Cancel"))
         ok.setDefault(True)
         ok.clicked.connect(self.accept)
         cancel.clicked.connect(self.reject)

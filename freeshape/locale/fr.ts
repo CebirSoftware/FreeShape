@@ -438,6 +438,47 @@
         <translation>Remplacement {i} : ossatures</translation>
     </message>
     <message>
+        <source>Save profile to library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your families of this kind, or the name of a new one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
+Outline: the section as it is now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: sizes from {variables}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline: the section as it is now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the section is called in the family: the Size in the Frame dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>{n} row</source>
         <translation>{n} ligne</translation>
     </message>
@@ -1911,6 +1952,10 @@
         <translation>Tableau de débit — déplacer ou masquer des colonnes, copier le tableau ou exporter en CSV</translation>
     </message>
     <message>
+        <source>Profile library — the sections Frame offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
         <translation>Tôlerie — une tôle plane à partir d’une esquisse (épaisseur, rayon de pliage, facteur K)</translation>
     </message>
@@ -2425,6 +2470,14 @@
     <message>
         <source>Open the cut list table: move or hide columns, copy it or export CSV.</source>
         <translation>Ouvrir le tableau de débit : déplacer ou masquer des colonnes, copier ou exporter en CSV.</translation>
+    </message>
+    <message>
+        <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Helix</source>
@@ -4571,52 +4624,8 @@
         <translation>Profil d’esquisse</translation>
     </message>
     <message>
-        <source>Square tube (SHS)</source>
-        <translation>Tube carré (SHS)</translation>
-    </message>
-    <message>
-        <source>Rectangular tube (RHS)</source>
-        <translation>Tube rectangulaire (RHS)</translation>
-    </message>
-    <message>
-        <source>Round tube (CHS)</source>
-        <translation>Tube rond (CHS)</translation>
-    </message>
-    <message>
-        <source>Equal angle (L)</source>
-        <translation>Cornière égale (L)</translation>
-    </message>
-    <message>
-        <source>Channel (UPN)</source>
-        <translation>Profilé en U (UPN)</translation>
-    </message>
-    <message>
-        <source>I-beam (IPE)</source>
-        <translation>Poutre en I (IPE)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEA)</source>
-        <translation>Poutre à larges ailes (HEA)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEB)</source>
-        <translation>Poutre à larges ailes (HEB)</translation>
-    </message>
-    <message>
-        <source>Flat bar</source>
-        <translation>Plat</translation>
-    </message>
-    <message>
-        <source>Square bar</source>
-        <translation>Barre carrée</translation>
-    </message>
-    <message>
-        <source>Round bar</source>
-        <translation>Barre ronde</translation>
-    </message>
-    <message>
-        <source>Custom…</source>
-        <translation>Personnalisé…</translation>
+        <source>Use the library&apos;s sizes</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -4631,12 +4640,20 @@
         <translation>Épaisseur d’aile</translation>
     </message>
     <message>
+        <source>Lip length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Rayon d’angle</translation>
     </message>
     <message>
         <source>Sketch profile (closed sketch region)</source>
         <translation>Profil d’esquisse (région d’esquisse fermée)</translation>
+    </message>
+    <message>
+        <source>Save to library…</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
