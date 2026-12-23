@@ -10,6 +10,9 @@
   Frame dialog says so if it can't be used. A frame made in the dialog keeps its own copy of the size it was made
   with, so a document stays as it is when the library changes or is opened where the library isn't: the dialog
   says when the library's size is different now, and *Use the library's sizes* takes it.
+  A family can carry its name in other languages, `"label_translations": {"de": "…", "zh_CN": "…"}`, and the
+  Frame dialog's *Type* list shows the one for the interface's language; a built-in family without one uses the
+  interface's own translations.
 - **Profile library window** — *Frame ▾ → Profile library* lists the families the Frame tool offers, with the size
   table and a picture of the section of the one chosen. Change a built-in family's sizes or add families of your
   own (*Duplicate*: the same sketch with a size table of its own): *Save* writes them to your library file and the Frame dialog offers them straight away;

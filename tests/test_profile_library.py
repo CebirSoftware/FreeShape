@@ -379,3 +379,29 @@ def test_limits_as_they_are_typed():
     assert PL.limit_problem([["#w - 2*#t", "thick"], ["#t", "thin"]], dict(w=10, t=2)) == ""
     assert PL.limit_problem([["#w - 2*#t", "thick"], ["#t", "thin"]], dict(w=10, t=5)) == "thick"
     assert PL.limit_problem([["#w - 2*#t", "thick"], ["#t", "thin"]], dict(w=10, t=0)) == "thin"
+
+
+def test_a_family_can_carry_its_name_in_other_languages():
+    """label_translations: read, checked, and written back as it was (right after the label)."""
+    fam = PL.read_family(like("shs", label_translations={"de": " Vierkantrohr ", "zh_CN": "方管"}))
+    assert fam["label_translations"] == {"de": "Vierkantrohr", "zh_CN": "方管"}
+    data = PL.family_data(fam)
+    assert list(data)[:3] == ["id", "label", "label_translations"]
+    assert PL.read_family(data) == fam
+    assert "label_translations" not in PL.read_family(like("shs")) and "label_translations" not in like("shs")
+    for bad in (["de"], {"de": ""}, {"de": 3}, {"": "x"}):
+        with pytest.raises(PL.LibraryError, match="label_translations"):
+            PL.read_family(like("shs", label_translations=bad))
+
+
+def test_the_library_window_keeps_the_translations_while_the_name_stays():
+    from freeshape.ui import profile_library_ui as UI
+    fam = PL.read_family(like("shs", label_translations={"de": "Vierkantrohr"}))
+    w = UI.working(fam)
+    assert UI.family(w) == fam
+    w["standard"] = "EN 10210"
+    assert UI.family(w)["label_translations"] == {"de": "Vierkantrohr"}
+    w["label"] = "Box section"                       # renamed: the old names would be wrong
+    assert "label_translations" not in UI.family(w)
+    copy = dict(UI.working(fam), id="shs_copy", label="Square tube (SHS) copy", builtin=False)
+    assert "label_translations" not in UI.family(copy)

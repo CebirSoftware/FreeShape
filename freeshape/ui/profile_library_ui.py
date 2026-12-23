@@ -32,10 +32,12 @@ def working(fam):
     """A family as the window edits it: its texts as typed, its size table as rows of cells ([name, a cell for
     each of its `dims`]; a family of outlines has one, not shown: the size's outline as JSON), and `more`: what a
     sketch family has besides (its sketch and what goes with it), which the window leaves as it is — but for the
-    limits, which are edited as text (`limits`: a line each, as profile_library.limit_text() writes one)."""
+    limits, which are edited as text (`limits`: a line each, as profile_library.limit_text() writes one). The
+    family's label_translations are kept as they are while its name is (`label_was`), and dropped if it changes."""
     cell = json.dumps if fam["shape"] == PL.CONTOUR else _text
     return dict(id=fam["id"], label=fam["label"], short=fam["short"], shape=fam["shape"], standard=fam["standard"],
                 default=fam["default"], builtin=fam["id"] in PL.builtin(), dims=list(fam["dims"]),
+                label_was=fam["label"], label_translations=dict(fam.get("label_translations") or {}),
                 more={k: fam[k] for k in PL.EXTRAS if k in fam and k != "limits"},
                 limits="\n".join(PL.limit_text(lim) for lim in fam.get("limits") or ()),
                 rows=[[name] + [cell(v[c]) for c in fam["dims"]] for name, v in fam["sizes"].items()])
@@ -60,6 +62,8 @@ def family(w):
     """The family a working copy stands for. LibraryError (saying what is wrong) if it can't be one yet."""
     fid = w["id"].strip()
     more = dict(w["more"])
+    if w.get("label_translations") and w["label"].strip() == w.get("label_was"):
+        more["label_translations"] = w["label_translations"]
     try:
         if w["shape"] == PL.SKETCH:
             more["limits"] = limits(w)

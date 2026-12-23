@@ -22,6 +22,11 @@ sketch family (tools/make_profile_sketches.py draws them); one saved from a sket
 followed by lines [x, y] and arcs [x on the arc, y on the arc, x, y], each from where the last one ended, closing
 back on the start.
 
+Any family may also have `label_translations`: its name in other languages, by the interface's language code
+({"de": "Quadratrohr (SHS)", "zh_CN": …}). The Frame dialog lists a family by the one for the language in use (or
+for its main language: "zh" for "zh_CN"); with none there, a built-in family's name goes through the interface's
+own translations (the .ts files), and any other is shown as it is written.
+
 Lengths are in mm. The built-in library is assets/profiles.json. Your own library is a file of the same form,
 profiles.json in FreeShape's data folder (user_path()): a family in it with the id of a built-in one takes its
 place, sizes and all; any other is added after the built-in ones. The file is read again whenever it has changed.
@@ -37,7 +42,7 @@ import math
 import os
 import re
 
-from .i18n import tr
+from .i18n import SOURCE, language, tr
 
 BUILTIN = os.path.join(os.path.dirname(__file__), "assets", "profiles.json")
 
@@ -152,7 +157,7 @@ def _read_sketch(fid, raw):
 def read_family(raw):
     """A family as the rest of FreeShape uses it, from its form in a library file:
     {id, label, short, shape, standard, default, dims: (names), sizes: {name: {name: value}}}, and for a sketch
-    family {sketch, regions, limits, custom, custom_name, labels} too."""
+    family {sketch, regions, limits, custom, custom_name, labels} too; label_translations if it has any."""
     if not isinstance(raw, dict):
         raise LibraryError("A family must be an object")
     fid = raw.get("id")
@@ -192,6 +197,12 @@ def read_family(raw):
     if not sizes:
         raise LibraryError(f"{fid}: a family needs at least one size")
     default = raw.get("default")
+    names = raw.get("label_translations") or {}
+    if not isinstance(names, dict) or not all(isinstance(k, str) and k and isinstance(v, str) and v.strip()
+                                              for k, v in names.items()):
+        raise LibraryError(f"{fid}: label_translations must give a name for each language code")
+    if names:
+        extra["label_translations"] = {k: v.strip() for k, v in names.items()}
     return dict(id=fid, label=str(raw.get("label") or fid), short=str(raw.get("short") or fid),
                 shape=shape, standard=str(raw.get("standard") or ""),
                 default=default if default in sizes else next(iter(sizes)), dims=tuple(dims), sizes=sizes, **extra)
@@ -230,8 +241,10 @@ EXTRAS = ("sketch", "regions", "limits", "custom", "custom_name", "labels")     
 
 def family_data(fam):
     """A family in its form in a library file (what read_family() reads)."""
-    out = dict(id=fam["id"], label=fam["label"], short=fam["short"], shape=fam["shape"], standard=fam["standard"],
-               default=fam["default"])
+    out = dict(id=fam["id"], label=fam["label"])
+    if fam.get("label_translations"):
+        out["label_translations"] = dict(fam["label_translations"])
+    out.update(short=fam["short"], shape=fam["shape"], standard=fam["standard"], default=fam["default"])
     if fam["shape"] == SKETCH:
         out["dims"] = list(fam["dims"])
     out["sizes"] = [[name] + [_number(values[k]) for k in fam["dims"]] for name, values in fam["sizes"].items()]
@@ -429,8 +442,15 @@ def families():
 
 
 def shown_label(fam) -> str:
-    """The family's name as the Frame dialog lists it: a built-in family's in the interface's language, one of yours
-    (or a built-in one you renamed) as it is written."""
+    """The family's name as the Frame dialog lists it, in the interface's language: from its label_translations, or
+    for a built-in family without one, from the interface's translations. One of yours (or a built-in one you
+    renamed) without a name for the language is shown as it is written."""
+    code = language()
+    if code != SOURCE:
+        names = fam.get("label_translations") or {}
+        for c in (code, code.split("_")[0]):
+            if names.get(c):
+                return names[c]
     own = builtin().get(fam["id"])
     return tr(fam["label"]) if own is not None and own["label"] == fam["label"] else fam["label"]
 
@@ -528,7 +548,8 @@ def add_parametric(label, name, sketch, regions, values, standard=""):
                short=fam["short"] if fam else label, shape=SKETCH,
                standard=fam["standard"] if fam else str(standard or ""), default=fam["default"] if fam else name,
                dims=dims, sizes=sizes, sketch=sketch, regions=regions, custom={}, custom_name="", labels={},
-               limits=[lim for lim in (fam["limits"] if fam else []) if set(var_names(lim[0])) <= set(dims)])
+               limits=[lim for lim in (fam["limits"] if fam else []) if set(var_names(lim[0])) <= set(dims)],
+               **({"label_translations": fam["label_translations"]} if fam and fam.get("label_translations") else {}))
     own[new["id"]] = read_family(family_data(new))
     save_user(own)
     return new["id"], fam is not None
