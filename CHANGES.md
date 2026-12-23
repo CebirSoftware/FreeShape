@@ -54,6 +54,11 @@
   each of them from that; the reference only switches the angle on. On an open path, a member that runs along
   the reference can't face it and stood by another rule than its neighbours (an I-beam upright next to one on
   its side): it now takes the reference from the member round the corner, turned with the path.
+- **Sketch: the snap mark says what it is** — the dot at the cursor was the same whatever it had snapped to.
+  It now has a mark round it: a square at the end of a line or arc (or a corner of the face), a circle at a
+  centre, a triangle at a midpoint, a diamond at a circle's quadrant, a cross where two curves meet, an
+  hourglass somewhere along a curve or an edge, a circle under a line for a tangent, and a circle with four
+  ticks at the origin or a point on its own. No labels.
 - **Sketches with many dimensions are quicker to work in**: in a sketch with about 50 dimensions, zooming and moving
   the view is around three times as fast, and dragging a point or line two to three times as fast, with a much
   shorter hitch when a drag starts. What a sketch is drawn with is kept until it changes, not worked out again for

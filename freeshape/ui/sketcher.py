@@ -3982,6 +3982,67 @@ class Sketcher:
             GL.glVertex3f(*pl.to_world(*cur))
             GL.glEnd()
 
+    def snap_kind(self):
+        """What the cursor is snapped to, as the name of the mark drawn round it: "end" (the end of a line or arc, a
+        corner of the face), "centre", "mid", "quadrant", "intersection", "on" (somewhere along a curve or an edge),
+        "tangent", "node" (the origin, a point on its own) — or None when it is snapped to nothing."""
+        snap = self.snap_info
+        if not snap:
+            return "tangent" if self.infer_tan else None
+        kind = snap[0]
+        if kind == "point":
+            role = "node"
+            for ent in self.sk.entities.values():
+                if ent.get("c") == snap[1]:
+                    return "centre"
+                pts = ent.get("pts") or ()
+                if ent["type"] != "image" and (snap[1] in (ent.get("p1"), ent.get("p2"))
+                                               or (pts and snap[1] in (pts[0], pts[-1]))):
+                    role = "end"
+            return role
+        if kind == "mpt":
+            return {"corner": "end", "mid": "mid", "centre": "centre"}.get(snap[2][2], "node")
+        return {"mid": "mid", "quadrant": "quadrant", "intersection": "intersection", "rect_center": "centre",
+                "on": "on", "medge": "on", "tan": "tangent"}.get(kind)
+
+    def _draw_snap_mark(self, vp, p):
+        """The mark round the cursor that says what it is snapped to (see snap_kind): a square at an end, a circle
+        at a centre, a triangle at a midpoint, a diamond at a quadrant, a cross where two curves meet, an hourglass
+        on a curve, a circle under a line for a tangent, a circle with four ticks at a point on its own. No text."""
+        if self.cursor_uv is None or not (self.tool in DRAW_TOOLS or self.tool in ("dimension", "slot")
+                                          or self._dragging_point()):
+            return
+        kind = self.snap_kind()
+        if kind is None:
+            return
+        x, y = map(float, self.scr(vp, self.cursor_uv))
+        r = 9.0                                        # (clear of the 8-pixel dot at the cursor itself)
+        at = lambda dx, dy: QPointF(x + r * dx, y + r * dy)
+        p.save()
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor.fromRgbF(*theme.HOVER), 1.8))
+        if kind == "end":
+            p.drawPolygon(QPolygonF([at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)]))
+        elif kind == "centre":
+            p.drawEllipse(QPointF(x, y), r, r)
+        elif kind == "mid":
+            p.drawPolygon(QPolygonF([at(0, -1.4), at(1.3, 0.9), at(-1.3, 0.9)]))
+        elif kind == "quadrant":
+            p.drawPolygon(QPolygonF([at(0, -1.3), at(1.3, 0), at(0, 1.3), at(-1.3, 0)]))
+        elif kind == "intersection":
+            p.drawLine(at(-1, -1), at(1, 1))
+            p.drawLine(at(-1, 1), at(1, -1))
+        elif kind == "on":
+            p.drawPolygon(QPolygonF([at(-1, -1), at(1, -1), at(-1, 1), at(1, 1)]))
+        elif kind == "tangent":
+            p.drawEllipse(QPointF(x, y + 0.2 * r), 0.8 * r, 0.8 * r)
+            p.drawLine(at(-1.3, -0.6), at(1.3, -0.6))
+        else:
+            p.drawEllipse(QPointF(x, y), r, r)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                p.drawLine(at(dx, dy), at(1.6 * dx, 1.6 * dy))
+        p.restore()
+
     def draw_overlay(self, vp, p):
         self._dim_rects = {}
         self._glyph_rects = []
@@ -3990,6 +4051,7 @@ class Sketcher:
             boxsel.draw_box(p, self._box)
         self._draw_pattern_ghost(vp, p)
         self._draw_pattern_tag(vp, p)
+        self._draw_snap_mark(vp, p)
         f = QFont()
         f.setPixelSize(12)
         f.setBold(True)
