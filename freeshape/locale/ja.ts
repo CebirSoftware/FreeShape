@@ -300,6 +300,10 @@
         <translation>切断リスト表 — 列の移動や非表示、表のコピー、CSV エクスポート</translation>
     </message>
     <message>
+        <source>Profile library — the sections Frame offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
         <translation>板金 — スケッチから平らな板を作ります (板厚、曲げ半径、K 係数)</translation>
     </message>
@@ -814,6 +818,14 @@
     <message>
         <source>Open the cut list table: move or hide columns, copy it or export CSV.</source>
         <translation>切断リスト表を開きます: 列の移動や非表示、コピー、CSV エクスポート。</translation>
+    </message>
+    <message>
+        <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Helix</source>
@@ -2816,6 +2828,106 @@
         <translation>任意サイズ</translation>
     </message>
     <message>
+        <source>Use the library&apos;s sizes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Square tube (SHS)</source>
+        <translation>角形鋼管 (SHS)</translation>
+    </message>
+    <message>
+        <source>Rectangular tube (RHS)</source>
+        <translation>長方形鋼管 (RHS)</translation>
+    </message>
+    <message>
+        <source>Round tube (CHS)</source>
+        <translation>円形鋼管 (CHS)</translation>
+    </message>
+    <message>
+        <source>Equal angle (L)</source>
+        <translation>等辺山形鋼 (L)</translation>
+    </message>
+    <message>
+        <source>Unequal angle (L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>T-section (T)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UPN)</source>
+        <translation>溝形鋼 (UPN)</translation>
+    </message>
+    <message>
+        <source>Channel (UPE)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UAP)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, tapered flanges (IPN)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam (IPE)</source>
+        <translation>I 形鋼 (IPE)</translation>
+    </message>
+    <message>
+        <source>I-beam, light (IPE A)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, heavy (IPE O)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HE AA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEA)</source>
+        <translation>H 形鋼 (HEA)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEB)</source>
+        <translation>H 形鋼 (HEB)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEM)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed channel (U)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped channel (C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped zed (Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed hat (omega)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flat bar</source>
+        <translation>平鋼</translation>
+    </message>
+    <message>
+        <source>Square bar</source>
+        <translation>角鋼</translation>
+    </message>
+    <message>
+        <source>Round bar</source>
+        <translation>丸鋼</translation>
+    </message>
+    <message>
         <source>Size of the sketch circles</source>
         <translation>スケッチの円のサイズ</translation>
     </message>
@@ -2964,54 +3076,6 @@
         <translation>スケッチプロファイル</translation>
     </message>
     <message>
-        <source>Square tube (SHS)</source>
-        <translation>角形鋼管 (SHS)</translation>
-    </message>
-    <message>
-        <source>Rectangular tube (RHS)</source>
-        <translation>長方形鋼管 (RHS)</translation>
-    </message>
-    <message>
-        <source>Round tube (CHS)</source>
-        <translation>円形鋼管 (CHS)</translation>
-    </message>
-    <message>
-        <source>Equal angle (L)</source>
-        <translation>等辺山形鋼 (L)</translation>
-    </message>
-    <message>
-        <source>Channel (UPN)</source>
-        <translation>溝形鋼 (UPN)</translation>
-    </message>
-    <message>
-        <source>I-beam (IPE)</source>
-        <translation>I 形鋼 (IPE)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEA)</source>
-        <translation>H 形鋼 (HEA)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEB)</source>
-        <translation>H 形鋼 (HEB)</translation>
-    </message>
-    <message>
-        <source>Flat bar</source>
-        <translation>平鋼</translation>
-    </message>
-    <message>
-        <source>Square bar</source>
-        <translation>角鋼</translation>
-    </message>
-    <message>
-        <source>Round bar</source>
-        <translation>丸鋼</translation>
-    </message>
-    <message>
-        <source>Custom…</source>
-        <translation>カスタム…</translation>
-    </message>
-    <message>
         <source>Width / diameter</source>
         <translation>幅 / 直径</translation>
     </message>
@@ -3024,12 +3088,20 @@
         <translation>フランジ厚</translation>
     </message>
     <message>
+        <source>Lip length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>角の半径</translation>
     </message>
     <message>
         <source>Sketch profile (closed sketch region)</source>
         <translation>スケッチプロファイル (閉じたスケッチ領域)</translation>
+    </message>
+    <message>
+        <source>Save to library…</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -4250,6 +4322,10 @@
         <translation>スケッチ領域を表示</translation>
     </message>
     <message>
+        <source>Custom…</source>
+        <translation>カスタム…</translation>
+    </message>
+    <message>
         <source>Group {i} — trimmed by the groups before it</source>
         <translation>グループ {i} — 前のグループでトリムされます</translation>
     </message>
@@ -4276,6 +4352,47 @@
     <message>
         <source>Override {i}: frames</source>
         <translation>上書き {i}: フレーム</translation>
+    </message>
+    <message>
+        <source>Save profile to library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your families of this kind, or the name of a new one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
+Outline: the section as it is now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: sizes from {variables}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline: the section as it is now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the section is called in the family: the Size in the Frame dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>{n} row</source>

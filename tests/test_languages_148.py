@@ -205,3 +205,31 @@ def test_check_finds_translations_that_would_break(tmp_path):
 def test_packaged_with_the_app():
     assert "locale/*.qm" in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert '"locale", "*.qm"' in (ROOT / "packaging" / "freeshape.spec").read_text(encoding="utf-8")
+
+
+def test_built_in_profile_names_are_translated(app):
+    """The Frame dialog's Type list: a built-in family's name in the interface's language, one of yours (or a
+    built-in one you renamed) as it is written."""
+    from freeshape import profile_library as PL
+    i18n.install(app, "de")
+    shs = PL.builtin()["shs"]
+    assert PL.shown_label(shs) == i18n.tr("Square tube (SHS)") != "Square tube (SHS)"
+    assert PL.shown_label(dict(shs, label="My tube")) == "My tube"
+    assert PL.shown_label(dict(shs, id="mine")) == "Square tube (SHS)"
+    assert ("Square tube (SHS)", "") in _tool().in_tables()
+
+
+def test_a_familys_own_translations_come_first(app):
+    """label_translations in the library file: the language in use, else its main language; English is the label."""
+    from freeshape import profile_library as PL
+    shs = dict(PL.builtin()["shs"], label_translations={"de": "Vierkantrohr", "zh": "方管"})
+    mine = dict(shs, id="mine", label="Box", label_translations={"de": "Kasten"})
+    i18n.install(app, "de")
+    assert PL.shown_label(shs) == "Vierkantrohr" and PL.shown_label(mine) == "Kasten"
+    i18n.install(app, "zh_CN")
+    assert PL.shown_label(shs) == "方管"
+    assert PL.shown_label(mine) == "Box"                             # none for Chinese, and not a built-in one
+    i18n.install(app, "fr")
+    assert PL.shown_label(shs) == i18n.tr("Square tube (SHS)")        # none for French: the .ts files' one
+    i18n.install(app, "en")
+    assert PL.shown_label(shs) == "Square tube (SHS)" and PL.shown_label(mine) == "Box"

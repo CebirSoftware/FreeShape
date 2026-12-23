@@ -151,6 +151,10 @@ def in_tables() -> list[tuple[str, str]]:
                         add(x)
             else:
                 choices(table)
+    # the built-in profile families' names: the Frame dialog lists them from the library file, not from the code
+    from freeshape import profile_library
+    for fam in profile_library.builtin().values():
+        add(fam["label"])
     return out
 
 

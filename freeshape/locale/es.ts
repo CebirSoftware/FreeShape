@@ -410,6 +410,10 @@
         <translation>Mostrar regiones de croquis</translation>
     </message>
     <message>
+        <source>Custom…</source>
+        <translation>Personalizado…</translation>
+    </message>
+    <message>
         <source>Group {i} — trimmed by the groups before it</source>
         <translation>Grupo {i} — recortado por los grupos anteriores</translation>
     </message>
@@ -436,6 +440,47 @@
     <message>
         <source>Override {i}: frames</source>
         <translation>Sustitución {i}: estructuras</translation>
+    </message>
+    <message>
+        <source>Save profile to library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your families of this kind, or the name of a new one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
+Outline: the section as it is now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parametric: sizes from {variables}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline: the section as it is now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the section is called in the family: the Size in the Frame dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>{n} row</source>
@@ -1911,6 +1956,10 @@
         <translation>Tabla de corte — mover u ocultar columnas, copiar la tabla o exportar CSV</translation>
     </message>
     <message>
+        <source>Profile library — the sections Frame offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
         <translation>Chapa — una chapa plana a partir de un croquis (espesor, radio de plegado, factor K)</translation>
     </message>
@@ -2425,6 +2474,14 @@
     <message>
         <source>Open the cut list table: move or hide columns, copy it or export CSV.</source>
         <translation>Abrir la tabla de corte: mover u ocultar columnas, copiarla o exportar CSV.</translation>
+    </message>
+    <message>
+        <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Helix</source>
@@ -4571,52 +4628,8 @@
         <translation>Perfil de croquis</translation>
     </message>
     <message>
-        <source>Square tube (SHS)</source>
-        <translation>Tubo cuadrado (SHS)</translation>
-    </message>
-    <message>
-        <source>Rectangular tube (RHS)</source>
-        <translation>Tubo rectangular (RHS)</translation>
-    </message>
-    <message>
-        <source>Round tube (CHS)</source>
-        <translation>Tubo redondo (CHS)</translation>
-    </message>
-    <message>
-        <source>Equal angle (L)</source>
-        <translation>Ángulo de lados iguales (L)</translation>
-    </message>
-    <message>
-        <source>Channel (UPN)</source>
-        <translation>Perfil en U (UPN)</translation>
-    </message>
-    <message>
-        <source>I-beam (IPE)</source>
-        <translation>Viga en I (IPE)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEA)</source>
-        <translation>Viga de ala ancha (HEA)</translation>
-    </message>
-    <message>
-        <source>Wide-flange beam (HEB)</source>
-        <translation>Viga de ala ancha (HEB)</translation>
-    </message>
-    <message>
-        <source>Flat bar</source>
-        <translation>Pletina</translation>
-    </message>
-    <message>
-        <source>Square bar</source>
-        <translation>Barra cuadrada</translation>
-    </message>
-    <message>
-        <source>Round bar</source>
-        <translation>Barra redonda</translation>
-    </message>
-    <message>
-        <source>Custom…</source>
-        <translation>Personalizado…</translation>
+        <source>Use the library&apos;s sizes</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -4631,12 +4644,20 @@
         <translation>Espesor del ala</translation>
     </message>
     <message>
+        <source>Lip length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Radio de esquina</translation>
     </message>
     <message>
         <source>Sketch profile (closed sketch region)</source>
         <translation>Perfil de croquis (región cerrada)</translation>
+    </message>
+    <message>
+        <source>Save to library…</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -4849,6 +4870,102 @@
     <message>
         <source>Frames</source>
         <translation>Estructuras</translation>
+    </message>
+    <message>
+        <source>Square tube (SHS)</source>
+        <translation>Tubo cuadrado (SHS)</translation>
+    </message>
+    <message>
+        <source>Rectangular tube (RHS)</source>
+        <translation>Tubo rectangular (RHS)</translation>
+    </message>
+    <message>
+        <source>Round tube (CHS)</source>
+        <translation>Tubo redondo (CHS)</translation>
+    </message>
+    <message>
+        <source>Equal angle (L)</source>
+        <translation>Ángulo de lados iguales (L)</translation>
+    </message>
+    <message>
+        <source>Unequal angle (L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>T-section (T)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UPN)</source>
+        <translation>Perfil en U (UPN)</translation>
+    </message>
+    <message>
+        <source>Channel (UPE)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel (UAP)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, tapered flanges (IPN)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam (IPE)</source>
+        <translation>Viga en I (IPE)</translation>
+    </message>
+    <message>
+        <source>I-beam, light (IPE A)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I-beam, heavy (IPE O)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HE AA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEA)</source>
+        <translation>Viga de ala ancha (HEA)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEB)</source>
+        <translation>Viga de ala ancha (HEB)</translation>
+    </message>
+    <message>
+        <source>Wide-flange beam (HEM)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed channel (U)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped channel (C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed lipped zed (Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-formed hat (omega)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flat bar</source>
+        <translation>Pletina</translation>
+    </message>
+    <message>
+        <source>Square bar</source>
+        <translation>Barra cuadrada</translation>
+    </message>
+    <message>
+        <source>Round bar</source>
+        <translation>Barra redonda</translation>
     </message>
     <message>
         <source>A curve&apos;s end can&apos;t be deleted on its own — to remove a constraint, select its badge (hover the point to see them); to delete the curve, select the curve</source>
