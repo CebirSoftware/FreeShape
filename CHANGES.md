@@ -56,6 +56,11 @@
   each of them from that; the reference only switches the angle on. On an open path, a member that runs along
   the reference can't face it and stood by another rule than its neighbours (an I-beam upright next to one on
   its side): it now takes the reference from the member round the corner, turned with the path.
+- **Sketches with many dimensions are quicker to work in**: in a sketch with about 50 dimensions, zooming and moving
+  the view is around three times as fast, and dragging a point or line two to three times as fast, with a much
+  shorter hitch when a drag starts. What a sketch is drawn with is kept until it changes, not worked out again for
+  every frame; solving takes less than half the time; and the shaded areas that a drag doesn't change are kept, the
+  others catching up a few at a time. Sketches solve as before.
 - **Stress simulation is about ten times faster**, and takes far less memory: solving a small bracket took over 20
   seconds and now takes about 2. The mesh and the answers are the same. If a part has a separate piece that is pushed
   but not held, it now says so, where it used to show a movement of trillions of millimetres.
