@@ -17,6 +17,14 @@
   says so if it can't be used. A family can carry its name in other languages, as profile families do. A part
   inserted keeps its own copy of its size, so an assembly stays as it is when the library changes or is opened
   where the library isn't; parts inserted before keep being made from the library.
+- **More standard parts** — the Standard parts list has 15 families more, each from its standard's table, M3 to
+  M20 where the standard goes that far: button head socket screws (ISO 7380); hexagon socket set screws with a flat
+  (ISO 4026), cone (ISO 4027) or cup point (ISO 4029); threaded rod (DIN 975); thin nuts (ISO 4035), nylon insert
+  lock nuts (DIN 985), flange nuts (ISO 4161), domed cap nuts (DIN 1587) and square nuts (DIN 557); small and large
+  series washers (ISO 7092, ISO 7093) and split spring washers (DIN 127 B); parallel pins (ISO 2338) and slotted
+  spring pins (ISO 8752). Some are drawn simpler than they are: the spring washer flat, the nut's nylon collar a
+  plain cylinder, the thread of the rod and screws not at all. A set screw's socket is as deep as the standard has
+  it for its length, and set screws slide out socket first in an exploded view.
 - **Profile library of your own** — the Frame tool's standard sections are a library file now, and you can have
   one of your own: `profiles.json` in FreeShape's data folder, in the form of the built-in one
   (`freeshape/assets/profiles.json`). A family is a parametric sketch with a table of named sizes; a family of

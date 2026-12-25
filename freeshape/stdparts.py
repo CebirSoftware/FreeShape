@@ -31,7 +31,13 @@ where the thread ends shows.
 
 Placement, so a mate on the obvious face just works:
 * screws and bolts: axis along Z, the underside of the head on z = 0, head above, shank going down (-Z);
+  set screws have no head: their socket end is on z = 0;
 * nuts, washers, bearings, inserts: axis along Z, sitting on z = 0, going up.
+
+Some are drawn simpler than they are: a spring washer flat, with its split as wide as it is thick; a slotted
+spring pin's slot as wide as its wall; a nylon insert nut's collar a plain cylinder as wide as the hexagon's
+flats; a cone point at 90° (the standard's 120° for the shortest lengths isn't drawn); a cup point's cup a 120°
+cone. A set screw's socket is t2 deep, or t1 where t2 would leave too little of a short screw below it.
 """
 from __future__ import annotations
 
@@ -56,6 +62,21 @@ def _g(x):
 
 
 # --------------------------------------------------------------------------- shapes
+def _dome(dk, k):
+    """The radius of the sphere a button head's dome is part of: dk across, k high."""
+    return (dk * dk / 4 + k * k) / (2 * k)
+
+
+def _in_dome(v):
+    """Does a cap nut's threaded hole, d across and t deep, stop inside its dome (a half sphere dk across on top)?"""
+    r, c = v["dk"] / 2, v["h"] - v["dk"] / 2
+    return v["t"] < v["h"] and (v["t"] <= c or r * r - (v["t"] - c) ** 2 > (v["d"] / 2) ** 2)
+
+
+# a set screw's hexagon socket: t1 deep in the shortest lengths, t2 in the others
+_SET = [(lambda v: v["s"] / math.sqrt(3) < v["d"] / 2, "the socket (s) must fit in the screw (d)"),
+        (lambda v: v["t1"] <= v["t2"], "the socket of the shortest lengths (t1) can't be deeper than t2")]
+
 # shape: (the dims it is drawn from, whether it has a length, [(what must hold, what to say if it doesn't)])
 SHAPES = {
     "socket_head_screw": (("d", "dk", "k", "s", "t"), True, [
@@ -66,21 +87,51 @@ SHAPES = {
         (lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
         (lambda v: v["s"] / math.cos(math.radians(30)) < v["dk"], "the socket (s) must fit in the head (dk)"),
         (lambda v: v["t"] < (v["dk"] - v["d"]) / 2, "the socket (t) must be less deep than the 90° head")]),
+    "button_head_screw": (("d", "dk", "k", "s", "t"), True, [
+        (lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
+        (lambda v: v["t"] < v["k"], "the socket (t) must be less deep than the head (k)"),
+        (lambda v: v["s"] / math.sqrt(3) < math.sqrt(v["t"] * (2 * _dome(v["dk"], v["k"]) - v["t"])),
+         "the socket (s) must fit in the head (dk, k)")]),
+    "set_screw_flat": (("d", "s", "t1", "t2", "dp"), True, _SET + [
+        (lambda v: v["dp"] < v["d"], "the flat point (dp) must be narrower than the screw (d)")]),
+    "set_screw_cone": (("d", "s", "t1", "t2", "dt"), True, _SET + [
+        (lambda v: v["dt"] < v["d"], "the cone's flat (dt) must be narrower than the screw (d)")]),
+    "set_screw_cup": (("d", "s", "t1", "t2", "dz"), True, _SET + [
+        (lambda v: v["dz"] < v["d"], "the cup (dz) must be narrower than the screw (d)")]),
     "hex_head_screw": (("d", "s", "k"), True, [
         (lambda v: v["s"] > v["d"], "the head (s) must be wider than the screw (d)")]),
     "hex_head_bolt": (("d", "s", "k"), True, [
         (lambda v: v["s"] > v["d"], "the head (s) must be wider than the bolt (d)")]),
     "hex_nut": (("d", "s", "m"), False, [
         (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)")]),
+    "nyloc_nut": (("d", "s", "m", "h"), False, [
+        (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)"),
+        (lambda v: v["h"] > v["m"], "the nut (h) must be higher than its hexagon (m)")]),
+    "flange_nut": (("d", "s", "m", "dc", "c"), False, [
+        (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)"),
+        (lambda v: v["dc"] > v["s"] * 2 / math.sqrt(3), "the flange (dc) must be wider than the hexagon (s)"),
+        (lambda v: v["c"] < v["m"], "the flange (c) must be thinner than the nut is high (m)")]),
+    "cap_nut": (("d", "s", "m", "h", "dk", "t"), False, [
+        (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)"),
+        (lambda v: v["d"] < v["dk"] <= v["s"], "the dome (dk) must be wider than the hole (d) and no wider than s"),
+        (lambda v: v["h"] - v["m"] >= v["dk"] / 2, "the dome (dk) must fit above the hexagon (h − m)"),
+        (lambda v: _in_dome(v), "the thread (t) must stop inside the dome (h, dk)")]),
+    "square_nut": (("d", "s", "m"), False, [
+        (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)")]),
     "washer": (("d1", "d2", "h"), False, [
         (lambda v: v["d2"] > v["d1"], "the outside (d2) must be wider than the hole (d1)")]),
+    "spring_washer": (("d1", "b", "s"), False, []),
     "pin": (("d",), True, []),
+    "spring_pin": (("d", "d1", "s"), True, [
+        (lambda v: v["d1"] >= v["d"], "the pin (d1) must be at least as wide as its size (d)"),
+        (lambda v: v["d1"] > 2 * v["s"], "the wall (s) must leave a hole in the pin (d1)")]),
     "bearing": (("d", "D", "B"), False, [
         (lambda v: v["D"] > v["d"], "the outside (D) must be wider than the bore (d)")]),
     "insert": (("d", "D", "l"), False, [
         (lambda v: v["D"] > v["d"], "the outside (D) must be wider than the thread (d)")]),
 }
-SCREWS = ("socket_head_screw", "countersunk_screw", "hex_head_screw", "hex_head_bolt")   # come out head first
+SCREWS = ("socket_head_screw", "countersunk_screw", "button_head_screw", "hex_head_screw", "hex_head_bolt",
+          "set_screw_flat", "set_screw_cone", "set_screw_cup")                # come out head (or socket) first
 
 
 def has_length(shape) -> bool:
@@ -466,6 +517,28 @@ def _cone(r0, r1, z0, h):
     return BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(0, 0, z0), gp_Dir(0, 0, 1)), r0, r1, h).Shape()
 
 
+def _sphere(z, r):
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeSphere
+    from OCP.gp import gp_Pnt
+    return BRepPrimAPI_MakeSphere(gp_Pnt(0, 0, z), r).Shape()
+
+
+def _box(x0, y0, z0, x1, y1, z1):
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+    from OCP.gp import gp_Pnt
+    return BRepPrimAPI_MakeBox(gp_Pnt(x0, y0, z0), gp_Pnt(x1, y1, z1)).Shape()
+
+
+def _set_screw(v, L, point, point_len):
+    """A set screw: its socket end on z = 0, its point (a solid from z = -L up point_len) at the bottom."""
+    d, Z = v["d"], (0, 0, 1)
+    t = v["t2"] if v["t2"] + point_len < L else v["t1"]
+    if t + point_len >= L:
+        raise K.KernelError(f"A {_g(L)} mm long screw is too short for its socket and point")
+    body = K.fuse(K.cylinder((0, 0, point_len - L), Z, d / 2, L - point_len), point)
+    return K.cut(body, _hex_prism(v["s"], t + 0.01, -t))
+
+
 _CACHE: dict = {}
 
 
@@ -489,6 +562,23 @@ def build(spec_):
         solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L - k))
         solid = K.cut(solid, _hex_prism(s, t + 0.01, -t))
         # countersunk screws sit with the top of the head on z = 0 (flush in the part)
+    elif shape == "button_head_screw":
+        d, dk, k, s, t = v["d"], v["dk"], v["k"], v["s"], v["t"]
+        R = _dome(dk, k)
+        head = K.common(_sphere(k - R, R), K.cylinder((0, 0, 0), Z, dk / 2, k))
+        solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L))
+        solid = K.cut(solid, _hex_prism(s, t + 0.01, k - t))
+    elif shape == "set_screw_flat":
+        c = (v["d"] - v["dp"]) / 2                       # 45° down to the flat
+        solid = _set_screw(v, L, _cone(v["dp"] / 2, v["d"] / 2, -L, c), c)
+    elif shape == "set_screw_cone":
+        c = (v["d"] - v["dt"]) / 2                       # 90° cone
+        solid = _set_screw(v, L, _cone(v["dt"] / 2, v["d"] / 2, -L, c), c)
+    elif shape == "set_screw_cup":
+        c = (v["d"] - v["dz"]) / 2                       # 45° down to the cup's rim, the cup a 120° cone in it
+        rz = v["dz"] / 2
+        cup = K.cut(_cone(rz, v["d"] / 2, -L, c), _cone(rz, 0, -L - 0.001, rz / math.tan(math.radians(60)) + 0.001))
+        solid = _set_screw(v, L, cup, c)
     elif shape == "hex_head_screw":
         solid = K.fuse(_hex_prism(v["s"], v["k"]), K.cylinder((0, 0, -L), Z, v["d"] / 2, L))
     elif shape == "hex_head_bolt":
@@ -501,6 +591,33 @@ def build(spec_):
             solid = _glued(head, K.cylinder((0, 0, -L), Z, d / 2, b))
     elif shape == "hex_nut":
         solid = K.cut(_hex_prism(v["s"], v["m"]), K.cylinder((0, 0, -1), Z, v["d"] / 2, v["m"] + 2))
+    elif shape == "nyloc_nut":
+        d, s, m, h = v["d"], v["s"], v["m"], v["h"]
+        body = K.fuse(_hex_prism(s, m), K.cylinder((0, 0, 0), Z, s / 2, h))
+        solid = K.cut(body, K.cylinder((0, 0, -1), Z, d / 2, h + 2))
+    elif shape == "flange_nut":
+        d, s, m, dc, c = v["d"], v["s"], v["m"], v["dc"], v["c"]
+        body = K.fuse(K.cylinder((0, 0, 0), Z, dc / 2, c), _hex_prism(s, m))
+        solid = K.cut(body, K.cylinder((0, 0, -1), Z, d / 2, m + 2))
+    elif shape == "cap_nut":
+        d, s, m, h, dk, t = v["d"], v["s"], v["m"], v["h"], v["dk"], v["t"]
+        c = h - dk / 2                                   # the dome's centre
+        dome = K.common(_sphere(c, dk / 2), K.cylinder((0, 0, c), Z, dk / 2, dk / 2))
+        body = K.fuse(_hex_prism(s, m), dome)
+        if c - m > 1e-9:
+            body = K.fuse(body, K.cylinder((0, 0, m - 0.001), Z, dk / 2, c - m + 0.002))
+        solid = K.cut(body, K.cylinder((0, 0, -1), Z, d / 2, t + 1))
+    elif shape == "square_nut":
+        d, s, m = v["d"], v["s"], v["m"]
+        solid = K.cut(_box(-s / 2, -s / 2, 0, s / 2, s / 2, m), K.cylinder((0, 0, -1), Z, d / 2, m + 2))
+    elif shape == "spring_washer":
+        d1, b, s = v["d1"], v["b"], v["s"]
+        ring = K.cut(K.cylinder((0, 0, 0), Z, d1 / 2 + b, s), K.cylinder((0, 0, -1), Z, d1 / 2, s + 2))
+        solid = K.cut(ring, _box(0, -s / 2, -1, d1 / 2 + b + 1, s / 2, s + 1))
+    elif shape == "spring_pin":
+        d1, s = v["d1"], v["s"]
+        tube = K.cut(K.cylinder((0, 0, 0), Z, d1 / 2, L), K.cylinder((0, 0, -1), Z, d1 / 2 - s, L + 2))
+        solid = K.cut(tube, _box(0, -s / 2, -1, d1 / 2 + 1, s / 2, L + 1))
     elif shape == "washer":
         d1, d2, h = v["d1"], v["d2"], v["h"]
         solid = K.cut(K.cylinder((0, 0, 0), Z, d2 / 2, h), K.cylinder((0, 0, -1), Z, d1 / 2, h + 2))
