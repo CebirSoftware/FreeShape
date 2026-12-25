@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+- **Hex head bolts (ISO 4014)** — the Standard parts list has the bolt threaded only near its tip beside the fully
+  threaded hex head screw (ISO 4017), M3 to M20, each size in the lengths the standard gives it (M20 up to 200 mm).
+  The thread runs the standard's length b from the tip (2d + 6 up to 125 mm, 2d + 12 up to 200 mm) and is a face of
+  its own, so where it ends shows on the shank. Like the other screws, it slides out along its axis in an exploded
+  view.
 - **Profile library of your own** — the Frame tool's standard sections are a library file now, and you can have
   one of your own: `profiles.json` in FreeShape's data folder, in the form of the built-in one
   (`freeshape/assets/profiles.json`). A family is a parametric sketch with a table of named sizes; a family of

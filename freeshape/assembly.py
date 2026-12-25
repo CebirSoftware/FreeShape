@@ -607,7 +607,7 @@ class AssemblyDoc:
             a, b = np.asarray(a, float), np.asarray(b, float)
             c = (a + b) / 2
             src = inst["source"]
-            if src.get("kind") == "std" and src.get("family") in ("iso4762", "iso10642", "iso4017"):
+            if src.get("kind") == "std" and src.get("family") in ("iso4762", "iso10642", "iso4017", "iso4014"):
                 v = self.T(inst["id"])[:3, :3] @ np.array([0, 0, 1.0])          # towards the head
             else:
                 v = self._off_face(c, boxes, tol)

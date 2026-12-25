@@ -3,7 +3,8 @@
 Every part is described by a small dict (its "source" in an assembly), e.g.
     {"kind": "std", "family": "iso4762", "size": "M5", "length": 16}
 and `build(spec)` makes its solid. Threads are shown as plain cylinders at the nominal diameter, as most CAD
-libraries do; dimensions follow the standards' nominal values.
+libraries do; dimensions follow the standards' nominal values. A bolt threaded only near its tip (ISO 4014)
+has its thread as a face of its own, so where the thread ends shows.
 
 Placement, so a mate on the obvious face just works:
 * screws and bolts: axis along Z, the underside of the head on z = 0, head above, shank going down (-Z);
@@ -29,6 +30,9 @@ ISO10642 = {"M3": (6.72, 2.0, 1.1), "M4": (8.96, 2.5, 1.5), "M5": (11.2, 3.0, 1.
 # ISO 4017 hex head screw: d -> (across flats s, head height k)
 ISO4017 = {"M3": (5.5, 2.0), "M4": (7.0, 2.8), "M5": (8.0, 3.5), "M6": (10.0, 4.0), "M8": (13.0, 5.3),
            "M10": (16.0, 6.4), "M12": (18.0, 7.5), "M16": (24.0, 10.0), "M20": (30.0, 12.5)}
+# ISO 4014 hex head bolt, threaded only near its tip: the head of ISO 4017; d -> (shortest, longest length)
+ISO4014 = {"M3": (20, 30), "M4": (25, 40), "M5": (25, 50), "M6": (30, 60), "M8": (40, 80), "M10": (45, 100),
+           "M12": (50, 120), "M16": (65, 160), "M20": (80, 200)}
 # ISO 4032 hex nut: d -> (across flats s, height m)
 ISO4032 = {"M2": (4.0, 1.6), "M2.5": (5.0, 2.0), "M3": (5.5, 2.4), "M4": (7.0, 3.2), "M5": (8.0, 4.7),
            "M6": (10.0, 5.2), "M8": (13.0, 6.8), "M10": (16.0, 8.4), "M12": (18.0, 10.8), "M16": (24.0, 14.8),
@@ -49,6 +53,7 @@ INSERTS = {"M2": (3.6, 3.0), "M2.5": (4.0, 4.0), "M3": (4.6, 4.0), "M4": (5.6, 5
            "M6": (8.0, 8.0)}
 
 SCREW_LENGTHS = [3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120]
+BOLT_LENGTHS = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 180, 200]
 PIN_LENGTHS = [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30, 35, 40, 45, 50, 60]
 
 FAMILIES = {
@@ -56,6 +61,7 @@ FAMILIES = {
     "iso4762": ("Socket head cap screw — ISO 4762", list(ISO4762), SCREW_LENGTHS, (0.25, 0.26, 0.28)),
     "iso10642": ("Countersunk socket screw — ISO 10642", list(ISO10642), SCREW_LENGTHS, (0.25, 0.26, 0.28)),
     "iso4017": ("Hex head screw — ISO 4017", list(ISO4017), SCREW_LENGTHS, (0.66, 0.68, 0.71)),
+    "iso4014": ("Hex head bolt — ISO 4014", list(ISO4014), BOLT_LENGTHS, (0.66, 0.68, 0.71)),
     "iso4032": ("Hex nut — ISO 4032", list(ISO4032), None, (0.66, 0.68, 0.71)),
     "iso7089": ("Plain washer — ISO 7089", list(ISO7089), None, (0.72, 0.74, 0.77)),
     "iso8734": ("Dowel pin — ISO 8734", ISO8734, PIN_LENGTHS, (0.70, 0.72, 0.75)),
@@ -74,9 +80,18 @@ def lengths_for(family, size):
     lens = FAMILIES[family][2]
     if lens is None:
         return None
+    if family == "iso4014":                             # the standard gives each size its own range
+        lo, hi = ISO4014[size]
+        return [L for L in lens if lo <= L <= hi]
     d = _d(size)
     ok = [L for L in lens if 1.5 * d <= L <= max(12 * d, 20)]
     return ok or lens
+
+
+def thread_length(size, length):
+    """How far an ISO 4014 bolt is threaded from its tip (the standard's reference length b)."""
+    d = _d(size)
+    return 2 * d + (6 if length <= 125 else 12 if length <= 200 else 25)
 
 
 def name(spec):
@@ -89,8 +104,8 @@ def name(spec):
         return f"Heat-set insert {size}"
     if fam == "iso8734":
         return f"ISO 8734 dowel Ø{size} × {L:g}"
-    std = {"iso4762": "ISO 4762", "iso10642": "ISO 10642", "iso4017": "ISO 4017", "iso4032": "ISO 4032",
-           "iso7089": "ISO 7089"}[fam]
+    std = {"iso4762": "ISO 4762", "iso10642": "ISO 10642", "iso4017": "ISO 4017", "iso4014": "ISO 4014",
+           "iso4032": "ISO 4032", "iso7089": "ISO 7089"}[fam]
     return f"{std} {size} × {L:g}" if L else f"{std} {size}"
 
 
@@ -130,6 +145,16 @@ def _hex_prism(af, h, z0=0.0, turn=0.0):
     return _prism(pts, z0, h)
 
 
+def _glued(a, b):
+    """a and b fused, their faces left as they are: K.fuse would make the bolt's shank and its thread, the same
+    diameter, one face, and the line where the thread ends would be gone."""
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Fuse
+    op = BRepAlgoAPI_Fuse(a, b)
+    if not op.IsDone():
+        raise K.KernelError("Boolean operation failed")
+    return op.Shape()
+
+
 def _cone(r0, r1, z0, h):
     from OCP.BRepPrimAPI import BRepPrimAPI_MakeCone
     from OCP.gp import gp_Ax2, gp_Pnt, gp_Dir
@@ -165,6 +190,12 @@ def build(spec):
         d = _d(size)
         s, k = ISO4017[size]
         shape = K.fuse(_hex_prism(s, k), K.cylinder((0, 0, -L), Z, d / 2, L))
+    elif fam == "iso4014":
+        d = _d(size)
+        s, k = ISO4017[size]
+        b = thread_length(size, L)
+        head = K.fuse(_hex_prism(s, k), K.cylinder((0, 0, b - L), Z, d / 2, L - b))
+        shape = _glued(head, K.cylinder((0, 0, -L), Z, d / 2, b))
     elif fam == "iso4032":
         d = _d(size)
         s, m = ISO4032[size]
