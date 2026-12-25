@@ -17,6 +17,11 @@
   says so if it can't be used. A family can carry its name in other languages, as profile families do. A part
   inserted keeps its own copy of its size, so an assembly stays as it is when the library changes or is opened
   where the library isn't; parts inserted before keep being made from the library.
+- **Retaining rings, keys and split pins** — the Standard parts list has retaining rings for shafts (DIN 471,
+  10 to 40 mm) and for bores (DIN 472, 10 to 52 mm), parallel keys with round ends (DIN 6885 A, 2×2 to 10×8, each
+  in its range of lengths) and split pins (ISO 1234, 1 to 8 mm). A ring is named as the standard designates it
+  (DIN 471 20 × 1.2) and drawn flat and as wide all round, with its two lugs and their holes; a split pin's eye is
+  a loop of square wire and its legs are as long as each other.
 - **More standard parts** — the Standard parts list has 15 families more, each from its standard's table, M3 to
   M20 where the standard goes that far: button head socket screws (ISO 7380); hexagon socket set screws with a flat
   (ISO 4026), cone (ISO 4027) or cup point (ISO 4029); threaded rod (DIN 975); thin nuts (ISO 4035), nylon insert

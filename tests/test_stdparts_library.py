@@ -23,7 +23,8 @@ def test_the_built_in_library_lists_the_families_in_order():
     fams = SP.families()
     assert list(fams) == ["iso4762", "iso10642", "iso7380", "iso4017", "iso4014", "iso4026", "iso4027", "iso4029",
                           "din975", "iso4032", "iso4035", "din985", "iso4161", "din1587", "din557", "iso7089", "iso7092",
-                          "iso7093", "din127", "iso8734", "iso2338", "iso8752", "bearing", "insert"]
+                          "iso7093", "din127", "iso8734", "iso2338", "iso8752", "din471", "din472", "din6885",
+                          "iso1234", "bearing", "insert"]
     m5 = fams["iso4762"]["sizes"]["M5"]
     assert m5 == {"d": 5.0, "dk": 8.5, "k": 5.0, "s": 4.0, "t": 2.5}
     assert fams["iso4762"]["shape"] == "socket_head_screw" and fams["iso4762"]["standard"] == "ISO 4762"

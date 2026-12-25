@@ -32,12 +32,15 @@ where the thread ends shows.
 Placement, so a mate on the obvious face just works:
 * screws and bolts: axis along Z, the underside of the head on z = 0, head above, shank going down (-Z);
   set screws have no head: their socket end is on z = 0;
-* nuts, washers, bearings, inserts: axis along Z, sitting on z = 0, going up.
+* nuts, washers, retaining rings, bearings, inserts: axis along Z, sitting on z = 0, going up;
+* keys: lying along X, centred on the origin, sitting on z = 0;
+* split pins: the eye above z = 0, the legs going down (-Z).
 
 Some are drawn simpler than they are: a spring washer flat, with its split as wide as it is thick; a slotted
 spring pin's slot as wide as its wall; a nylon insert nut's collar a plain cylinder as wide as the hexagon's
 flats; a cone point at 90° (the standard's 120° for the shortest lengths isn't drawn); a cup point's cup a 120°
-cone. A set screw's socket is t2 deep, or t1 where t2 would leave too little of a short screw below it.
+cone; a retaining ring as wide all round, its lugs as wide as two of their holes and that far apart; a split
+pin's eye a loop of square wire, its legs as long as each other. A set screw's socket is t2 deep, or t1 where t2 would leave too little of a short screw below it.
 """
 from __future__ import annotations
 
@@ -71,6 +74,11 @@ def _in_dome(v):
     """Does a cap nut's threaded hole, d across and t deep, stop inside its dome (a half sphere dk across on top)?"""
     r, c = v["dk"] / 2, v["h"] - v["dk"] / 2
     return v["t"] < v["h"] and (v["t"] <= c or r * r - (v["t"] - c) ** 2 > (v["d"] / 2) ** 2)
+
+
+# a retaining ring: a ring b wide with two lugs a high, each with a hole d5
+_CIRCLIP = [(lambda v: v["a"] > v["b"], "the lugs (a) must stand out of the ring (b)"),
+            (lambda v: v["d5"] < v["a"] - v["b"] / 2, "the holes (d5) must fit in the lugs (a)")]
 
 
 # a set screw's hexagon socket: t1 deep in the shortest lengths, t2 in the others
@@ -121,6 +129,15 @@ SHAPES = {
     "washer": (("d1", "d2", "h"), False, [
         (lambda v: v["d2"] > v["d1"], "the outside (d2) must be wider than the hole (d1)")]),
     "spring_washer": (("d1", "b", "s"), False, []),
+    "circlip_external": (("d1", "s", "d3", "a", "b", "d5"), False, _CIRCLIP + [
+        (lambda v: v["d3"] < v["d1"], "the ring (d3) must be narrower than the shaft (d1)")]),
+    "circlip_internal": (("d1", "s", "d3", "a", "b", "d5"), False, _CIRCLIP + [
+        (lambda v: v["d3"] > v["d1"], "the ring (d3) must be wider than the bore (d1)"),
+        (lambda v: v["a"] < v["d3"] / 2, "the lugs (a) must leave the middle of the ring (d3) open")]),
+    "parallel_key": (("b", "h"), True, []),
+    "split_pin": (("d", "a", "b", "c"), True, [
+        (lambda v: v["c"] > v["d"], "the eye (c) must be wider than the pin (d)"),
+        (lambda v: v["b"] > (v["c"] + v["d"]) / 2, "the eye (b) must be longer than it is wide (c)")]),
     "pin": (("d",), True, []),
     "spring_pin": (("d", "d1", "s"), True, [
         (lambda v: v["d1"] >= v["d"], "the pin (d1) must be at least as wide as its size (d)"),
@@ -539,6 +556,27 @@ def _set_screw(v, L, point, point_len):
     return K.cut(body, _hex_prism(v["s"], t + 0.01, -t))
 
 
+def _circlip(v, outward):
+    """A retaining ring: the ring b wide on the d3 circle (outside it for a shaft's, inside for a bore's), its
+    open end at -Y between two lugs a high, each with a hole d5."""
+    r, b, a, s, d5 = v["d3"] / 2, v["b"], v["a"], v["s"], v["d5"]
+    Z = (0, 0, 1)
+
+    def annulus(r0, r1):
+        return K.cut(K.cylinder((0, 0, 0), Z, r1, s), K.cylinder((0, 0, -1), Z, r0, s + 2))
+
+    ring, lugs = (annulus(r, r + b), annulus(r, r + a)) if outward else (annulus(r - b, r), annulus(r - a, r))
+    gap, w = d5, 2 * d5
+    lug_box = K.fuse(_box(-gap / 2 - w, -r - a - 1, -1, -gap / 2, 0, s + 1),
+                     _box(gap / 2, -r - a - 1, -1, gap / 2 + w, 0, s + 1))
+    solid = K.fuse(ring, K.common(lugs, lug_box))
+    solid = K.cut(solid, _box(-gap / 2, -r - a - 1, -1, gap / 2, 0, s + 1))
+    rc = r + a / 2 + b / 4 if outward else r - a / 2 - b / 4      # the holes: in the lugs, clear of the ring
+    for x in (-gap / 2 - w / 2, gap / 2 + w / 2):
+        solid = K.cut(solid, K.cylinder((x, -math.sqrt(max(rc * rc - x * x, 0)), -1), Z, d5 / 2, s + 2))
+    return solid
+
+
 _CACHE: dict = {}
 
 
@@ -614,6 +652,28 @@ def build(spec_):
         d1, b, s = v["d1"], v["b"], v["s"]
         ring = K.cut(K.cylinder((0, 0, 0), Z, d1 / 2 + b, s), K.cylinder((0, 0, -1), Z, d1 / 2, s + 2))
         solid = K.cut(ring, _box(0, -s / 2, -1, d1 / 2 + b + 1, s / 2, s + 1))
+    elif shape in ("circlip_external", "circlip_internal"):
+        solid = _circlip(v, shape == "circlip_external")
+    elif shape == "parallel_key":
+        b, h = v["b"], v["h"]
+        if L <= b:
+            raise K.KernelError(f"A key {_g(b)} mm wide must be longer than {_g(b)} mm")
+        solid = _box(-L / 2 + b / 2, -b / 2, 0, L / 2 - b / 2, b / 2, h)
+        for x in (-L / 2 + b / 2, L / 2 - b / 2):                 # form A: round ends
+            solid = K.fuse(solid, K.cylinder((x, 0, 0), Z, b / 2, h))
+    elif shape == "split_pin":
+        d, b, c = v["d"], v["b"], v["c"]
+        Y = (0, 1, 0)
+        zc = b - c / 2                                   # the centre of the eye's round end
+
+        def stadium(w, z0, grow):
+            return K.fuse(_box(-w / 2, -d / 2 - grow, z0, w / 2, d / 2 + grow, zc),
+                          K.cylinder((0, -d / 2 - grow, zc), Y, w / 2, d + 2 * grow))
+
+        eye = K.cut(stadium(c, 0, 0), stadium(c - d, d / 2, 1))
+        legs = K.cylinder((0, 0, -L), (0, 0, 1), d / 2, L + 0.001)
+        legs = K.cut(legs, _box(-d / 20, -d, -L - 1, d / 20, d, 0))     # the two half-round legs
+        solid = K.fuse(eye, legs)
     elif shape == "spring_pin":
         d1, s = v["d1"], v["s"]
         tube = K.cut(K.cylinder((0, 0, 0), Z, d1 / 2, L), K.cylinder((0, 0, -1), Z, d1 / 2 - s, L + 2))

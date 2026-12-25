@@ -1,5 +1,5 @@
-"""More standard parts in the library: button head and set screws, more nuts, washers and pins, each from its
-standard's table, with the shapes they need."""
+"""More standard parts in the library: button head and set screws, more nuts, washers and pins, retaining rings,
+keys and split pins, each from its standard's table, with the shapes they need."""
 import os
 import sys
 
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from freeshape import kernel as K, stdparts as SP  # noqa: E402
 
 NEW = ["iso7380", "iso4026", "iso4027", "iso4029", "din975", "iso4035", "din985", "iso4161", "din1587", "din557",
-       "iso7092", "iso7093", "din127", "iso2338", "iso8752"]
+       "iso7092", "iso7093", "din127", "iso2338", "iso8752", "din471", "din472", "din6885", "iso1234"]
 
 
 def part(family, size=None, length=None, **dims):
@@ -47,6 +47,12 @@ def test_the_sizes_are_the_standards():
     assert fams["iso4029"]["sizes"]["M6"]["dz"] == 3.0
     assert {k: fams["iso4029"]["sizes"]["M12"][k] for k in ("s", "t1", "t2")} == {"s": 6.0, "t1": 4.8, "t2": 8.0}
     assert fams["iso4032"]["sizes"]["M8"]["m"] > fams["iso4035"]["sizes"]["M8"]["m"]      # a thin nut
+    assert fams["din471"]["sizes"]["20"] == {"d1": 20.0, "s": 1.2, "d3": 18.5, "a": 4.0, "b": 2.6, "d5": 2.0}
+    assert fams["din472"]["sizes"]["28"] == {"d1": 28.0, "s": 1.2, "d3": 30.1, "a": 4.8, "b": 2.9, "d5": 2.0}
+    assert fams["din6885"]["sizes"]["8×7"] == {"b": 8.0, "h": 7.0}
+    assert SP.lengths_for("din6885", "8×7")[0] == 18 and SP.lengths_for("din6885", "8×7")[-1] == 90
+    assert fams["iso1234"]["sizes"]["4"] == {"d": 3.7, "a": 4.0, "b": 8.0, "c": 7.4}
+    assert SP.lengths_for("iso1234", "4")[0] == 16 and SP.lengths_for("iso1234", "4")[-1] == 100
 
 
 def test_the_new_parts_are_named_by_their_standard():
@@ -54,6 +60,9 @@ def test_the_new_parts_are_named_by_their_standard():
     assert SP.name(part("din127", "M8")) == "DIN 127 B M8"
     assert SP.name(part("iso2338", "6", 20)) == "ISO 2338 pin Ø6 × 20"
     assert SP.name(part("iso8752", "6", 20)) == "ISO 8752 spring pin Ø6 × 20"
+    assert SP.name(part("din471", "20")) == "DIN 471 20 × 1.2"
+    assert SP.name(part("din6885", "8×7", 40)) == "DIN 6885 A 8×7 × 40"
+    assert SP.name(part("iso1234", "3.2", 20)) == "ISO 1234 3.2 × 20"
 
 
 def test_screws_come_out_head_or_socket_first():
@@ -130,6 +139,42 @@ def test_split_washers_and_pins_are_split():
     assert inside(pin, -r, 0, 10) and not inside(pin, r, 0, 10) and not inside(pin, 0, 0, 10)
 
 
+def test_a_retaining_ring_is_open_between_its_lugs():
+    for family, outward in (("din471", True), ("din472", False)):
+        v = part(family)["dims"]
+        ring = SP.build(part(family))
+        r = v["d3"] / 2
+        mid = r + v["b"] / 2 if outward else r - v["b"] / 2
+        assert inside(ring, 0, mid, v["s"] / 2) and not inside(ring, 0, -mid, v["s"] / 2), family   # the gap
+        lug = r + v["a"] - 0.2 if outward else r - v["a"] + 0.2
+        x = v["d5"] * 1.5
+        y = -(lug * lug - x * x) ** 0.5
+        assert inside(ring, x + v["d5"] / 2 + 0.2, y, v["s"] / 2) or inside(ring, x - v["d5"] / 2 - 0.2, y, v["s"] / 2)
+        assert not inside(ring, 0, -(r + v["a"] / 2 if outward else r - v["a"] / 2), v["s"] / 2)
+        (x0, _, z0), (x1, _, z1) = K.bbox(ring)
+        assert z1 - z0 == pytest.approx(v["s"], abs=1e-3)
+        assert x1 - x0 == pytest.approx(v["d3"] + 2 * v["b"] if outward else v["d3"], abs=1e-3), family
+
+
+def test_a_key_has_round_ends():
+    key = SP.build(part("din6885", "8×7", 40))
+    (x0, y0, z0), (x1, y1, z1) = K.bbox(key)
+    assert (x1 - x0, y1 - y0, z1 - z0) == (pytest.approx(40), pytest.approx(8), pytest.approx(7))
+    assert not inside(key, 19.8, 3.8, 3.5) and inside(key, 19.8, 0, 3.5)
+    assert K.volume(key) == pytest.approx((32 * 8 + 3.14159265 * 16) * 7, rel=1e-4)
+    with pytest.raises(K.KernelError, match="longer"):
+        SP.build(part("din6885", "8×7", 8))
+
+
+def test_a_split_pin_has_an_eye_above_and_two_legs_below():
+    v = part("iso1234", "4", 40)["dims"]
+    pin = SP.build(part("iso1234", "4", 40))
+    (x0, y0, z0), (x1, y1, z1) = K.bbox(pin)
+    assert (z0, z1) == (pytest.approx(-40, abs=1e-3), pytest.approx(v["b"], abs=1e-3))
+    assert x1 - x0 == pytest.approx(v["c"], abs=1e-3)
+    assert not inside(pin, 0, 0, v["b"] / 2) and inside(pin, -v["d"] / 4, 0, -20) and not inside(pin, 0, 0, -20)
+
+
 @pytest.mark.parametrize("family, dims, says", [
     ("iso7380", {"dk": 4}, "head"),
     ("iso7380", {"s": 12}, "socket"),
@@ -141,7 +186,14 @@ def test_split_washers_and_pins_are_split():
     ("din1587", {"dk": 14}, "dome"),
     ("din1587", {"t": 15}, "thread"),
     ("iso8752", {"s": 4}, "wall"),
+    ("din471", {"d3": 22}, "shaft"),
+    ("din471", {"a": 2}, "lugs"),
+    ("din472", {"d3": 20}, "bore"),
+    ("din472", {"d5": 4}, "holes"),
+    ("iso1234", {"c": 3}, "eye"),
+    ("iso1234", {"b": 5}, "eye"),
 ])
 def test_a_size_that_cant_be_drawn_says_why(family, dims, says):
+    size = {"iso8752": "6", "din471": "20", "din472": "22", "iso1234": "4"}.get(family, "M8")
     with pytest.raises(K.KernelError, match=says):
-        SP.check(part(family, "M8" if family != "iso8752" else "6", **dims))
+        SP.check(part(family, size, **dims))
