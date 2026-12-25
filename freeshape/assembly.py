@@ -588,6 +588,7 @@ class AssemblyDoc:
         clear of their shafts — and otherwise go along whichever main axis they sit out on. Parts going the same
         way are spaced in order where they would hit (washer, then nut further out), so stacks come apart
         readably, while parts side by side lift together."""
+        from . import stdparts as SP
         insts = [i for i in self.visible_instances() if i["id"] in self.parts]
         if len(insts) < 2:
             raise K.KernelError("Insert at least two parts first")
@@ -607,7 +608,7 @@ class AssemblyDoc:
             a, b = np.asarray(a, float), np.asarray(b, float)
             c = (a + b) / 2
             src = inst["source"]
-            if src.get("kind") == "std" and src.get("family") in ("iso4762", "iso10642", "iso4017", "iso4014"):
+            if src.get("kind") == "std" and SP.is_screw(src):
                 v = self.T(inst["id"])[:3, :3] @ np.array([0, 0, 1.0])          # towards the head
             else:
                 v = self._off_face(c, boxes, tol)
@@ -671,8 +672,10 @@ class AssemblyDoc:
         return [i for i in self.instances if not i.get("hidden") and i["id"] in self.parts]
 
     def _source_key(self, src):
-        if src.get("kind") == "std":
-            return ("std", src.get("family"), src.get("size"), float(src.get("length") or 0))
+        if src.get("kind") == "std":                    # (two copies of a size can differ: the library changed)
+            dims = src.get("dims")
+            return ("std", src.get("family"), src.get("size"), float(src.get("length") or 0),
+                    tuple(sorted(dims.items())) if isinstance(dims, dict) else None)
         if src.get("kind") == "step":
             return ("step", src.get("blob"), src.get("index", 0))
         return ("studio", src.get("uid"), src.get("part"), src.get("config"))

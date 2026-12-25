@@ -8,6 +8,15 @@
   The thread runs the standard's length b from the tip (2d + 6 up to 125 mm, 2d + 12 up to 200 mm) and is a face of
   its own, so where it ends shows on the shank. Like the other screws, it slides out along its axis in an exploded
   view.
+- **Standard parts library of your own** — the sizes of the assembly's standard parts are a library file now,
+  `freeshape/assets/stdparts.json`, in the form of the profile library's, and you can have one of your own:
+  `stdparts.json` in FreeShape's data folder. A family is one kind of part — socket head, countersunk, hex head
+  screw or bolt, hex nut, washer, pin, bearing or insert — with a table of sizes, the lengths it comes in and how
+  a part of it is named; a family of yours with the id of a built-in one takes its place, any other (inch sizes,
+  a maker's range) is added to the Insert panel's list. The file is read again whenever it changes, and the panel
+  says so if it can't be used. A family can carry its name in other languages, as profile families do. A part
+  inserted keeps its own copy of its size, so an assembly stays as it is when the library changes or is opened
+  where the library isn't; parts inserted before keep being made from the library.
 - **Profile library of your own** — the Frame tool's standard sections are a library file now, and you can have
   one of your own: `profiles.json` in FreeShape's data folder, in the form of the built-in one
   (`freeshape/assets/profiles.json`). A family is a parametric sketch with a table of named sizes; a family of

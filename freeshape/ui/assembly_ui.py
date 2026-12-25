@@ -291,9 +291,15 @@ class InsertPanel(QFrame):
         form.setContentsMargins(0, 0, 0, 0)
         title = QLabel("<b>Standard parts</b>")
         form.addRow(title)
+        fams = SP.families()
+        if SP.user_error():                             # your own stdparts.json can't be used: say why
+            bad = QLabel(f"Your standard parts library isn't used: {SP.user_error()}")
+            bad.setWordWrap(True)
+            bad.setObjectName("muted")
+            form.addRow(bad)
         self.std_family = QComboBox()
-        for key, (label, *_rest) in SP.FAMILIES.items():
-            self.std_family.addItem(label, key)
+        for key, fam in fams.items():
+            self.std_family.addItem(SP.shown_label(fam), key)
         self.std_size = QComboBox()
         self.std_len = QComboBox()
         form.addRow("Type:", self.std_family)
@@ -311,19 +317,17 @@ class InsertPanel(QFrame):
         form.addRow(row)
 
         def sizes():
-            fam = self.std_family.currentData()
+            fam = fams[self.std_family.currentData()]
             self.std_size.blockSignals(True)
             self.std_size.clear()
-            self.std_size.addItems(SP.FAMILIES[fam][1])
-            pick = {"bearing": "608", "iso8734": "4"}.get(fam, "M3")
-            if self.std_size.findText(pick) >= 0:
-                self.std_size.setCurrentText(pick)
+            self.std_size.addItems(list(fam["sizes"]))
+            self.std_size.setCurrentText(fam["default"])
             self.std_size.blockSignals(False)
             lengths()
 
         def lengths():
             fam, size = self.std_family.currentData(), self.std_size.currentText()
-            ls = SP.lengths_for(fam, size) if size else None
+            ls = SP.lengths_for(fam, size) if size in fams.get(fam, {}).get("sizes", {}) else None
             self.std_len.clear()
             self.std_len.setVisible(ls is not None)
             self.std_len_label.setVisible(ls is not None)
@@ -338,9 +342,12 @@ class InsertPanel(QFrame):
 
     def _insert_std(self):
         from .. import stdparts as SP
-        spec = {"kind": "std", "family": self.std_family.currentData(), "size": self.std_size.currentText()}
-        if self.std_len.isVisible() and self.std_len.currentData():
-            spec["length"] = float(self.std_len.currentData())
+        length = self.std_len.currentData()             # (None: the part has no length, and the list is empty)
+        try:
+            spec = SP.spec(self.std_family.currentData(), self.std_size.currentText(), length)
+        except K.KernelError as e:                      # (the library changed since the panel was opened)
+            self.msg.setText(str(e))
+            return
         n = self.ctl.insert_std(spec, self.std_qty.value())
         if n:
             self.msg.setText(f"Inserted {n} × {SP.name(spec)}")

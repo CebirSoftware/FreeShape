@@ -1,10 +1,33 @@
 """Standard parts, made on the spot from ISO / DIN size tables — no downloads, works offline.
 
-Every part is described by a small dict (its "source" in an assembly), e.g.
-    {"kind": "std", "family": "iso4762", "size": "M5", "length": 16}
-and `build(spec)` makes its solid. Threads are shown as plain cylinders at the nominal diameter, as most CAD
-libraries do; dimensions follow the standards' nominal values. A bolt threaded only near its tip (ISO 4014)
-has its thread as a face of its own, so where the thread ends shows.
+The size tables are data: a library of families, assets/stdparts.json, in the form of the profile library. A family
+is one kind of part (its "shape": which of the drawings below makes it) with a table of sizes:
+
+    {"id": "iso4017", "label": "Hex head screw — ISO 4017", "standard": "ISO 4017", "shape": "hex_head_screw",
+     "color": [0.66, 0.68, 0.71], "dims": ["d", "s", "k"], "lengths": [3, 4, 5, ...],
+     "sizes": [["M3", 3, 5.5, 2], ["M4", 4, 7, 2.8], ...]}
+
+`dims` names the numbers each size gives, in the order its row gives them; they must be the ones its shape is
+drawn from (SHAPES), in mm. A shape that has a length (screws, bolts, pins) needs `lengths`, the lengths offered:
+for a size, those from 1.5 to 12 times its diameter, or those in its `length_ranges` entry ({size: [shortest,
+longest]}) if it has one. A family may also have `name` — how a part of it is called, "{standard} {size} ×
+{length}" if it has a length, else "{standard} {size}"; {label}, {size}, {length} and its dims can be used —
+`default` (the size first offered) and `label_translations`, its name in other languages by the interface's
+language code, as in the profile library.
+
+Your own library is a file of the same form, stdparts.json in FreeShape's data folder (user_path()): a family in it
+with the id of a built-in one takes its place, sizes and all; any other is added after the built-in ones. The file
+is read again whenever it has changed.
+
+A part in an assembly is described by a small dict (its "source"). spec() makes it with a copy of what its size
+is, so the assembly stays as it is when the library changes or is opened where the library isn't:
+    {"kind": "std", "family": "iso4762", "size": "M5", "length": 16, "shape": "socket_head_screw",
+     "dims": {"d": 5, "dk": 8.5, "k": 5, "s": 4, "t": 2.5}, "name": "ISO 4762 M5 × 16", "color": [...]}
+and `build(spec)` makes its solid. One without the copy (made before there was one) is looked up in the library.
+
+Threads are shown as plain cylinders at the nominal diameter, as most CAD libraries do; dimensions follow the
+standards' nominal values. A bolt threaded only near its tip (ISO 4014) has its thread as a face of its own, so
+where the thread ends shows.
 
 Placement, so a mate on the obvious face just works:
 * screws and bolts: axis along Z, the underside of the head on z = 0, head above, shank going down (-Z);
@@ -12,115 +35,397 @@ Placement, so a mate on the obvious face just works:
 """
 from __future__ import annotations
 
+import json
 import math
-
-import numpy as np
+import os
+import string
 
 from . import kernel as K
+from .i18n import SOURCE, language, tr
 
-# --------------------------------------------------------------------------- size tables (mm)
-# ISO 4762 socket head cap screw: d -> (head diameter dk, head height k, hex socket s, socket depth t)
-ISO4762 = {"M2": (3.8, 2.0, 1.5, 1.0), "M2.5": (4.5, 2.5, 2.0, 1.1), "M3": (5.5, 3.0, 2.5, 1.3),
-           "M4": (7.0, 4.0, 3.0, 2.0), "M5": (8.5, 5.0, 4.0, 2.5), "M6": (10.0, 6.0, 5.0, 3.0),
-           "M8": (13.0, 8.0, 6.0, 4.0), "M10": (16.0, 10.0, 8.0, 5.0), "M12": (18.0, 12.0, 10.0, 6.0),
-           "M16": (24.0, 16.0, 14.0, 8.0), "M20": (30.0, 20.0, 17.0, 10.0)}
-# ISO 10642 countersunk socket screw: d -> (head diameter dk, socket s, socket depth t); 90° head
-ISO10642 = {"M3": (6.72, 2.0, 1.1), "M4": (8.96, 2.5, 1.5), "M5": (11.2, 3.0, 1.9), "M6": (13.44, 4.0, 2.2),
-            "M8": (17.92, 5.0, 3.0), "M10": (22.4, 6.0, 3.6), "M12": (26.88, 8.0, 4.3)}
-# ISO 4017 hex head screw: d -> (across flats s, head height k)
-ISO4017 = {"M3": (5.5, 2.0), "M4": (7.0, 2.8), "M5": (8.0, 3.5), "M6": (10.0, 4.0), "M8": (13.0, 5.3),
-           "M10": (16.0, 6.4), "M12": (18.0, 7.5), "M16": (24.0, 10.0), "M20": (30.0, 12.5)}
-# ISO 4014 hex head bolt, threaded only near its tip: the head of ISO 4017; d -> (shortest, longest length)
-ISO4014 = {"M3": (20, 30), "M4": (25, 40), "M5": (25, 50), "M6": (30, 60), "M8": (40, 80), "M10": (45, 100),
-           "M12": (50, 120), "M16": (65, 160), "M20": (80, 200)}
-# ISO 4032 hex nut: d -> (across flats s, height m)
-ISO4032 = {"M2": (4.0, 1.6), "M2.5": (5.0, 2.0), "M3": (5.5, 2.4), "M4": (7.0, 3.2), "M5": (8.0, 4.7),
-           "M6": (10.0, 5.2), "M8": (13.0, 6.8), "M10": (16.0, 8.4), "M12": (18.0, 10.8), "M16": (24.0, 14.8),
-           "M20": (30.0, 18.0)}
-# ISO 7089 plain washer: d -> (inner d1, outer d2, thickness h)
-ISO7089 = {"M2": (2.2, 5.0, 0.3), "M2.5": (2.7, 6.0, 0.5), "M3": (3.2, 7.0, 0.5), "M4": (4.3, 9.0, 0.8),
-           "M5": (5.3, 10.0, 1.0), "M6": (6.4, 12.0, 1.6), "M8": (8.4, 16.0, 1.6), "M10": (10.5, 20.0, 2.0),
-           "M12": (13.0, 24.0, 2.5), "M16": (17.0, 30.0, 3.0), "M20": (21.0, 37.0, 3.0)}
-# ISO 8734 dowel pin: diameters (mm)
-ISO8734 = ["2", "2.5", "3", "4", "5", "6", "8", "10", "12"]
-# deep-groove ball bearings: designation -> (bore d, outside D, width B)
-BEARINGS = {"623": (3, 10, 4), "624": (4, 13, 5), "625": (5, 16, 5), "626": (6, 19, 6), "688": (8, 16, 5),
-            "608": (8, 22, 7), "6800": (10, 19, 5), "6000": (10, 26, 8), "6001": (12, 28, 8), "6002": (15, 32, 9),
-            "6003": (17, 35, 10), "6200": (10, 30, 9), "6201": (12, 32, 10), "6202": (15, 35, 11),
-            "6203": (17, 40, 12), "6204": (20, 47, 14), "6205": (25, 52, 15)}
-# heat-set threaded inserts for plastic (common sizes): d -> (outer diameter, length)
-INSERTS = {"M2": (3.6, 3.0), "M2.5": (4.0, 4.0), "M3": (4.6, 4.0), "M4": (5.6, 5.0), "M5": (6.4, 6.0),
-           "M6": (8.0, 8.0)}
+BUILTIN = os.path.join(os.path.dirname(__file__), "assets", "stdparts.json")
+DEFAULT_COLOR = (0.66, 0.68, 0.71)
 
-SCREW_LENGTHS = [3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120]
-BOLT_LENGTHS = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 180, 200]
-PIN_LENGTHS = [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30, 35, 40, 45, 50, 60]
 
-FAMILIES = {
-    # family: (label, sizes, lengths or None, colour)
-    "iso4762": ("Socket head cap screw — ISO 4762", list(ISO4762), SCREW_LENGTHS, (0.25, 0.26, 0.28)),
-    "iso10642": ("Countersunk socket screw — ISO 10642", list(ISO10642), SCREW_LENGTHS, (0.25, 0.26, 0.28)),
-    "iso4017": ("Hex head screw — ISO 4017", list(ISO4017), SCREW_LENGTHS, (0.66, 0.68, 0.71)),
-    "iso4014": ("Hex head bolt — ISO 4014", list(ISO4014), BOLT_LENGTHS, (0.66, 0.68, 0.71)),
-    "iso4032": ("Hex nut — ISO 4032", list(ISO4032), None, (0.66, 0.68, 0.71)),
-    "iso7089": ("Plain washer — ISO 7089", list(ISO7089), None, (0.72, 0.74, 0.77)),
-    "iso8734": ("Dowel pin — ISO 8734", ISO8734, PIN_LENGTHS, (0.70, 0.72, 0.75)),
-    "bearing": ("Deep groove ball bearing", list(BEARINGS), None, (0.62, 0.64, 0.68)),
-    "insert": ("Heat-set threaded insert", list(INSERTS), None, (0.80, 0.66, 0.36)),
+class LibraryError(ValueError):
+    """A library file that can't be used; the message says what is wrong with it."""
+
+
+def _g(x):
+    return "%g" % x
+
+
+# --------------------------------------------------------------------------- shapes
+# shape: (the dims it is drawn from, whether it has a length, [(what must hold, what to say if it doesn't)])
+SHAPES = {
+    "socket_head_screw": (("d", "dk", "k", "s", "t"), True, [
+        (lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
+        (lambda v: v["s"] / math.cos(math.radians(30)) < v["dk"], "the socket (s) must fit in the head (dk)"),
+        (lambda v: v["t"] < v["k"], "the socket (t) must be less deep than the head (k)")]),
+    "countersunk_screw": (("d", "dk", "s", "t"), True, [
+        (lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
+        (lambda v: v["s"] / math.cos(math.radians(30)) < v["dk"], "the socket (s) must fit in the head (dk)"),
+        (lambda v: v["t"] < (v["dk"] - v["d"]) / 2, "the socket (t) must be less deep than the 90° head")]),
+    "hex_head_screw": (("d", "s", "k"), True, [
+        (lambda v: v["s"] > v["d"], "the head (s) must be wider than the screw (d)")]),
+    "hex_head_bolt": (("d", "s", "k"), True, [
+        (lambda v: v["s"] > v["d"], "the head (s) must be wider than the bolt (d)")]),
+    "hex_nut": (("d", "s", "m"), False, [
+        (lambda v: v["s"] > v["d"], "the nut (s) must be wider than its hole (d)")]),
+    "washer": (("d1", "d2", "h"), False, [
+        (lambda v: v["d2"] > v["d1"], "the outside (d2) must be wider than the hole (d1)")]),
+    "pin": (("d",), True, []),
+    "bearing": (("d", "D", "B"), False, [
+        (lambda v: v["D"] > v["d"], "the outside (D) must be wider than the bore (d)")]),
+    "insert": (("d", "D", "l"), False, [
+        (lambda v: v["D"] > v["d"], "the outside (D) must be wider than the thread (d)")]),
 }
+SCREWS = ("socket_head_screw", "countersunk_screw", "hex_head_screw", "hex_head_bolt")   # come out head first
 
 
-def _d(size):
-    return float(str(size).lstrip("M"))
+def has_length(shape) -> bool:
+    return SHAPES[shape][1]
+
+
+def size_problem(shape, values) -> str:
+    """What is wrong with the numbers `values` ({dim: mm}) for a part of the shape ("" if nothing)."""
+    if not all(values[k] > 0 for k in SHAPES[shape][0]):
+        return "every size must be more than 0"
+    return next((msg for ok, msg in SHAPES[shape][2] if not ok(values)), "")
+
+
+# --------------------------------------------------------------------------- reading a library
+def _is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _names(fid, raw):
+    names = raw.get("label_translations") or {}
+    if not isinstance(names, dict) or not all(isinstance(k, str) and k and isinstance(v, str) and v.strip()
+                                              for k, v in names.items()):
+        raise LibraryError(f"{fid}: label_translations must give a name for each language code")
+    return {k: v.strip() for k, v in names.items()}
+
+
+def _lengths(fid, raw, sizes):
+    lengths = raw.get("lengths")
+    if not isinstance(lengths, list) or not lengths or not all(_is_number(L) and L > 0 for L in lengths):
+        raise LibraryError(f"{fid}: lengths must be a list of lengths in mm")
+    ranges = raw.get("length_ranges") or {}
+    if not isinstance(ranges, dict):
+        raise LibraryError(f"{fid}: length_ranges must give [shortest, longest] for a size")
+    out = {}
+    for size, rng in ranges.items():
+        if size not in sizes:
+            raise LibraryError(f"{fid}: length_ranges has a size {size!r} the family hasn't got")
+        if not (isinstance(rng, list) and len(rng) == 2 and all(_is_number(L) for L in rng) and 0 < rng[0] <= rng[1]):
+            raise LibraryError(f"{fid} {size}: its length range must be [shortest, longest]")
+        if not any(rng[0] <= L <= rng[1] for L in lengths):
+            raise LibraryError(f"{fid} {size}: none of the lengths is in its range")
+        out[size] = (float(rng[0]), float(rng[1]))
+    return sorted(float(L) for L in set(lengths)), out
+
+
+def read_family(raw):
+    """A family as the rest of FreeShape uses it, from its form in a library file: {id, label, standard, shape,
+    name, color, default, dims: (names), sizes: {name: {dim: value}}, lengths: [..] or None, length_ranges:
+    {size: (shortest, longest)}}, and label_translations if it has any."""
+    if not isinstance(raw, dict):
+        raise LibraryError("A family must be an object")
+    fid = raw.get("id")
+    if not isinstance(fid, str) or not fid:
+        raise LibraryError("A family needs an id")
+    shape = raw.get("shape")
+    if shape not in SHAPES:
+        raise LibraryError(f"{fid}: unknown shape {shape!r}; it must be one of {', '.join(SHAPES)}")
+    need = SHAPES[shape][0]
+    dims = raw.get("dims")
+    if not isinstance(dims, list) or sorted(dims) != sorted(need):
+        raise LibraryError(f"{fid}: dims must be {', '.join(need)} (in any order): what a {shape} is drawn from")
+    sizes = {}
+    for row in raw.get("sizes") or []:
+        if not isinstance(row, list) or len(row) != len(dims) + 1 or not isinstance(row[0], str) or not row[0]:
+            raise LibraryError(f"{fid}: a size is its name and {len(dims)} numbers ({', '.join(dims)}): {row!r}")
+        if not all(_is_number(v) for v in row[1:]):
+            raise LibraryError(f"{fid} {row[0]}: its sizes must be numbers")
+        if row[0] in sizes:
+            raise LibraryError(f"{fid}: the size name {row[0]!r} is used twice")
+        values = {k: float(v) for k, v in zip(dims, row[1:])}
+        broken = size_problem(shape, values)
+        if broken:
+            raise LibraryError(f"{fid} {row[0]}: {broken}")
+        sizes[row[0]] = values
+    if not sizes:
+        raise LibraryError(f"{fid}: a family needs at least one size")
+    lengths, ranges = _lengths(fid, raw, sizes) if has_length(shape) else (None, {})
+    color = raw.get("color", list(DEFAULT_COLOR))
+    if not (isinstance(color, list) and len(color) == 3 and all(_is_number(c) and 0 <= c <= 1 for c in color)):
+        raise LibraryError(f"{fid}: color must be [red, green, blue], each from 0 to 1")
+    standard = str(raw.get("standard") or "")
+    template = raw.get("name") or ("{standard} {size} × {length}" if has_length(shape) else "{standard} {size}")
+    if not isinstance(template, str):
+        raise LibraryError(f"{fid}: name must be text")
+    first = next(iter(sizes))
+    try:
+        _name(template, dict(label=str(raw.get("label") or fid), standard=standard), first, sizes[first],
+              lengths[0] if lengths else None)
+    except (KeyError, IndexError, ValueError):
+        known = ", ".join("{%s}" % k for k in ("label", "standard", "size") + (("length",) if lengths else ())
+                          + tuple(dims))
+        raise LibraryError(f"{fid}: name can use {known}: {template!r}") from None
+    default = raw.get("default")
+    out = dict(id=fid, label=str(raw.get("label") or fid), standard=standard, shape=shape, name=template,
+               color=tuple(float(c) for c in color), default=default if default in sizes else first,
+               dims=tuple(dims), sizes=sizes, lengths=lengths, length_ranges=ranges)
+    names = _names(fid, raw)
+    if names:
+        out["label_translations"] = names
+    return out
+
+
+def read_library(data):
+    """{family id: family} from a library file's content, in the file's order."""
+    if not isinstance(data, dict) or not isinstance(data.get("families"), list):
+        raise LibraryError('A standard parts library is an object with a "families" list')
+    out = {}
+    for raw in data["families"]:
+        fam = read_family(raw)
+        if fam["id"] in out:
+            raise LibraryError(f"The family id {fam['id']!r} is used twice")
+        out[fam["id"]] = fam
+    return out
+
+
+def load_file(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise LibraryError(f"{os.path.basename(path)} can't be read: {e}") from None
+    return read_library(data)
+
+
+# --------------------------------------------------------------------------- writing a library
+def _number(v):
+    return int(v) if float(v).is_integer() else float(v)
+
+
+def family_data(fam):
+    """A family in its form in a library file (what read_family() reads)."""
+    out = dict(id=fam["id"], label=fam["label"])
+    if fam.get("label_translations"):
+        out["label_translations"] = dict(fam["label_translations"])
+    out.update(standard=fam["standard"], shape=fam["shape"])
+    if fam["name"] != ("{standard} {size} × {length}" if fam["lengths"] is not None else "{standard} {size}"):
+        out["name"] = fam["name"]
+    out.update(color=[_number(c) for c in fam["color"]], default=fam["default"], dims=list(fam["dims"]))
+    if fam["lengths"] is not None:
+        out["lengths"] = [_number(L) for L in fam["lengths"]]
+    if fam["length_ranges"]:
+        out["length_ranges"] = {k: [_number(a), _number(b)] for k, (a, b) in fam["length_ranges"].items()}
+    out["sizes"] = [[name] + [_number(values[k]) for k in fam["dims"]] for name, values in fam["sizes"].items()]
+    return out
+
+
+def library_data(fams):
+    """A library file's content for the families `fams` ({id: family}, or a list of them)."""
+    fams = list(fams.values()) if isinstance(fams, dict) else list(fams)
+    return {"version": 1, "families": [family_data(f) for f in fams]}
+
+
+def library_text(data):
+    """A library file's content as it is written: a family's head on a line, then a size to a line, so the tables
+    read and compare well."""
+    out = ["{", f' "version": {json.dumps(data["version"])},', ' "families": [']
+    for i, fam in enumerate(data["families"]):
+        head = {k: v for k, v in fam.items() if k != "sizes"}
+        out.append("  " + json.dumps(head, ensure_ascii=False)[:-1] + ', "sizes": [')
+        out += ["   " + json.dumps(row, ensure_ascii=False) + ("," if j < len(fam["sizes"]) - 1 else "")
+                for j, row in enumerate(fam["sizes"])]
+        out.append("  ]}" + ("," if i < len(data["families"]) - 1 else ""))
+    return "\n".join(out + [" ]", "}"]) + "\n"
+
+
+def save_file(path, fams):
+    """Write the families `fams` as a library file. They are checked first: LibraryError if they wouldn't be read
+    back."""
+    data = library_data(fams)
+    read_library(data)
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        tmp = path + ".part"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(library_text(data))
+        os.replace(tmp, path)                           # (the file is never left half written)
+    except OSError as e:
+        raise LibraryError(f"{os.path.basename(path)} can't be written: {e}") from None
+
+
+# --------------------------------------------------------------------------- the library in use
+_builtin = None
+_user = (None, {}, "")              # (what was read: (path, time changed, size); its families; what is wrong with it)
+
+
+def builtin():
+    """The library FreeShape comes with."""
+    global _builtin
+    if _builtin is None:
+        _builtin = load_file(BUILTIN)
+    return _builtin
+
+
+def user_path() -> str:
+    """Where your own library is: $FREESHAPE_STDPARTS, or stdparts.json in FreeShape's data folder."""
+    env = os.environ.get("FREESHAPE_STDPARTS")
+    if env:
+        return env
+    base = None
+    try:
+        from PySide6.QtCore import QStandardPaths
+        g = QStandardPaths.writableLocation(QStandardPaths.GenericDataLocation)
+        base = os.path.join(g, "FreeShape") if g else None
+    except Exception:
+        pass
+    return os.path.normpath(os.path.join(base or os.path.expanduser("~/.freeshape"), "stdparts.json"))
+
+
+def _read_user():
+    """Your own library's families, read again if the file has changed. A file that can't be used gives none, and
+    user_error() says why."""
+    global _user
+    path = user_path()
+    try:
+        st = os.stat(path)
+        stamp = (path, st.st_mtime_ns, st.st_size)
+    except OSError:
+        stamp = (path, None, None)
+    if stamp != _user[0]:
+        fams, error = {}, ""
+        if stamp[1] is not None:
+            try:
+                fams = load_file(path)
+            except LibraryError as e:
+                error = str(e)
+        _user = (stamp, fams, error)
+    return _user[1]
+
+
+def user():
+    """{family id: family}: the families of your own library."""
+    return _read_user()
+
+
+def user_error() -> str:
+    """What is wrong with your own library's file ("" if nothing: it is used, or there isn't one)."""
+    _read_user()
+    return _user[2]
+
+
+def families():
+    """{family id: family}: every family offered, in the order they are listed. The built-in ones, each replaced by
+    yours of the same id if there is one, then the rest of yours."""
+    own = _read_user()
+    if not own:
+        return builtin()
+    out = {fid: own.get(fid, fam) for fid, fam in builtin().items()}
+    out.update({fid: fam for fid, fam in own.items() if fid not in out})
+    return out
+
+
+def shown_label(fam) -> str:
+    """The family's name as it is listed, in the interface's language: from its label_translations, or for a
+    built-in family without one, from the interface's translations. One of yours (or a built-in one you renamed)
+    without a name for the language is shown as it is written."""
+    code = language()
+    if code != SOURCE:
+        names = fam.get("label_translations") or {}
+        for c in (code, code.split("_")[0]):
+            if names.get(c):
+                return names[c]
+    own = builtin().get(fam["id"])
+    return tr(fam["label"]) if own is not None and own["label"] == fam["label"] else fam["label"]
 
 
 def lengths_for(family, size):
-    """Lengths that make sense for a screw / pin of this size (2× to 12× the diameter, within the standard
-    range), or None for parts without a length."""
-    lens = FAMILIES[family][2]
+    """The lengths offered for a part of this family and size: those in its length range if it has one, else those
+    from 1.5 to 12 times its diameter (at least up to 20); None for parts without a length."""
+    fam = families()[family]
+    lens = fam["lengths"]
     if lens is None:
         return None
-    if family == "iso4014":                             # the standard gives each size its own range
-        lo, hi = ISO4014[size]
+    if size in fam["length_ranges"]:
+        lo, hi = fam["length_ranges"][size]
         return [L for L in lens if lo <= L <= hi]
-    d = _d(size)
+    d = fam["sizes"][size]["d"]
     ok = [L for L in lens if 1.5 * d <= L <= max(12 * d, 20)]
     return ok or lens
 
 
-def thread_length(size, length):
-    """How far an ISO 4014 bolt is threaded from its tip (the standard's reference length b)."""
-    d = _d(size)
-    return 2 * d + (6 if length <= 125 else 12 if length <= 200 else 25)
+def _name(template, fam, size, values, length):
+    fields = {k: _g(v) for k, v in values.items()}
+    fields.update(label=fam["label"], standard=fam["standard"], size=size)
+    if length is not None:
+        fields["length"] = _g(length)
+    return string.Formatter().vformat(template, (), fields).strip()
 
 
-def name(spec):
-    fam, size = spec["family"], spec["size"]
-    L = spec.get("length")
-    if fam == "bearing":
-        d, D, B = BEARINGS[size]
-        return f"Bearing {size} ({d}×{D}×{B})"
-    if fam == "insert":
-        return f"Heat-set insert {size}"
-    if fam == "iso8734":
-        return f"ISO 8734 dowel Ø{size} × {L:g}"
-    std = {"iso4762": "ISO 4762", "iso10642": "ISO 10642", "iso4017": "ISO 4017", "iso4014": "ISO 4014",
-           "iso4032": "ISO 4032", "iso7089": "ISO 7089"}[fam]
-    return f"{std} {size} × {L:g}" if L else f"{std} {size}"
-
-
-def color(spec):
-    return FAMILIES[spec["family"]][3]
-
-
-def check(spec):
-    fam = spec.get("family")
-    if fam not in FAMILIES:
-        raise K.KernelError(f"Unknown standard part family “{fam}”")
-    if spec.get("size") not in FAMILIES[fam][1]:
-        raise K.KernelError(f"{FAMILIES[fam][0]} has no size {spec.get('size')}")
-    if FAMILIES[fam][2] is not None and not spec.get("length"):
+def spec(family, size, length=None):
+    """The source of a part of the library's family and size: what an assembly keeps, with a copy of its size."""
+    fam = families().get(family)
+    if fam is None:
+        raise K.KernelError(f"The standard parts library has no family “{family}”")
+    if size not in fam["sizes"]:
+        raise K.KernelError(f"{fam['label']} has no size {size}")
+    if has_length(fam["shape"]) and not length:
         raise K.KernelError("Choose a length")
+    values = fam["sizes"][size]
+    out = {"kind": "std", "family": family, "size": size}
+    if has_length(fam["shape"]):
+        out["length"] = float(length)
+    out.update(shape=fam["shape"], dims={k: _number(v) for k, v in values.items()},
+               name=_name(fam["name"], fam, size, values, out.get("length")), color=list(fam["color"]))
+    return out
+
+
+def _full(spec_):
+    """The spec with its copy of the size: its own if it has one, else the library's."""
+    if spec_.get("shape") in SHAPES and isinstance(spec_.get("dims"), dict):
+        return spec_
+    return {**spec(spec_.get("family"), spec_.get("size"), spec_.get("length")), **spec_}
+
+
+def name(spec_):
+    return _full(spec_)["name"]
+
+
+def color(spec_):
+    return tuple(_full(spec_).get("color") or DEFAULT_COLOR)
+
+
+def is_screw(spec_) -> bool:
+    """Is it a screw or bolt (one that comes out of its hole head first in an exploded view)?"""
+    try:
+        return _full(spec_)["shape"] in SCREWS
+    except K.KernelError:
+        return False
+
+
+def check(spec_):
+    full = _full(spec_)
+    shape, dims = full["shape"], full["dims"]
+    if set(dims) != set(SHAPES[shape][0]) or not all(_is_number(v) for v in dims.values()):
+        raise K.KernelError(f"A {shape} needs the sizes {', '.join(SHAPES[shape][0])}")
+    broken = size_problem(shape, dims)
+    if broken:
+        raise K.KernelError(f"{full.get('name') or shape}: {broken}")
+    if has_length(shape) and not (_is_number(full.get("length")) and full["length"] > 0):
+        raise K.KernelError("Choose a length")
+    return full
+
+
+def thread_length(d, length):
+    """How far an ISO 4014 bolt of diameter d is threaded from its tip (the standard's reference length b)."""
+    return 2 * d + (6 if length <= 125 else 12 if length <= 200 else 25)
 
 
 # --------------------------------------------------------------------------- solids
@@ -164,50 +469,45 @@ def _cone(r0, r1, z0, h):
 _CACHE: dict = {}
 
 
-def build(spec):
+def build(spec_):
     """The solid for a standard part spec (cached)."""
-    check(spec)
-    key = (spec["family"], spec["size"], float(spec.get("length") or 0))
+    full = check(spec_)
+    shape, v = full["shape"], {k: float(x) for k, x in full["dims"].items()}
+    L = float(full.get("length") or 0)
+    key = (shape, tuple(sorted(v.items())), L)
     if key in _CACHE:
         return _CACHE[key]
-    fam, size = spec["family"], spec["size"]
-    L = float(spec.get("length") or 0)
     Z = (0, 0, 1)
-    if fam == "iso4762":
-        d = _d(size)
-        dk, k, s, t = ISO4762[size]
-        shape = K.fuse(K.cylinder((0, 0, 0), Z, dk / 2, k), K.cylinder((0, 0, -L), Z, d / 2, L))
-        shape = K.cut(shape, _hex_prism(s, t + 0.01, k - t))
-    elif fam == "iso10642":
-        d = _d(size)
-        dk, s, t = ISO10642[size]
+    if shape == "socket_head_screw":
+        d, dk, k, s, t = v["d"], v["dk"], v["k"], v["s"], v["t"]
+        solid = K.fuse(K.cylinder((0, 0, 0), Z, dk / 2, k), K.cylinder((0, 0, -L), Z, d / 2, L))
+        solid = K.cut(solid, _hex_prism(s, t + 0.01, k - t))
+    elif shape == "countersunk_screw":
+        d, dk, s, t = v["d"], v["dk"], v["s"], v["t"]
         k = (dk - d) / 2                                # 90° head
         head = _cone(d / 2, dk / 2, -k, k)
-        shape = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L - k))
-        shape = K.cut(shape, _hex_prism(s, t + 0.01, -t))
+        solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L - k))
+        solid = K.cut(solid, _hex_prism(s, t + 0.01, -t))
         # countersunk screws sit with the top of the head on z = 0 (flush in the part)
-    elif fam == "iso4017":
-        d = _d(size)
-        s, k = ISO4017[size]
-        shape = K.fuse(_hex_prism(s, k), K.cylinder((0, 0, -L), Z, d / 2, L))
-    elif fam == "iso4014":
-        d = _d(size)
-        s, k = ISO4017[size]
-        b = thread_length(size, L)
-        head = K.fuse(_hex_prism(s, k), K.cylinder((0, 0, b - L), Z, d / 2, L - b))
-        shape = _glued(head, K.cylinder((0, 0, -L), Z, d / 2, b))
-    elif fam == "iso4032":
-        d = _d(size)
-        s, m = ISO4032[size]
-        shape = K.cut(_hex_prism(s, m), K.cylinder((0, 0, -1), Z, d / 2, m + 2))
-    elif fam == "iso7089":
-        d1, d2, h = ISO7089[size]
-        shape = K.cut(K.cylinder((0, 0, 0), Z, d2 / 2, h), K.cylinder((0, 0, -1), Z, d1 / 2, h + 2))
-    elif fam == "iso8734":
-        d = float(size)
-        shape = K.cylinder((0, 0, 0), Z, d / 2, L)
-    elif fam == "bearing":
-        d, D, B = BEARINGS[size]
+    elif shape == "hex_head_screw":
+        solid = K.fuse(_hex_prism(v["s"], v["k"]), K.cylinder((0, 0, -L), Z, v["d"] / 2, L))
+    elif shape == "hex_head_bolt":
+        d = v["d"]
+        b = thread_length(d, L)
+        if b >= L:                                      # (threaded all the way: no shank to show)
+            solid = K.fuse(_hex_prism(v["s"], v["k"]), K.cylinder((0, 0, -L), Z, d / 2, L))
+        else:
+            head = K.fuse(_hex_prism(v["s"], v["k"]), K.cylinder((0, 0, b - L), Z, d / 2, L - b))
+            solid = _glued(head, K.cylinder((0, 0, -L), Z, d / 2, b))
+    elif shape == "hex_nut":
+        solid = K.cut(_hex_prism(v["s"], v["m"]), K.cylinder((0, 0, -1), Z, v["d"] / 2, v["m"] + 2))
+    elif shape == "washer":
+        d1, d2, h = v["d1"], v["d2"], v["h"]
+        solid = K.cut(K.cylinder((0, 0, 0), Z, d2 / 2, h), K.cylinder((0, 0, -1), Z, d1 / 2, h + 2))
+    elif shape == "pin":
+        solid = K.cylinder((0, 0, 0), Z, v["d"] / 2, L)
+    elif shape == "bearing":
+        d, D, B = v["d"], v["D"], v["B"]
         ring = K.cut(K.cylinder((0, 0, 0), Z, D / 2, B), K.cylinder((0, 0, -1), Z, d / 2, B + 2))
         # the shields between the rings, set in a little on both sides, so it reads as a bearing
         rin, rout = d / 2 + (D - d) * 0.2, D / 2 - (D - d) * 0.16
@@ -215,19 +515,18 @@ def build(spec):
         for z0 in (-1.0, B - dep):
             groove = K.cut(K.cylinder((0, 0, z0), Z, rout, dep + 1), K.cylinder((0, 0, z0 - 1), Z, rin, dep + 3))
             ring = K.cut(ring, groove)
-        shape = ring
-    elif fam == "insert":
-        d = _d(size)
-        od, ln = INSERTS[size]
+        solid = ring
+    elif shape == "insert":
+        d, od, ln = v["d"], v["D"], v["l"]
         body = K.cylinder((0, 0, 0), Z, od / 2, ln)
         for z0 in (ln * 0.25, ln * 0.6):                # knurl bands
             band = K.cut(K.cylinder((0, 0, z0), Z, od / 2 + 1, ln * 0.12),
                          K.cylinder((0, 0, z0 - 1), Z, od / 2 - 0.25, ln * 0.12 + 2))
             body = K.cut(body, band)
-        shape = K.cut(body, K.cylinder((0, 0, -1), Z, d / 2, ln + 2))
+        solid = K.cut(body, K.cylinder((0, 0, -1), Z, d / 2, ln + 2))
     else:
-        raise K.KernelError(f"Unknown standard part family “{fam}”")
+        raise K.KernelError(f"Unknown standard part shape “{shape}”")
     if len(_CACHE) > 200:
         _CACHE.clear()
-    _CACHE[key] = shape
-    return shape
+    _CACHE[key] = solid
+    return solid

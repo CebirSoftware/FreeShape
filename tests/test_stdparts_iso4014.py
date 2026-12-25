@@ -16,18 +16,20 @@ def test_each_size_offers_the_lengths_of_the_standard():
     assert SP.lengths_for("iso4014", "M3") == [20, 25, 30]
     assert SP.lengths_for("iso4014", "M8") == [40, 45, 50, 55, 60, 65, 70, 80]
     assert SP.lengths_for("iso4014", "M20")[0] == 80 and SP.lengths_for("iso4014", "M20")[-1] == 200
-    for size, (lo, hi) in SP.ISO4014.items():
+    fam = SP.families()["iso4014"]
+    for size, (lo, hi) in fam["length_ranges"].items():
         lens = SP.lengths_for("iso4014", size)
         assert lens and lens[0] == lo and lens[-1] == hi, size
-        assert all(L > SP.thread_length(size, L) for L in lens), size     # always some plain shank
+        assert all(L > SP.thread_length(fam["sizes"][size]["d"], L) for L in lens), size     # always some shank
+    assert set(fam["length_ranges"]) == set(fam["sizes"])
 
 
 def test_the_thread_length_follows_the_standard():
-    assert SP.thread_length("M8", 50) == 22                 # 2d + 6 up to 125
-    assert SP.thread_length("M16", 125) == 38
-    assert SP.thread_length("M16", 140) == 44               # 2d + 12 up to 200
-    assert SP.thread_length("M20", 200) == 52
-    assert SP.thread_length("M20", 220) == 65               # 2d + 25 beyond
+    assert SP.thread_length(8, 50) == 22                 # 2d + 6 up to 125
+    assert SP.thread_length(16, 125) == 38
+    assert SP.thread_length(16, 140) == 44               # 2d + 12 up to 200
+    assert SP.thread_length(20, 200) == 52
+    assert SP.thread_length(20, 220) == 65               # 2d + 25 beyond
 
 
 @pytest.mark.parametrize("size, L", [("M3", 20), ("M8", 60), ("M16", 140), ("M20", 200)])
@@ -36,16 +38,18 @@ def test_the_bolt_is_one_solid_with_the_thread_end_showing(size, L):
     shp = SP.build(spec)
     assert K.is_valid(shp) and len(K.solids(shp)) == 1
     d = float(size[1:])
-    s, k = SP.ISO4017[size]
+    head = SP.families()["iso4017"]["sizes"][size]
+    s, k = head["s"], head["k"]
+    assert SP.families()["iso4014"]["sizes"][size] == head                   # the head of ISO 4017
     lo, hi = K.bbox(shp)
     assert abs(lo[2] + L) < 1e-6 and abs(hi[2] - k) < 1e-6                # the head's underside on z = 0
     assert abs((hi[1] - lo[1]) - s) < 1e-6                                 # across the flats
     # the same volume as the fully threaded ISO 4017 of that size and length: only the faces differ
-    if L in SP.FAMILIES["iso4017"][2]:
+    if L in SP.families()["iso4017"]["lengths"]:
         whole = SP.build({"kind": "std", "family": "iso4017", "size": size, "length": L})
         assert abs(K.volume(shp) - K.volume(whole)) < 1e-6 * K.volume(whole)
     # the shank and the thread are faces of their own, meeting where the thread ends
-    b = SP.thread_length(size, L)
+    b = SP.thread_length(d, L)
     spans = sorted((round(z0, 6), round(z1, 6)) for f in K.faces(shp)
                    for (_p, _a, r, z0, z1, _hole) in [_frame(f)] if r is not None and abs(r - d / 2) < 1e-6)
     assert spans == [(-L, b - L), (b - L, 0.0)]
