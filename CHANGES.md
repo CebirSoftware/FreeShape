@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+- **A part's material and coating** (right-click a part ▸ Material…, for one part or several): a material from
+  the material library, a coating meant for it and the coating's class. They are kept with the part in the Part
+  Studio and its file, in one undo step; the part can take the material's (or the coating's) colour. The dialog
+  shows the material's density, Young's modulus and yield strength, and the part's mass. Mass properties now give
+  the part's mass in its material, the coating's share included (volume × density + surface × the coating's mass
+  per area); a part without a material still shows its mass in PLA and in aluminium. A material your library
+  doesn't have is kept and said.
 - **More alloys in the material library** (77 materials): nickel alloys 625, 718, 400, C-276 and 600 (Special
   Metals and VDM sheets); tool steels 1.2379, 1.2842, 1.2344 and 1.2312, spring steel 51CrV4 and case-hardening
   steel 16MnCr5 as delivered and case hardened; zinc die-casting alloys Zamak 3 and 5; magnesium AZ31B-H24 and

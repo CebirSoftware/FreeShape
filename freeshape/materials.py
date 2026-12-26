@@ -575,3 +575,15 @@ def mass_per_area(coat, designation=None):
             rho = coating_value(coat, "density", designation)
             return t * rho if rho else None
     return None
+
+
+def part_mass(volume, area, mat, coat=None, designation=None):
+    """(mass, coating's share) in grams of a part of `volume` mm³ and surface `area` mm² made of `mat`, with `coat`
+    (of its class `designation`) all over it: volume × density, plus area × the coating's mass per area. (None,
+    None) without a material or its density; the coating's share is 0 if it adds no known mass."""
+    rho = density(mat) if mat else None
+    if not rho:
+        return None, None
+    per_area = mass_per_area(coat, designation) if coat else None
+    coating = area * 1e-6 * per_area if per_area else 0.0
+    return volume * 1e-3 * rho + coating, coating

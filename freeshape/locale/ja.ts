@@ -3999,8 +3999,68 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>ナットポケット</translation>
     </message>
     <message>
+        <source>E {value} MPa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yield {value} MPa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{mass} (the coating {coating})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{mass} (the coating&apos;s mass isn&apos;t known)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The coating&apos;s class in its standard: how thick it is, so its mass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Colour the parts as the material (or the coating)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material library…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not in your material library: {ids}. Choosing again replaces it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>None</source>
         <translation>なし</translation>
+    </message>
+    <message>
+        <source>{id} (not in your library)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{name} (not meant for this material)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not given</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose a material</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
@@ -4976,6 +5036,10 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
         <translation>{n} 個のパーツを自動で色分け</translation>
     </message>
     <message>
+        <source>Material…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Check interference</source>
         <translation>干渉をチェック</translation>
     </message>
@@ -5058,6 +5122,42 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     <message>
         <source>Select all</source>
         <translation>すべて選択</translation>
+    </message>
+    <message>
+        <source>Material: {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass: {mass}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material: {id} isn&apos;t in your material library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass (PLA, 1.24 g/cm³): {mass} g</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass (aluminium, 2.7 g/cm³): {mass} g</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume: {v}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Surface area: {a}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Centre of mass: ({x}, {y}, {z}) {unit}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bounding box: {x} × {y} × {z} {unit}</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Make driving</source>

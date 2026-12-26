@@ -3691,6 +3691,7 @@ class MainWindow(QMainWindow):
             self._add_hide_actions(m, ids)
             m.addAction(tr("Isolate {n} parts").format(n=len(ids)), lambda: self._isolate(ids))
             m.addAction(tr("Auto colour {n} parts").format(n=len(ids)), lambda: self._auto_color(ids))
+            m.addAction(tr("Material…"), lambda: self.part_material(ids))
             m.addAction(tr("Check interference"), lambda: self.check_interference(ids))
             m.addSeparator()
             m.addAction(tr("Export {n} parts as STEP…").format(n=len(ids)), lambda: self.export(ids, "step"))
@@ -3700,6 +3701,7 @@ class MainWindow(QMainWindow):
             return
         m.addAction(tr("Rename…"), lambda: self._rename_part(pid))
         m.addAction(tr("Change colour…"), lambda: self._recolor_part(pid))
+        m.addAction(tr("Material…"), lambda: self.part_material([pid]))
         m.addAction(tr("Show") if pid in self.doc.hidden_parts else tr("Hide"), lambda: self.doc.toggle_part_hidden(pid))
         m.addAction(tr("Isolate"), lambda: self._isolate(pid))
         m.addSeparator()
@@ -3871,23 +3873,56 @@ class MainWindow(QMainWindow):
         rows = "".join(f"<tr><td>{k}</td><td align=right>&nbsp;&nbsp;<b>{v}</b></td></tr>" for k, v in n.items())
         QMessageBox.information(self, "Shape info", f"<b>{p.name}</b> — {kind}<br><br><table>{rows}</table>")
 
+    def part_material(self, pids, dialog=None):
+        """Material… : what the parts are made of and the coating on them, from the material library."""
+        from .part_material_ui import PartMaterialDialog
+        pids = [p for p in pids if p in self.doc.state.parts]
+        if not pids:
+            return None
+        d = dialog or PartMaterialDialog(self, self.doc, pids, open_library=self.show_materials_library)
+        if dialog is None:
+            d.exec()
+        return d
+
     def _mass_props(self, pid):
         p = self.doc.state.parts[pid]
-        self._mass_props_shape(p.name, p.shape)
+        self._mass_props_shape(p.name, p.shape, self.doc.part_material(pid))
 
-    def _mass_props_shape(self, name, shape):
+    def mass_props_text(self, name, shape, chosen=None):
+        """What Mass properties shows (HTML): with the part's material (`chosen`, as Document.part_material gives
+        it) its mass, else what it would weigh in PLA and in aluminium."""
+        from .. import materials as M
+        from .part_material_ui import mass_text
         mp = K.mass_props(shape)
         lo, hi = K.bbox(shape)
         c = mp["centroid"]
-        QMessageBox.information(
-            self, "Mass properties",
-            f"<b>{name}</b><br><br>Volume: {U.volume(mp['volume'], 3)}<br>"
-            f"Surface area: {U.area(mp['area'], 3)}<br>"
-            f"Mass (PLA, 1.24 g/cm³): {fmt(mp['volume'] * 1.24e-3, 2)} g<br>"
-            f"Mass (aluminium, 2.7 g/cm³): {fmt(mp['volume'] * 2.7e-3, 2)} g<br>"
-            f"Centre of mass: ({U.num(c[0], 3)}, {U.num(c[1], 3)}, {U.num(c[2], 3)}) {U.unit()}<br>"
-            f"Bounding box: {U.num(hi[0] - lo[0], 3)} × {U.num(hi[1] - lo[1], 3)} × {U.num(hi[2] - lo[2], 3)} "
-            f"{U.unit()}")
+        chosen = chosen or {}
+        mat = M.get(chosen["material"]) if chosen.get("material") else None
+        coat = M.get_coating(chosen["coating"]) if chosen.get("coating") else None
+        if mat is not None:
+            what = M.shown_name(mat)
+            if coat is not None:
+                what += " + " + M.shown_name(coat) + (f" {chosen['coating_class']}" if chosen.get("coating_class")
+                                                       else "")
+            rho = M.density(mat)
+            mass = (tr("Material: {name}").format(name=what) + (f" ({fmt(rho, 3)} g/cm³)" if rho else "") + "<br>"
+                    + tr("Mass: {mass}").format(mass=mass_text(mp["volume"], mp["area"], mat, coat,
+                                                               chosen.get("coating_class")) or "—") + "<br>")
+        else:
+            mass = ((tr("Material: {id} isn't in your material library").format(id=chosen["material"]) + "<br>")
+                    if chosen.get("material") else "") + \
+                   tr("Mass (PLA, 1.24 g/cm³): {mass} g").format(mass=fmt(mp["volume"] * 1.24e-3, 2)) + "<br>" + \
+                   tr("Mass (aluminium, 2.7 g/cm³): {mass} g").format(mass=fmt(mp["volume"] * 2.7e-3, 2)) + "<br>"
+        return (f"<b>{name}</b><br><br>" + tr("Volume: {v}").format(v=U.volume(mp['volume'], 3)) + "<br>"
+                + tr("Surface area: {a}").format(a=U.area(mp['area'], 3)) + "<br>" + mass
+                + tr("Centre of mass: ({x}, {y}, {z}) {unit}").format(x=U.num(c[0], 3), y=U.num(c[1], 3),
+                                                                      z=U.num(c[2], 3), unit=U.unit()) + "<br>"
+                + tr("Bounding box: {x} × {y} × {z} {unit}").format(x=U.num(hi[0] - lo[0], 3),
+                                                                    y=U.num(hi[1] - lo[1], 3),
+                                                                    z=U.num(hi[2] - lo[2], 3), unit=U.unit()))
+
+    def _mass_props_shape(self, name, shape, chosen=None):
+        QMessageBox.information(self, tr("Mass properties"), self.mass_props_text(name, shape, chosen))
 
     # ================================================================== viewport interactions
     def _hover_changed(self, pk):
@@ -3963,10 +3998,12 @@ class MainWindow(QMainWindow):
                 if len(ids) > 1:
                     m.addAction(tr("Isolate {n} parts").format(n=len(ids)), lambda: self._isolate(ids))
                     m.addAction(tr("Auto colour {n} parts").format(n=len(ids)), lambda: self._auto_color(ids))
+                    m.addAction(tr("Material…"), lambda: self.part_material(ids))
                     m.addAction(tr("Check interference"), lambda: self.check_interference(ids))
                 else:
                     m.addAction(tr("Isolate part"), lambda: self._isolate(pid))
                     m.addAction(tr("Select part"), lambda: self.viewport.set_selection([Pick("part", (pid,))]))
+                    m.addAction(tr("Material…"), lambda: self.part_material([pid]))
                     m.addAction(tr("Mass properties"), lambda: self._mass_props(pid))
                     m.addAction(tr("Shape info…"), lambda: self._shape_info(pid))
             if pk.kind in ("region", "sketch_line"):

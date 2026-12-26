@@ -56,7 +56,9 @@ class Document:
         self.name = "Part Studio 1"
         self.features: list[dict] = []
         self.rollback: int | None = None          # number of active features; None = all
-        self.part_overrides: dict = {}            # part id -> {"name":..., "color":...}
+        # part id -> {"name", "color", "material", "coating", "coating_class"}: what you gave the part yourself
+        # (the material and coating are ids in the material library, the class a designation of the coating's)
+        self.part_overrides: dict = {}
         self.hidden_parts: set = set()
         self.hidden_features: set = set()         # sketches / planes hidden in the view
         # how big each plane is drawn, if you've resized it (its corner handles): "std:Top" / plane feature id ->
@@ -337,6 +339,32 @@ class Document:
         self.checkpoint()
         for pid, c in colors.items():
             self.part_overrides.setdefault(pid, {})["color"] = [float(x) for x in c]
+        self._apply_overrides(self.state)
+        self.notify()
+
+    def part_material(self, pid) -> dict:
+        """{"material", "coating", "coating_class"} of the part: the ids you gave it (None where none)."""
+        ov = self.part_overrides.get(pid) or {}
+        return {k: ov.get(k) for k in ("material", "coating", "coating_class")}
+
+    def set_part_materials(self, pids, material, coating=None, coating_class=None, color=None):
+        """Give parts a material (an id in the material library; None: none) and a coating on it (and its class), in
+        one undo step; `color` (r, g, b) colours them too."""
+        pids = list(pids)
+        if not pids:
+            return
+        self.checkpoint()
+        for pid in pids:
+            ov = self.part_overrides.setdefault(pid, {})
+            for k, v in (("material", material), ("coating", coating), ("coating_class", coating_class)):
+                if v:
+                    ov[k] = v
+                else:
+                    ov.pop(k, None)
+            if color is not None:
+                ov["color"] = [float(x) for x in color]
+            if not ov:
+                del self.part_overrides[pid]
         self._apply_overrides(self.state)
         self.notify()
 
