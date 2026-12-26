@@ -17,6 +17,11 @@
   says so if it can't be used. A family can carry its name in other languages, as profile families do. A part
   inserted keeps its own copy of its size, so an assembly stays as it is when the library changes or is opened
   where the library isn't; parts inserted before keep being made from the library.
+- **Cross recess and hexalobular socket screws** — the Standard parts list has pan head (ISO 7045) and countersunk
+  (ISO 7046-1) screws with a cross recess and cheese head screws with a hexalobular socket (ISO 14580), M3 to M10,
+  from the standards' tables. The recesses are drawn simply: the cross as two slots narrowing to a point at the
+  standard's penetration depth, the hexalobular socket as a six-pointed star its points and lobes across. Like the
+  other screws, they slide out head first in an exploded view.
 - **Retaining rings, keys and split pins** — the Standard parts list has retaining rings for shafts (DIN 471,
   10 to 40 mm) and for bores (DIN 472, 10 to 52 mm), parallel keys with round ends (DIN 6885 A, 2×2 to 10×8, each
   in its range of lengths) and split pins (ISO 1234, 1 to 8 mm). A ring is named as the standard designates it

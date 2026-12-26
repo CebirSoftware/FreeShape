@@ -40,7 +40,9 @@ Some are drawn simpler than they are: a spring washer flat, with its split as wi
 spring pin's slot as wide as its wall; a nylon insert nut's collar a plain cylinder as wide as the hexagon's
 flats; a cone point at 90° (the standard's 120° for the shortest lengths isn't drawn); a cup point's cup a 120°
 cone; a retaining ring as wide all round, its lugs as wide as two of their holes and that far apart; a split
-pin's eye a loop of square wire, its legs as long as each other. A set screw's socket is t2 deep, or t1 where t2 would leave too little of a short screw below it.
+pin's eye a loop of square wire, its legs as long as each other; a cross recess two slots m long and m / 4 wide,
+narrowing to a point p deep (its penetration depth); a hexalobular socket a twelve-cornered star, A across its points and B across
+the lobes between them. A set screw's socket is t2 deep, or t1 where t2 would leave too little of a short screw below it.
 """
 from __future__ import annotations
 
@@ -81,6 +83,12 @@ _CIRCLIP = [(lambda v: v["a"] > v["b"], "the lugs (a) must stand out of the ring
             (lambda v: v["d5"] < v["a"] - v["b"] / 2, "the holes (d5) must fit in the lugs (a)")]
 
 
+# a cross recess, m across and p deep
+_CROSS = [(lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
+          (lambda v: v["m"] < v["dk"], "the cross (m) must fit in the head (dk)"),
+          (lambda v: v["p"] < v["k"] + v["d"] / 2, "the cross (p) must be less deep than the head (k)")]
+
+
 # a set screw's hexagon socket: t1 deep in the shortest lengths, t2 in the others
 _SET = [(lambda v: v["s"] / math.sqrt(3) < v["d"] / 2, "the socket (s) must fit in the screw (d)"),
         (lambda v: v["t1"] <= v["t2"], "the socket of the shortest lengths (t1) can't be deeper than t2")]
@@ -106,6 +114,14 @@ SHAPES = {
         (lambda v: v["dt"] < v["d"], "the cone's flat (dt) must be narrower than the screw (d)")]),
     "set_screw_cup": (("d", "s", "t1", "t2", "dz"), True, _SET + [
         (lambda v: v["dz"] < v["d"], "the cup (dz) must be narrower than the screw (d)")]),
+    "pan_head_cross": (("d", "dk", "k", "rf", "m", "p"), True, _CROSS + [
+        (lambda v: v["rf"] ** 2 - (v["rf"] - v["k"]) ** 2 >= v["dk"] ** 2 / 4, "the crown (rf) must cover the head (dk, k)")]),
+    "countersunk_cross": (("d", "dk", "k", "m", "p"), True, _CROSS + [
+        (lambda v: v["k"] >= (v["dk"] - v["d"]) / 2, "the head (k) must be as high as its 90° cone (dk − d) / 2")]),
+    "cheese_head_torx": (("d", "dk", "k", "A", "B", "t"), True, [
+        (lambda v: v["dk"] > v["d"], "the head (dk) must be wider than the screw (d)"),
+        (lambda v: v["B"] < v["A"] < v["dk"], "the socket must be narrower across its lobes (B) than its points (A), and fit in the head (dk)"),
+        (lambda v: v["t"] < v["k"], "the socket (t) must be less deep than the head (k)")]),
     "hex_head_screw": (("d", "s", "k"), True, [
         (lambda v: v["s"] > v["d"], "the head (s) must be wider than the screw (d)")]),
     "hex_head_bolt": (("d", "s", "k"), True, [
@@ -147,8 +163,8 @@ SHAPES = {
     "insert": (("d", "D", "l"), False, [
         (lambda v: v["D"] > v["d"], "the outside (D) must be wider than the thread (d)")]),
 }
-SCREWS = ("socket_head_screw", "countersunk_screw", "button_head_screw", "hex_head_screw", "hex_head_bolt",
-          "set_screw_flat", "set_screw_cone", "set_screw_cup")                # come out head (or socket) first
+SCREWS = ("socket_head_screw", "countersunk_screw", "button_head_screw", "pan_head_cross", "countersunk_cross",
+          "cheese_head_torx", "hex_head_screw", "hex_head_bolt", "set_screw_flat", "set_screw_cone", "set_screw_cup")                # come out head (or socket) first
 
 
 def has_length(shape) -> bool:
@@ -518,6 +534,21 @@ def _hex_prism(af, h, z0=0.0, turn=0.0):
     return _prism(pts, z0, h)
 
 
+def _cross(m, p, top):
+    """A cross recess: two slots m / 4 wide, m long at `top` and coming to a point p below it."""
+    w = m / 4
+    slots = K.fuse(_box(-m / 2, -w / 2, top - p, m / 2, w / 2, top + 1),
+                   _box(-w / 2, -m / 2, top - p, w / 2, m / 2, top + 1))
+    return K.common(slots, K.fuse(_cone(0, m / 2, top - p, p), K.cylinder((0, 0, top - 0.001), (0, 0, 1), m / 2, 1)))
+
+
+def _star_prism(A, B, h, z0=0.0):
+    """A hexalobular socket, simplified: a six-pointed star A across its points and B across between them."""
+    pts = [((A if i % 2 == 0 else B) / 2 * math.cos(math.radians(30 * i)),
+            (A if i % 2 == 0 else B) / 2 * math.sin(math.radians(30 * i))) for i in range(12)]
+    return _prism(pts, z0, h)
+
+
 def _glued(a, b):
     """a and b fused, their faces left as they are: K.fuse would make the bolt's shank and its thread, the same
     diameter, one face, and the line where the thread ends would be gone."""
@@ -600,6 +631,24 @@ def build(spec_):
         solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L - k))
         solid = K.cut(solid, _hex_prism(s, t + 0.01, -t))
         # countersunk screws sit with the top of the head on z = 0 (flush in the part)
+    elif shape == "pan_head_cross":
+        d, dk, k, rf = v["d"], v["dk"], v["k"], v["rf"]
+        head = K.common(_sphere(k - rf, rf), K.cylinder((0, 0, 0), Z, dk / 2, k))
+        solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L))
+        solid = K.cut(solid, _cross(v["m"], v["p"], k))
+    elif shape == "countersunk_cross":
+        d, dk, k = v["d"], v["dk"], v["k"]
+        c = (dk - d) / 2                                 # the 90° cone; above it the head's edge is flat
+        head = _cone(d / 2, dk / 2, -k, c)
+        if k - c > 1e-9:
+            head = K.fuse(head, K.cylinder((0, 0, -k + c - 0.001), Z, dk / 2, k - c + 0.001))
+        solid = K.fuse(head, K.cylinder((0, 0, -L), Z, d / 2, L - k + 0.001))
+        solid = K.cut(solid, _cross(v["m"], v["p"], 0))
+        # like the other countersunk screws: the top of the head on z = 0, the length overall
+    elif shape == "cheese_head_torx":
+        d, dk, k = v["d"], v["dk"], v["k"]
+        solid = K.fuse(K.cylinder((0, 0, 0), Z, dk / 2, k), K.cylinder((0, 0, -L), Z, d / 2, L))
+        solid = K.cut(solid, _star_prism(v["A"], v["B"], v["t"] + 0.01, k - v["t"]))
     elif shape == "button_head_screw":
         d, dk, k, s, t = v["d"], v["dk"], v["k"], v["s"], v["t"]
         R = _dome(dk, k)
