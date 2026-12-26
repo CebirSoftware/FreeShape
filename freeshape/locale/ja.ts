@@ -392,6 +392,10 @@
         <translation>挿入 — パーツスタジオまたはファイルからパーツを追加します (I)</translation>
     </message>
     <message>
+        <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Move / rotate the selected parts by exact amounts</source>
         <translation>選択したパーツを正確な量だけ移動 / 回転</translation>
     </message>

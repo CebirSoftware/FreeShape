@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+- **Standard parts library window** — the Insert panel's *Library…* (or the assembly toolbar's button) opens the
+  families of standard parts to look through and change, as the Profile library does for sections: a family's
+  name, standard, how its parts are named, its colour, the lengths it comes in and its size table, with each size's
+  own range of lengths. A picture shows the part of the row you are on. Duplicate starts a family of your own from
+  one here; a built-in family you change, and any you add, go to your own `stdparts.json` when you Save, and
+  Restore puts a built-in one back. Save makes every size of the families you changed first and says which one
+  can't be made (a key shorter than it is wide, a set screw too short for its socket). Families come in and go out
+  as library files (JSON), size tables as spreadsheets (CSV, with the length ranges); an open Insert panel offers
+  what is saved straight away, and parts already inserted keep their size.
 - **Hex head bolts (ISO 4014)** — the Standard parts list has the bolt threaded only near its tip beside the fully
   threaded hex head screw (ISO 4017), M3 to M20, each size in the lengths the standard gives it (M20 up to 200 mm).
   The thread runs the standard's length b from the tip (2d + 6 up to 125 mm, 2d + 12 up to 200 mm) and is a face of

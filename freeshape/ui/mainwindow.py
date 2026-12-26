@@ -1007,6 +1007,8 @@ class MainWindow(QMainWindow):
         self.btn_aredo = self._tb(h, "redo", "Redo (Ctrl+Y)", self.redo)
         h.addWidget(_sep())
         self._tb(h, "insert", "Insert — add parts from your Part Studios or a file (I)", a.toggle_insert)
+        self._tb(h, "stdparts_library", "Standard parts library — the screws, nuts and washers Insert offers: your "
+                 "own sizes and families", self.show_stdparts_library)
         h.addWidget(_sep())
         from ..assembly import MATE_TYPES
         for t, (label, tip) in MATE_TYPES.items():
@@ -5239,6 +5241,18 @@ class MainWindow(QMainWindow):
         t = getattr(self, "_profile_library", None)
         if t is None or not t.isVisible():
             t = self._profile_library = ProfileLibrary(self)
+        t.show()
+        t.raise_()
+        t.activateWindow()
+        return t
+
+    # ------------------------------------------------------------------ standard parts library
+    def show_stdparts_library(self):
+        """The Insert panel's Library…: the standard parts families and sizes it offers, to look through and change."""
+        from .stdparts_library_ui import StdPartsLibrary
+        t = getattr(self, "_stdparts_library", None)
+        if t is None or not t.isVisible():
+            t = self._stdparts_library = StdPartsLibrary(self)
         t.show()
         t.raise_()
         t.activateWindow()

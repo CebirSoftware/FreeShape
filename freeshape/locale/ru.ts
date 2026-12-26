@@ -2048,6 +2048,10 @@ Outline: the section as it is now.</source>
         <translation>Вставить — добавить детали из студий деталей или файла (I)</translation>
     </message>
     <message>
+        <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Move / rotate the selected parts by exact amounts</source>
         <translation>Переместить / повернуть выбранные детали на точные значения</translation>
     </message>

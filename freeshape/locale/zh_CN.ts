@@ -2048,6 +2048,10 @@ Outline: the section as it is now.</source>
         <translation>插入 — 从零件工作室或文件添加零件 (I)</translation>
     </message>
     <message>
+        <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Move / rotate the selected parts by exact amounts</source>
         <translation>按精确数值移动 / 旋转所选零件</translation>
     </message>

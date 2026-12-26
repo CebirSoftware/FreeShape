@@ -17,7 +17,8 @@ language code, as in the profile library.
 
 Your own library is a file of the same form, stdparts.json in FreeShape's data folder (user_path()): a family in it
 with the id of a built-in one takes its place, sizes and all; any other is added after the built-in ones. The file
-is read again whenever it has changed.
+is read again whenever it has changed. The Standard parts library window (ui/stdparts_library_ui.py) edits it, and
+sizes go in and out of spreadsheets as CSV (sizes_csv(), read_sizes_csv()).
 
 A part in an assembly is described by a small dict (its "source"). spec() makes it with a copy of what its size
 is, so the assembly stays as it is when the library changes or is opened where the library isn't:
@@ -46,6 +47,8 @@ the lobes between them. A set screw's socket is t2 deep, or t1 where t2 would le
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
 import math
 import os
@@ -345,6 +348,53 @@ def save_file(path, fams):
         raise LibraryError(f"{os.path.basename(path)} can't be written: {e}") from None
 
 
+RANGE = ("shortest", "longest")                # (a size table's columns for its length range)
+
+
+def sizes_csv(fam) -> str:
+    """A family's size table as CSV: the headings (name, its dims and, for parts with a length, shortest and
+    longest), then a row for each size. A size without a length range has those two cells empty."""
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    lengths = fam["lengths"] is not None
+    w.writerow(["name"] + list(fam["dims"]) + (list(RANGE) if lengths else []))
+    for name, values in fam["sizes"].items():
+        rng = fam["length_ranges"].get(name)
+        w.writerow([name] + ["%g" % values[k] for k in fam["dims"]]
+                   + ((["%g" % x for x in rng] if rng else ["", ""]) if lengths else []))
+    return out.getvalue()
+
+
+def read_sizes_csv(text, dims, lengths=False):
+    """The rows of a size table in CSV, as text cells: [name, a cell for each of `dims` in their order] and, with
+    `lengths`, the shortest and longest length ("" where the file hasn't got them). The first row names the columns:
+    the size's name first, then the dims (and shortest and longest, which may be left out) in any order. Columns may
+    be separated by commas, semicolons or tabs. LibraryError if the columns aren't these."""
+    lines = [ln for ln in text.lstrip("\ufeff").splitlines() if ln.strip(" ;,\t")]
+    if not lines:
+        raise LibraryError("The file has no size table")
+    sep = max(";\t,", key=lines[0].count)
+    table = [[c.strip() for c in row] for row in csv.reader(lines, delimiter=sep)]
+    cols = table[0][1:]
+    while cols and not cols[-1]:
+        cols.pop()
+    known = list(dims) + (list(RANGE) if lengths else [])
+    lower = {d.lower(): d for d in known}
+    cols = [lower.get(c.lower(), c) for c in cols]          # (a spreadsheet may have changed the capitals)
+    wrong = [c for c in cols if c not in known] or [c for c in cols if cols.count(c) > 1]
+    missing = [d for d in dims if d not in cols]
+    if wrong or missing:
+        raise LibraryError(f"The first row must name the columns: {', '.join(['name'] + known)}"
+                           + (f" (it has {wrong[0]!r})" if wrong else f" (it has no {missing[0]})"))
+    rows = []
+    for row in table[1:]:
+        row = row + [""] * (len(cols) + 1 - len(row))
+        if any(row[len(cols) + 1:]):
+            raise LibraryError(f"A row has more cells than the first row names: {sep.join(row)}")
+        rows.append([row[0]] + [row[1 + cols.index(c)] if c in cols else "" for c in known])
+    return rows
+
+
 # --------------------------------------------------------------------------- the library in use
 _builtin = None
 _user = (None, {}, "")              # (what was read: (path, time changed, size); its families; what is wrong with it)
@@ -399,6 +449,22 @@ def user():
     return _read_user()
 
 
+def save_user(fams):
+    """Make `fams` your own library. With no families the file is taken away: the built-in library alone."""
+    global _user
+    path = user_path()
+    if fams:
+        save_file(path, fams)
+    else:
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        except OSError as e:
+            raise LibraryError(f"{os.path.basename(path)} can't be removed: {e}") from None
+    _user = (None, {}, "")                              # (read it again, even if written within the clock's tick)
+
+
 def user_error() -> str:
     """What is wrong with your own library's file ("" if nothing: it is used, or there isn't one)."""
     _read_user()
@@ -433,7 +499,11 @@ def shown_label(fam) -> str:
 def lengths_for(family, size):
     """The lengths offered for a part of this family and size: those in its length range if it has one, else those
     from 1.5 to 12 times its diameter (at least up to 20); None for parts without a length."""
-    fam = families()[family]
+    return offered_lengths(families()[family], size)
+
+
+def offered_lengths(fam, size):
+    """lengths_for() of a family that may not be in the library (one being changed in the library window)."""
     lens = fam["lengths"]
     if lens is None:
         return None
@@ -458,12 +528,17 @@ def spec(family, size, length=None):
     fam = families().get(family)
     if fam is None:
         raise K.KernelError(f"The standard parts library has no family “{family}”")
+    return family_spec(fam, size, length)
+
+
+def family_spec(fam, size, length=None):
+    """spec() of a family that may not be in the library (one being changed in the library window)."""
     if size not in fam["sizes"]:
         raise K.KernelError(f"{fam['label']} has no size {size}")
     if has_length(fam["shape"]) and not length:
         raise K.KernelError("Choose a length")
     values = fam["sizes"][size]
-    out = {"kind": "std", "family": family, "size": size}
+    out = {"kind": "std", "family": fam["id"], "size": size}
     if has_length(fam["shape"]):
         out["length"] = float(length)
     out.update(shape=fam["shape"], dims={k: _number(v) for k, v in values.items()},

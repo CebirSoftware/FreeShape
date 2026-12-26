@@ -2048,6 +2048,10 @@ Outline: the section as it is now.</source>
         <translation>Einfügen — Teile aus Part Studios oder einer Datei hinzufügen (I)</translation>
     </message>
     <message>
+        <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Move / rotate the selected parts by exact amounts</source>
         <translation>Gewählte Teile um genaue Werte verschieben / drehen</translation>
     </message>
