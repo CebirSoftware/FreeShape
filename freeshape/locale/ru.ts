@@ -443,44 +443,45 @@
     </message>
     <message>
         <source>Save profile to library</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить профиль в библиотеку</translation>
     </message>
     <message>
         <source>One of your families of this kind, or the name of a new one</source>
-        <translation type="unfinished"></translation>
+        <translation>Одно из ваших семейств этого вида или имя нового</translation>
     </message>
     <message>
         <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
 Outline: the section as it is now.</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметрический: семейство хранит эскиз, а каждый размер — строка значений его переменных; другие размеры добавляются в окне «Библиотека профилей».
+Контур: сечение в текущем виде.</translation>
     </message>
     <message>
         <source>Parametric: sizes from {variables}</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметрический: размеры из {variables}</translation>
     </message>
     <message>
         <source>Outline: the section as it is now</source>
-        <translation type="unfinished"></translation>
+        <translation>Контур: сечение в текущем виде</translation>
     </message>
     <message>
         <source>What the section is called in the family: the Size in the Frame dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Как сечение называется в семействе: «Размер» в диалоге «Каркас»</translation>
     </message>
     <message>
         <source>Keep as</source>
-        <translation type="unfinished"></translation>
+        <translation>Хранить как</translation>
     </message>
     <message>
         <source>Family</source>
-        <translation type="unfinished"></translation>
+        <translation>Семейство</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>{n} row</source>
@@ -992,7 +993,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Show seam edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Показывать рёбра шва</translation>
     </message>
     <message>
         <source>Perspective view</source>
@@ -1148,7 +1149,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>Материал…</translation>
     </message>
     <message>
         <source>Check interference</source>
@@ -1236,39 +1237,39 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material: {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Материал: {name}</translation>
     </message>
     <message>
         <source>Mass: {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>Масса: {mass}</translation>
     </message>
     <message>
         <source>Material: {id} isn&apos;t in your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Материал: {id} нет в вашей библиотеке материалов</translation>
     </message>
     <message>
         <source>Mass (PLA, 1.24 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>Масса (PLA, 1.24 g/cm³): {mass} g</translation>
     </message>
     <message>
         <source>Mass (aluminium, 2.7 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>Масса (алюминий, 2.7 g/cm³): {mass} g</translation>
     </message>
     <message>
         <source>Volume: {v}</source>
-        <translation type="unfinished"></translation>
+        <translation>Объём: {v}</translation>
     </message>
     <message>
         <source>Surface area: {a}</source>
-        <translation type="unfinished"></translation>
+        <translation>Площадь поверхности: {a}</translation>
     </message>
     <message>
         <source>Centre of mass: ({x}, {y}, {z}) {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>Центр масс: ({x}, {y}, {z}) {unit}</translation>
     </message>
     <message>
         <source>Bounding box: {x} × {y} × {z} {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>Габаритный параллелепипед: {x} × {y} × {z} {unit}</translation>
     </message>
     <message>
         <source>Make driving</source>
@@ -1997,7 +1998,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Profile library — the sections Frame offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека профилей — сечения, которые предлагает «Каркас»: ваши размеры и семейства</translation>
     </message>
     <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
@@ -2041,7 +2042,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material library — what parts can be made of and the coatings they can have: density, strength, heat, each value with its source</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека материалов — из чего можно делать детали и какие покрытия на них наносить: плотность, прочность, тепловые свойства, у каждого значения — источник</translation>
     </message>
     <message>
         <source>Variable — a #name for any dimension: a length, angle, number or text, or measured from the model (it follows the model)</source>
@@ -2093,7 +2094,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека стандартных изделий — винты, гайки и шайбы, которые предлагает «Вставить»: ваши размеры и семейства</translation>
     </message>
     <message>
         <source>Move / rotate the selected parts by exact amounts</source>
@@ -2525,378 +2526,381 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>its outline can&apos;t be read</source>
-        <translation type="unfinished"></translation>
+        <translation>его контур не читается</translation>
     </message>
     <message>
         <source>No size to show</source>
-        <translation type="unfinished"></translation>
+        <translation>Нет размера для показа</translation>
     </message>
     <message>
         <source>Profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека профилей</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same sketch, with a size table of its own.
 A family of another shape comes from a sketch: draw it, use it as a Frame&apos;s profile and Save to library there.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваше семейство, которое начинается как копия этого: тот же эскиз, но своя таблица размеров.
+Семейство другой формы создаётся из эскиза: нарисуйте его, используйте как профиль каркаса и нажмите там «Сохранить в библиотеку».</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Frame tool&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>Название семейства в списке «Тип» инструмента «Каркас»</translation>
     </message>
     <message>
         <source>What a frame part&apos;s name starts with: &quot;SHS&quot; gives &quot;SHS 40x40x3 - 500 mm&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>С чего начинается имя детали каркаса: «SHS» даёт «SHS 40x40x3 - 500 mm»</translation>
     </message>
     <message>
         <source>The standard the sizes are from; the cut list&apos;s Standard column</source>
-        <translation type="unfinished"></translation>
+        <translation>Стандарт, из которого взяты размеры; столбец «Стандарт» в списке заготовок</translation>
     </message>
     <message>
         <source>What frames and scripts know the family by. Frames made with another id keep the sizes they were made with.</source>
-        <translation type="unfinished"></translation>
+        <translation>Под каким id семейство знают каркасы и скрипты. Каркасы, созданные с другим id, сохраняют размеры, с которыми были созданы.</translation>
     </message>
     <message>
         <source>The size a new frame of this family starts with</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер, с которого начинается новый каркас этого семейства</translation>
     </message>
     <message>
         <source>In part names</source>
-        <translation type="unfinished"></translation>
+        <translation>В именах деталей</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>Id</translation>
     </message>
     <message>
         <source>Kind</source>
-        <translation type="unfinished"></translation>
+        <translation>Вид</translation>
     </message>
     <message>
         <source>Default size</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер по умолчанию</translation>
     </message>
     <message>
         <source>A size to a row: its name and the sketch&apos;s variables (lengths in mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>Один размер — одна строка: его имя и переменные эскиза (длины в mm). Строки, скопированные из электронной таблицы, вставляются через Ctrl+V.</translation>
     </message>
     <message>
         <source>Limits the sizes must keep</source>
-        <translation type="unfinished"></translation>
+        <translation>Ограничения, которые должны соблюдать размеры</translation>
     </message>
     <message>
         <source>A limit to a line: two expressions of the sketch&apos;s variables with &lt; or &gt; between them and, after a colon, what to say of a size that doesn&apos;t keep it.
     #t &lt; #w / 2 : The wall must be less than half the width
 A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dialog is refused with the same words.</source>
-        <translation type="unfinished"></translation>
+        <translation>Одно ограничение — одна строка: два выражения из переменных эскиза со знаком &lt; или &gt; между ними и после двоеточия — что сказать о размере, который его нарушает.
+    #t &lt; #w / 2 : Стенка должна быть тоньше половины ширины
+Размер, нарушающий ограничение, не сохраняется, а свой размер в диалоге «Каркас» отклоняется с тем же текстом.</translation>
     </message>
     <message>
         <source>Add size</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить размер</translation>
     </message>
     <message>
         <source>Remove size</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить размер</translation>
     </message>
     <message>
         <source>Take out the rows selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Убрать выбранные строки</translation>
     </message>
     <message>
         <source>Families from a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Семейства из файла библиотеки (JSON)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes from a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Размеры этого семейства из электронной таблицы (CSV)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes for a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Размеры этого семейства для электронной таблицы (CSV)…</translation>
     </message>
     <message>
         <source>This family as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Это семейство как файл библиотеки (JSON)…</translation>
     </message>
     <message>
         <source>Your library as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваша библиотека как файл библиотеки (JSON)…</translation>
     </message>
     <message>
         <source>Write your library; the Frame tool offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>Записать библиотеку; инструмент «Каркас» сразу её предложит</translation>
     </message>
     <message>
         <source>yours</source>
-        <translation type="unfinished"></translation>
+        <translation>своё</translation>
     </message>
     <message>
         <source>changed</source>
-        <translation type="unfinished"></translation>
+        <translation>изменено</translation>
     </message>
     <message>
         <source>The sketch&apos;s variable #{name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Переменная эскиза #{name}</translation>
     </message>
     <message>
         <source>Sections saved from sketches (the Frame dialog&apos;s Save to library). They can be renamed and removed here; a new one comes from a sketch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сечения, сохранённые из эскизов («Сохранить в библиотеку» в диалоге «Каркас»). Здесь их можно переименовать и удалить; новое создаётся из эскиза.</translation>
     </message>
     <message>
         <source>The columns are the variables of the family&apos;s sketch: {names}</source>
-        <translation type="unfinished"></translation>
+        <translation>Столбцы — переменные эскиза семейства: {names}</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Восстановить</translation>
     </message>
     <message>
         <source>Put the built-in family back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>Вернуть встроенное семейство в исходный вид FreeShape</translation>
     </message>
     <message>
         <source>Take this family out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Убрать это семейство из вашей библиотеки</translation>
     </message>
     <message>
         <source>{where}: {what} must be a number, or a range such as 360 – 510</source>
-        <translation type="unfinished"></translation>
+        <translation>{where}: {what} должно быть числом или диапазоном, например 360 – 510</translation>
     </message>
     <message>
         <source>Property</source>
-        <translation type="unfinished"></translation>
+        <translation>Свойство</translation>
     </message>
     <message>
         <source>Condition</source>
-        <translation type="unfinished"></translation>
+        <translation>Условие</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Источник</translation>
     </message>
     <message>
         <source>What sort of value it is: a standard&apos;s nominal value or its minimum, a producer&apos;s typical value, a range, or one derived from published values</source>
-        <translation type="unfinished"></translation>
+        <translation>Какого рода это значение: номинальное или минимальное по стандарту, типичное значение производителя, диапазон или расчётное по опубликованным данным</translation>
     </message>
     <message>
         <source>Source says: {quote}</source>
-        <translation type="unfinished"></translation>
+        <translation>В источнике: {quote}</translation>
     </message>
     <message>
         <source>Material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека материалов</translation>
     </message>
     <message>
         <source>Materials</source>
-        <translation type="unfinished"></translation>
+        <translation>Материалы</translation>
     </message>
     <message>
         <source>Coatings</source>
-        <translation type="unfinished"></translation>
+        <translation>Покрытия</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>Найти</translation>
     </message>
     <message>
         <source>One of your own that starts as a copy of this one</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваш собственный, который начинается как копия этого</translation>
     </message>
     <message>
         <source>What parts and scripts know it by</source>
-        <translation type="unfinished"></translation>
+        <translation>Под каким id его знают детали и скрипты</translation>
     </message>
     <message>
         <source>Its designation in the standard, and its material number</source>
-        <translation type="unfinished"></translation>
+        <translation>Обозначение по стандарту и номер материала</translation>
     </message>
     <message>
         <source>Other names it is known by, separated by semicolons</source>
-        <translation type="unfinished"></translation>
+        <translation>Другие названия, через точку с запятой</translation>
     </message>
     <message>
         <source>How parts of it look</source>
-        <translation type="unfinished"></translation>
+        <translation>Как выглядят детали из него</translation>
     </message>
     <message>
         <source>the part keeps its own</source>
-        <translation type="unfinished"></translation>
+        <translation>у детали остаётся свой</translation>
     </message>
     <message>
         <source>A coating whose colour is chosen for each part, such as a powder coat or a paint</source>
-        <translation type="unfinished"></translation>
+        <translation>Покрытие, цвет которого выбирается для каждой детали, например порошковое покрытие или краска</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Группа</translation>
     </message>
     <message>
         <source>Designation</source>
-        <translation type="unfinished"></translation>
+        <translation>Обозначение</translation>
     </message>
     <message>
         <source>Also known as</source>
-        <translation type="unfinished"></translation>
+        <translation>Другие названия</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Внешний вид</translation>
     </message>
     <message>
         <source>For</source>
-        <translation type="unfinished"></translation>
+        <translation>Для</translation>
     </message>
     <message>
         <source>Classes the standard gives (each with its own values where they differ)</source>
-        <translation type="unfinished"></translation>
+        <translation>Классы по стандарту (у каждого свои значения, где они отличаются)</translation>
     </message>
     <message>
         <source>Class</source>
-        <translation type="unfinished"></translation>
+        <translation>Класс</translation>
     </message>
     <message>
         <source>Add class</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить класс</translation>
     </message>
     <message>
         <source>Remove class</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить класс</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Примечания</translation>
     </message>
     <message>
         <source>Materials and coatings from a library file (JSON)</source>
-        <translation type="unfinished"></translation>
+        <translation>Материалы и покрытия из файла библиотеки (JSON)</translation>
     </message>
     <message>
         <source>This one as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Этот материал как файл библиотеки (JSON)…</translation>
     </message>
     <message>
         <source>Write your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Записать библиотеку</translation>
     </message>
     <message>
         <source>The id {id} is used twice</source>
-        <translation type="unfinished"></translation>
+        <translation>Id {id} используется дважды</translation>
     </message>
     <message>
         <source>Also from its sources: {list}</source>
-        <translation type="unfinished"></translation>
+        <translation>Также из его источников: {list}</translation>
     </message>
     <message>
         <source>Put the built-in one back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>Вернуть встроенный в исходный вид FreeShape</translation>
     </message>
     <message>
         <source>Take this one out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Убрать его из вашей библиотеки</translation>
     </message>
     <message>
         <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл вашей библиотеки нельзя использовать ({why}). Сохранение здесь начнёт новый; старый файл остаётся как {name}.bak.</translation>
     </message>
     <message>
         <source>Changes not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Изменения ещё не сохранены.</translation>
     </message>
     <message>
         <source>Your library: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваша библиотека: {path}</translation>
     </message>
     <message>
         <source>Saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранено.</translation>
     </message>
     <message>
         <source>Save the changes to your material library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить изменения в вашей библиотеке материалов?</translation>
     </message>
     <message>
         <source>Import a material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Импорт библиотеки материалов</translation>
     </message>
     <message>
         <source>Material library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека материалов (*.json)</translation>
     </message>
     <message>
         <source>{m} materials and {c} coatings from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Материалов: {m}, покрытий: {c} из {file}. Ещё не сохранено.</translation>
     </message>
     <message>
         <source>Your library has nothing of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>В вашей библиотеке пока нет ничего своего.</translation>
     </message>
     <message>
         <source>Export your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорт вашей библиотеки материалов</translation>
     </message>
     <message>
         <source>Save the changes to your profile library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить изменения в вашей библиотеке профилей?</translation>
     </message>
     <message>
         <source>Import a profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Импорт библиотеки профилей</translation>
     </message>
     <message>
         <source>Profile library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека профилей (*.json)</translation>
     </message>
     <message>
         <source>{n} families from {file}: {new} new, {old} in place of the ones here. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Семейств из {file}: {n}; новых: {new}, вместо имеющихся: {old}. Ещё не сохранено.</translation>
     </message>
     <message>
         <source>{why}: they go in and out as library files.</source>
-        <translation type="unfinished"></translation>
+        <translation>{why}: они импортируются и экспортируются как файлы библиотеки.</translation>
     </message>
     <message>
         <source>Import a size table</source>
-        <translation type="unfinished"></translation>
+        <translation>Импорт таблицы размеров</translation>
     </message>
     <message>
         <source>Size table (*.csv *.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>Таблица размеров (*.csv *.txt)</translation>
     </message>
     <message>
         <source>{file} can&apos;t be read: {why}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удаётся прочитать {file}: {why}</translation>
     </message>
     <message>
         <source>{n} sizes from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Размеров из {file}: {n}. Ещё не сохранено.</translation>
     </message>
     <message>
         <source>Written: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>Записано: {path}</translation>
     </message>
     <message>
         <source>Export the size table</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорт таблицы размеров</translation>
     </message>
     <message>
         <source>Size table (*.csv)</source>
-        <translation type="unfinished"></translation>
+        <translation>Таблица размеров (*.csv)</translation>
     </message>
     <message>
         <source>Export the family</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорт семейства</translation>
     </message>
     <message>
         <source>Your library has no families of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>В вашей библиотеке пока нет своих семейств.</translation>
     </message>
     <message>
         <source>Export your profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорт вашей библиотеки профилей</translation>
     </message>
     <message>
         <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сечения, которые предлагает инструмент «Каркас»: меняйте таблицы размеров, добавляйте свои семейства, импортируйте и экспортируйте их.</translation>
     </message>
     <message>
         <source>Helix</source>
@@ -3092,7 +3096,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>What parts can be made of and the coatings they can have: density, strength and heat, each value with its kind and source; add your own.</source>
-        <translation type="unfinished"></translation>
+        <translation>Из чего можно делать детали и какие покрытия на них наносить: плотность, прочность и тепловые свойства, у каждого значения — вид и источник; добавляйте свои.</translation>
     </message>
     <message>
         <source>Derived</source>
@@ -3652,91 +3656,91 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Сталь</translation>
     </message>
     <message>
         <source>Cast iron</source>
-        <translation type="unfinished"></translation>
+        <translation>Чугун</translation>
     </message>
     <message>
         <source>Stainless steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь</translation>
     </message>
     <message>
         <source>Aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий</translation>
     </message>
     <message>
         <source>Copper alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Медные сплавы</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished"></translation>
+        <translation>Магний</translation>
     </message>
     <message>
         <source>Titanium</source>
-        <translation type="unfinished"></translation>
+        <translation>Титан</translation>
     </message>
     <message>
         <source>Zinc alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Цинковые сплавы</translation>
     </message>
     <message>
         <source>Nickel alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелевые сплавы</translation>
     </message>
     <message>
         <source>Timber</source>
-        <translation type="unfinished"></translation>
+        <translation>Древесина</translation>
     </message>
     <message>
         <source>Plastics</source>
-        <translation type="unfinished"></translation>
+        <translation>Пластмассы</translation>
     </message>
     <message>
         <source>3D printing</source>
-        <translation type="unfinished"></translation>
+        <translation>3D-печать</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>Другое</translation>
     </message>
     <message>
         <source>Young&apos;s modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>Модуль Юнга</translation>
     </message>
     <message>
         <source>Poisson&apos;s ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Коэффициент Пуассона</translation>
     </message>
     <message>
         <source>Yield strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Предел текучести</translation>
     </message>
     <message>
         <source>Tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Предел прочности</translation>
     </message>
     <message>
         <source>Elongation at break</source>
-        <translation type="unfinished"></translation>
+        <translation>Относительное удлинение при разрыве</translation>
     </message>
     <message>
         <source>Thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>Теплопроводность</translation>
     </message>
     <message>
         <source>Thermal expansion</source>
-        <translation type="unfinished"></translation>
+        <translation>Тепловое расширение</translation>
     </message>
     <message>
         <source>Specific heat</source>
-        <translation type="unfinished"></translation>
+        <translation>Удельная теплоёмкость</translation>
     </message>
     <message>
         <source>Melting point</source>
-        <translation type="unfinished"></translation>
+        <translation>Температура плавления</translation>
     </message>
     <message>
         <source>Thickness</source>
@@ -3744,31 +3748,31 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Mass per area</source>
-        <translation type="unfinished"></translation>
+        <translation>Масса на единицу площади</translation>
     </message>
     <message>
         <source>nominal</source>
-        <translation type="unfinished"></translation>
+        <translation>номинальное</translation>
     </message>
     <message>
         <source>typical</source>
-        <translation type="unfinished"></translation>
+        <translation>типичное</translation>
     </message>
     <message>
         <source>minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>минимум</translation>
     </message>
     <message>
         <source>maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>максимум</translation>
     </message>
     <message>
         <source>range</source>
-        <translation type="unfinished"></translation>
+        <translation>диапазон</translation>
     </message>
     <message>
         <source>derived</source>
-        <translation type="unfinished"></translation>
+        <translation>расчётное</translation>
     </message>
     <message>
         <source>Bend radius (inside)</source>
@@ -4876,371 +4880,371 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Structural steel S235JR</source>
-        <translation type="unfinished"></translation>
+        <translation>Конструкционная сталь S235JR</translation>
     </message>
     <message>
         <source>Structural steel S275JR</source>
-        <translation type="unfinished"></translation>
+        <translation>Конструкционная сталь S275JR</translation>
     </message>
     <message>
         <source>Structural steel S355J2</source>
-        <translation type="unfinished"></translation>
+        <translation>Конструкционная сталь S355J2</translation>
     </message>
     <message>
         <source>Cold-rolled steel sheet DC01</source>
-        <translation type="unfinished"></translation>
+        <translation>Холоднокатаный стальной лист DC01</translation>
     </message>
     <message>
         <source>Galvanized steel sheet DX51D+Z</source>
-        <translation type="unfinished"></translation>
+        <translation>Оцинкованный стальной лист DX51D+Z</translation>
     </message>
     <message>
         <source>Steel C45, normalised</source>
-        <translation type="unfinished"></translation>
+        <translation>Сталь C45, нормализованная</translation>
     </message>
     <message>
         <source>Steel C45, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>Сталь C45, улучшенная (закалка и отпуск)</translation>
     </message>
     <message>
         <source>Steel 42CrMo4, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>Сталь 42CrMo4, улучшенная (закалка и отпуск)</translation>
     </message>
     <message>
         <source>Grey cast iron EN-GJL-250</source>
-        <translation type="unfinished"></translation>
+        <translation>Серый чугун EN-GJL-250</translation>
     </message>
     <message>
         <source>Ductile cast iron EN-GJS-400-15</source>
-        <translation type="unfinished"></translation>
+        <translation>Высокопрочный чугун EN-GJS-400-15</translation>
     </message>
     <message>
         <source>Stainless steel 1.4301 (304)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4301 (304)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4307 (304L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4307 (304L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4401 (316)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4401 (316)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4404 (316L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4404 (316L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4305 (303)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4305 (303)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4016 (430)</source>
-        <translation type="unfinished"></translation>
+        <translation>Нержавеющая сталь 1.4016 (430)</translation>
     </message>
     <message>
         <source>Duplex stainless steel 1.4462 (2205)</source>
-        <translation type="unfinished"></translation>
+        <translation>Дуплексная нержавеющая сталь 1.4462 (2205)</translation>
     </message>
     <message>
         <source>Aluminium EN AW-1050A H14</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-1050A H14</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5754 H22</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-5754 H22</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5083 H111</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-5083 H111</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6060 T66</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-6060 T66</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6063 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-6063 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6061 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-6061 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6082 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-6082 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-7075 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминий EN AW-7075 T6</translation>
     </message>
     <message>
         <source>Cast aluminium EN AC-42100 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Литейный алюминиевый сплав EN AC-42100 T6</translation>
     </message>
     <message>
         <source>Copper Cu-ETP, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>Медь Cu-ETP, полутвёрдая</translation>
     </message>
     <message>
         <source>Free-cutting brass CuZn39Pb3</source>
-        <translation type="unfinished"></translation>
+        <translation>Автоматная латунь CuZn39Pb3</translation>
     </message>
     <message>
         <source>Brass CuZn37, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>Латунь CuZn37, полутвёрдая</translation>
     </message>
     <message>
         <source>Tin bronze CuSn8</source>
-        <translation type="unfinished"></translation>
+        <translation>Оловянная бронза CuSn8</translation>
     </message>
     <message>
         <source>Cast tin bronze CuSn12-C</source>
-        <translation type="unfinished"></translation>
+        <translation>Литейная оловянная бронза CuSn12-C</translation>
     </message>
     <message>
         <source>Titanium Grade 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Титан Grade 2</translation>
     </message>
     <message>
         <source>Titanium Grade 5 (Ti-6Al-4V)</source>
-        <translation type="unfinished"></translation>
+        <translation>Титан Grade 5 (Ti-6Al-4V)</translation>
     </message>
     <message>
         <source>Softwood timber C24</source>
-        <translation type="unfinished"></translation>
+        <translation>Древесина хвойных пород C24</translation>
     </message>
     <message>
         <source>ABS</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS</translation>
     </message>
     <message>
         <source>Polycarbonate (PC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Поликарбонат (PC)</translation>
     </message>
     <message>
         <source>Acrylic (PMMA), cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Акрил (PMMA), литой</translation>
     </message>
     <message>
         <source>Acetal (POM-C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиацеталь (POM-C)</translation>
     </message>
     <message>
         <source>Polyamide 6 (PA6)</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиамид 6 (PA6)</translation>
     </message>
     <message>
         <source>Polyamide 66 (PA66)</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиамид 66 (PA66)</translation>
     </message>
     <message>
         <source>Polyamide 12 (PA12)</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиамид 12 (PA12)</translation>
     </message>
     <message>
         <source>Polypropylene (PP-H)</source>
-        <translation type="unfinished"></translation>
+        <translation>Полипропилен (PP-H)</translation>
     </message>
     <message>
         <source>Polyethylene PE-HD</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиэтилен PE-HD</translation>
     </message>
     <message>
         <source>Polyethylene PE-UHMW</source>
-        <translation type="unfinished"></translation>
+        <translation>Полиэтилен PE-UHMW</translation>
     </message>
     <message>
         <source>PTFE</source>
-        <translation type="unfinished"></translation>
+        <translation>PTFE</translation>
     </message>
     <message>
         <source>PVC-U</source>
-        <translation type="unfinished"></translation>
+        <translation>PVC-U</translation>
     </message>
     <message>
         <source>PET</source>
-        <translation type="unfinished"></translation>
+        <translation>PET</translation>
     </message>
     <message>
         <source>PEEK</source>
-        <translation type="unfinished"></translation>
+        <translation>PEEK</translation>
     </message>
     <message>
         <source>PLA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PLA, 3D-печать</translation>
     </message>
     <message>
         <source>PETG, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PETG, 3D-печать</translation>
     </message>
     <message>
         <source>ASA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ASA, 3D-печать</translation>
     </message>
     <message>
         <source>PC blend, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>Смесь на основе PC, 3D-печать</translation>
     </message>
     <message>
         <source>PA11 carbon fibre, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PA11 с углеволокном, 3D-печать</translation>
     </message>
     <message>
         <source>ABS, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS, 3D-печать</translation>
     </message>
     <message>
         <source>PC, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC, 3D-печать</translation>
     </message>
     <message>
         <source>Nylon PA6/66, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>Нейлон PA6/66, 3D-печать</translation>
     </message>
     <message>
         <source>TPU 95A, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>TPU 95A, 3D-печать</translation>
     </message>
     <message>
         <source>PA12, laser sintered</source>
-        <translation type="unfinished"></translation>
+        <translation>PA12, лазерное спекание</translation>
     </message>
     <message>
         <source>Photopolymer resin (SLA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Фотополимерная смола (SLA)</translation>
     </message>
     <message>
         <source>Nickel alloy 625, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелевый сплав 625, отожжённый</translation>
     </message>
     <message>
         <source>Nickel alloy 718, aged</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелевый сплав 718, состаренный</translation>
     </message>
     <message>
         <source>Nickel-copper alloy 400, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Никель-медный сплав 400, отожжённый</translation>
     </message>
     <message>
         <source>Nickel alloy C-276</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелевый сплав C-276</translation>
     </message>
     <message>
         <source>Nickel alloy 600, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелевый сплав 600, отожжённый</translation>
     </message>
     <message>
         <source>Tool steel 1.2379, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Инструментальная сталь 1.2379, закалённая</translation>
     </message>
     <message>
         <source>Tool steel 1.2842, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Инструментальная сталь 1.2842, закалённая</translation>
     </message>
     <message>
         <source>Hot-work tool steel 1.2344, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Штамповая сталь для горячего деформирования 1.2344, закалённая</translation>
     </message>
     <message>
         <source>Mould steel 1.2312, pre-hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Сталь для пресс-форм 1.2312, предварительно закалённая</translation>
     </message>
     <message>
         <source>Spring steel 51CrV4, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Пружинная сталь 51CrV4, закалённая</translation>
     </message>
     <message>
         <source>Case-hardening steel 16MnCr5</source>
-        <translation type="unfinished"></translation>
+        <translation>Цементуемая сталь 16MnCr5</translation>
     </message>
     <message>
         <source>16MnCr5, case hardened (core)</source>
-        <translation type="unfinished"></translation>
+        <translation>16MnCr5, цементованная (сердцевина)</translation>
     </message>
     <message>
         <source>Zamak 3 (ZP3), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 3 (ZP3), литьё под давлением</translation>
     </message>
     <message>
         <source>Zamak 5 (ZP5), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 5 (ZP5), литьё под давлением</translation>
     </message>
     <message>
         <source>Magnesium AZ31B-H24 sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Магний AZ31B-H24, лист</translation>
     </message>
     <message>
         <source>Magnesium AZ91D, die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Магний AZ91D, литьё под давлением</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Ni5Fe4 (CW307G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминиево-никелевая бронза CuAl10Ni5Fe4 (CW307G)</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Fe5Ni5-C (CC333G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Алюминиево-никелевая бронза CuAl10Fe5Ni5-C (CC333G)</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Горячее цинкование</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>Горячее цинкование, крепёж</translation>
     </message>
     <message>
         <source>Zinc plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Гальваническое цинкование</translation>
     </message>
     <message>
         <source>Zinc plating, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>Гальваническое цинкование, крепёж</translation>
     </message>
     <message>
         <source>Zinc flake coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Цинк-ламельное покрытие</translation>
     </message>
     <message>
         <source>Electroless nickel</source>
-        <translation type="unfinished"></translation>
+        <translation>Химическое никелирование</translation>
     </message>
     <message>
         <source>Nickel + chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Никелирование + хромирование</translation>
     </message>
     <message>
         <source>Hard chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Твёрдое хромирование</translation>
     </message>
     <message>
         <source>Black oxide</source>
-        <translation type="unfinished"></translation>
+        <translation>Оксидирование (чернение)</translation>
     </message>
     <message>
         <source>Phosphate coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Фосфатирование</translation>
     </message>
     <message>
         <source>Passivation</source>
-        <translation type="unfinished"></translation>
+        <translation>Пассивирование</translation>
     </message>
     <message>
         <source>Anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Анодирование</translation>
     </message>
     <message>
         <source>Hard anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Твёрдое анодирование</translation>
     </message>
     <message>
         <source>Powder coating on aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>Порошковая окраска по алюминию</translation>
     </message>
     <message>
         <source>Paint system for steel (ISO 12944-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Лакокрасочная система для стали (ISO 12944-5)</translation>
     </message>
     <message>
         <source>Value</source>
@@ -5464,47 +5468,47 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>E {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>E {value} MPa</translation>
     </message>
     <message>
         <source>yield {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>предел текучести {value} MPa</translation>
     </message>
     <message>
         <source>{mass} (the coating {coating})</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (покрытие {coating})</translation>
     </message>
     <message>
         <source>{mass} (the coating&apos;s mass isn&apos;t known)</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (масса покрытия неизвестна)</translation>
     </message>
     <message>
         <source>Material</source>
-        <translation type="unfinished"></translation>
+        <translation>Материал</translation>
     </message>
     <message>
         <source>The coating&apos;s class in its standard: how thick it is, so its mass</source>
-        <translation type="unfinished"></translation>
+        <translation>Класс покрытия по его стандарту: какова его толщина, а значит и масса</translation>
     </message>
     <message>
         <source>Coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Покрытие</translation>
     </message>
     <message>
         <source>Mass</source>
-        <translation type="unfinished"></translation>
+        <translation>Масса</translation>
     </message>
     <message>
         <source>Colour the parts as the material (or the coating)</source>
-        <translation type="unfinished"></translation>
+        <translation>Окрашивать детали в цвет материала (или покрытия)</translation>
     </message>
     <message>
         <source>Material library…</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека материалов…</translation>
     </message>
     <message>
         <source>Not in your material library: {ids}. Choosing again replaces it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Нет в вашей библиотеке материалов: {ids}. Новый выбор заменит это.</translation>
     </message>
     <message>
         <source>None</source>
@@ -5512,191 +5516,191 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>{id} (not in your library)</source>
-        <translation type="unfinished"></translation>
+        <translation>{id} (нет в вашей библиотеке)</translation>
     </message>
     <message>
         <source>{name} (not meant for this material)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} (не предназначено для этого материала)</translation>
     </message>
     <message>
         <source>Not given</source>
-        <translation type="unfinished"></translation>
+        <translation>Не указано</translation>
     </message>
     <message>
         <source>Choose a material</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите материал</translation>
     </message>
     <message>
         <source>Socket head cap screw — ISO 4762</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с цилиндрической головкой и внутренним шестигранником — ISO 4762</translation>
     </message>
     <message>
         <source>Countersunk socket screw — ISO 10642</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с потайной головкой и внутренним шестигранником — ISO 10642</translation>
     </message>
     <message>
         <source>Button head socket screw — ISO 7380</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с полусферической головкой и внутренним шестигранником — ISO 7380</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess — ISO 7045</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с полукруглой головкой и крестообразным шлицем — ISO 7045</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess — ISO 7046-1</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с потайной головкой и крестообразным шлицем — ISO 7046-1</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket — ISO 14580</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с цилиндрической головкой и шестилепестковым шлицем — ISO 14580</translation>
     </message>
     <message>
         <source>Hex head screw — ISO 4017</source>
-        <translation type="unfinished"></translation>
+        <translation>Болт с шестигранной головкой, полная резьба — ISO 4017</translation>
     </message>
     <message>
         <source>Hex head bolt — ISO 4014</source>
-        <translation type="unfinished"></translation>
+        <translation>Болт с шестигранной головкой, неполная резьба — ISO 4014</translation>
     </message>
     <message>
         <source>Set screw, flat point — ISO 4026</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с плоским концом — ISO 4026</translation>
     </message>
     <message>
         <source>Set screw, cone point — ISO 4027</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с коническим концом — ISO 4027</translation>
     </message>
     <message>
         <source>Set screw, cup point — ISO 4029</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с засверленным концом — ISO 4029</translation>
     </message>
     <message>
         <source>Threaded rod — DIN 975</source>
-        <translation type="unfinished"></translation>
+        <translation>Резьбовая шпилька — DIN 975</translation>
     </message>
     <message>
         <source>Hex nut — ISO 4032</source>
-        <translation type="unfinished"></translation>
+        <translation>Шестигранная гайка — ISO 4032</translation>
     </message>
     <message>
         <source>Thin hex nut — ISO 4035</source>
-        <translation type="unfinished"></translation>
+        <translation>Низкая шестигранная гайка — ISO 4035</translation>
     </message>
     <message>
         <source>Nylon insert lock nut — DIN 985</source>
-        <translation type="unfinished"></translation>
+        <translation>Самоконтрящаяся гайка с нейлоновым кольцом — DIN 985</translation>
     </message>
     <message>
         <source>Hex flange nut — ISO 4161</source>
-        <translation type="unfinished"></translation>
+        <translation>Шестигранная гайка с фланцем — ISO 4161</translation>
     </message>
     <message>
         <source>Cap nut — DIN 1587</source>
-        <translation type="unfinished"></translation>
+        <translation>Колпачковая гайка — DIN 1587</translation>
     </message>
     <message>
         <source>Square nut — DIN 557</source>
-        <translation type="unfinished"></translation>
+        <translation>Квадратная гайка — DIN 557</translation>
     </message>
     <message>
         <source>Plain washer — ISO 7089</source>
-        <translation type="unfinished"></translation>
+        <translation>Плоская шайба — ISO 7089</translation>
     </message>
     <message>
         <source>Small washer — ISO 7092</source>
-        <translation type="unfinished"></translation>
+        <translation>Уменьшенная шайба — ISO 7092</translation>
     </message>
     <message>
         <source>Large washer — ISO 7093</source>
-        <translation type="unfinished"></translation>
+        <translation>Увеличенная шайба — ISO 7093</translation>
     </message>
     <message>
         <source>Spring lock washer — DIN 127 B</source>
-        <translation type="unfinished"></translation>
+        <translation>Пружинная шайба — DIN 127 B</translation>
     </message>
     <message>
         <source>Dowel pin — ISO 8734</source>
-        <translation type="unfinished"></translation>
+        <translation>Цилиндрический штифт, закалённый — ISO 8734</translation>
     </message>
     <message>
         <source>Parallel pin — ISO 2338</source>
-        <translation type="unfinished"></translation>
+        <translation>Цилиндрический штифт — ISO 2338</translation>
     </message>
     <message>
         <source>Slotted spring pin — ISO 8752</source>
-        <translation type="unfinished"></translation>
+        <translation>Пружинный разрезной штифт — ISO 8752</translation>
     </message>
     <message>
         <source>Retaining ring for shafts — DIN 471</source>
-        <translation type="unfinished"></translation>
+        <translation>Стопорное кольцо для вала — DIN 471</translation>
     </message>
     <message>
         <source>Retaining ring for bores — DIN 472</source>
-        <translation type="unfinished"></translation>
+        <translation>Стопорное кольцо для отверстия — DIN 472</translation>
     </message>
     <message>
         <source>Parallel key, round ends — DIN 6885 A</source>
-        <translation type="unfinished"></translation>
+        <translation>Призматическая шпонка со скруглёнными концами — DIN 6885 A</translation>
     </message>
     <message>
         <source>Split pin — ISO 1234</source>
-        <translation type="unfinished"></translation>
+        <translation>Шплинт — ISO 1234</translation>
     </message>
     <message>
         <source>Deep groove ball bearing — DIN 625-1</source>
-        <translation type="unfinished"></translation>
+        <translation>Радиальный шарикоподшипник — DIN 625-1</translation>
     </message>
     <message>
         <source>Heat-set threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Резьбовая вставка для установки нагревом</translation>
     </message>
     <message>
         <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
-        <translation type="unfinished"></translation>
+        <translation>Длины, предлагаемые для детали этого семейства (mm). Собственный диапазон размера — столбцы «Мин. длина» и «Макс. длина» — сужает их; размер без диапазона получает длины от 1.5 до 12 его d.</translation>
     </message>
     <message>
         <source>Socket head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с цилиндрической головкой</translation>
     </message>
     <message>
         <source>Countersunk screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с потайной головкой</translation>
     </message>
     <message>
         <source>Button head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с полусферической головкой</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с полукруглой головкой и крестообразным шлицем</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с потайной головкой и крестообразным шлицем</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket</source>
-        <translation type="unfinished"></translation>
+        <translation>Винт с цилиндрической головкой и шестилепестковым шлицем</translation>
     </message>
     <message>
         <source>Set screw, flat point</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с плоским концом</translation>
     </message>
     <message>
         <source>Set screw, cone point</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с коническим концом</translation>
     </message>
     <message>
         <source>Set screw, cup point</source>
-        <translation type="unfinished"></translation>
+        <translation>Установочный винт с засверленным концом</translation>
     </message>
     <message>
         <source>Hex head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Болт с шестигранной головкой, полная резьба</translation>
     </message>
     <message>
         <source>Hex head bolt</source>
-        <translation type="unfinished"></translation>
+        <translation>Болт с шестигранной головкой, неполная резьба</translation>
     </message>
     <message>
         <source>Hex nut</source>
@@ -5704,7 +5708,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Nylon insert lock nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Самоконтрящаяся гайка с нейлоновым кольцом</translation>
     </message>
     <message>
         <source>Square nut</source>
@@ -5712,168 +5716,169 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Hex flange nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Шестигранная гайка с фланцем</translation>
     </message>
     <message>
         <source>Cap nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Колпачковая гайка</translation>
     </message>
     <message>
         <source>Washer</source>
-        <translation type="unfinished"></translation>
+        <translation>Шайба</translation>
     </message>
     <message>
         <source>Spring lock washer</source>
-        <translation type="unfinished"></translation>
+        <translation>Пружинная шайба</translation>
     </message>
     <message>
         <source>Retaining ring for shafts</source>
-        <translation type="unfinished"></translation>
+        <translation>Стопорное кольцо для вала</translation>
     </message>
     <message>
         <source>Retaining ring for bores</source>
-        <translation type="unfinished"></translation>
+        <translation>Стопорное кольцо для отверстия</translation>
     </message>
     <message>
         <source>Parallel key</source>
-        <translation type="unfinished"></translation>
+        <translation>Призматическая шпонка</translation>
     </message>
     <message>
         <source>Split pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Шплинт</translation>
     </message>
     <message>
         <source>Pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Штифт</translation>
     </message>
     <message>
         <source>Slotted spring pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Пружинный разрезной штифт</translation>
     </message>
     <message>
         <source>Ball bearing</source>
-        <translation type="unfinished"></translation>
+        <translation>Шарикоподшипник</translation>
     </message>
     <message>
         <source>Threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Резьбовая вставка</translation>
     </message>
     <message>
         <source>{size}: {name} is missing</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: не хватает {name}</translation>
     </message>
     <message>
         <source>{size}: {name} must be a number, not {cell}</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: {name} должно быть числом, а не {cell}</translation>
     </message>
     <message>
         <source>Lengths: {cell} isn&apos;t a length in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Длины: {cell} — не длина в mm</translation>
     </message>
     <message>
         <source>Lengths: give the lengths offered, in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Длины: укажите предлагаемые длины в mm</translation>
     </message>
     <message>
         <source>A size needs a name</source>
-        <translation type="unfinished"></translation>
+        <translation>Размеру нужно имя</translation>
     </message>
     <message>
         <source>{size}: give both the shortest and the longest length, or neither</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: укажите и минимальную, и максимальную длину или ни одну</translation>
     </message>
     <message>
         <source>Standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека стандартных изделий</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same kind of part, with a size table of its own.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваше семейство, которое начинается как копия этого: тот же вид детали, но своя таблица размеров.</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Insert panel&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>Название семейства в списке «Тип» панели «Вставить»</translation>
     </message>
     <message>
         <source>The standard the sizes are from; it goes in the part&apos;s name</source>
-        <translation type="unfinished"></translation>
+        <translation>Стандарт, из которого взяты размеры; он входит в имя детали</translation>
     </message>
     <message>
         <source>What assemblies and scripts know the family by. Parts already inserted keep the size they were inserted with.</source>
-        <translation type="unfinished"></translation>
+        <translation>Под каким id семейство знают сборки и скрипты. Уже вставленные детали сохраняют размер, с которым были вставлены.</translation>
     </message>
     <message>
         <source>How a part is named: {standard}, {size}, {length}, {label} and the size table&apos;s columns can be used.
 Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quot; for parts without a length.</source>
-        <translation type="unfinished"></translation>
+        <translation>Как называется деталь: можно использовать {standard}, {size}, {length}, {label} и столбцы таблицы размеров.
+Пусто: «{standard} {size} × {length}» или «{standard} {size}» для деталей без длины.</translation>
     </message>
     <message>
         <source>The colour of the parts of this family</source>
-        <translation type="unfinished"></translation>
+        <translation>Цвет деталей этого семейства</translation>
     </message>
     <message>
         <source>The size the Insert panel offers first for this family</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер, который панель «Вставить» предлагает первым для этого семейства</translation>
     </message>
     <message>
         <source>Part name</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя детали</translation>
     </message>
     <message>
         <source>Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Длины</translation>
     </message>
     <message>
         <source>Colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Цвет</translation>
     </message>
     <message>
         <source>A size to a row: its name and the numbers its kind of part is drawn from (mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>Один размер — одна строка: его имя и числа, по которым строится деталь этого вида (mm). Строки, скопированные из электронной таблицы, вставляются через Ctrl+V.</translation>
     </message>
     <message>
         <source>Write your library; the Insert panel offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>Записать библиотеку; панель «Вставить» сразу её предложит</translation>
     </message>
     <message>
         <source>Shortest</source>
-        <translation type="unfinished"></translation>
+        <translation>Мин. длина</translation>
     </message>
     <message>
         <source>Longest</source>
-        <translation type="unfinished"></translation>
+        <translation>Макс. длина</translation>
     </message>
     <message>
         <source>The size&apos;s length range: only the lengths from the shortest to the longest are offered. Empty: from 1.5 to 12 times d.</source>
-        <translation type="unfinished"></translation>
+        <translation>Диапазон длин размера: предлагаются только длины от минимальной до максимальной. Пусто: от 1.5 до 12 d.</translation>
     </message>
     <message>
         <source>The columns are what the part is drawn from, in mm, as the standard names them: {names}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Столбцы — то, по чему строится деталь, в mm, с обозначениями по стандарту: {names}.</translation>
     </message>
     <message>
         <source>Shortest and longest: the size&apos;s length range (empty: from 1.5 to 12 times d).</source>
-        <translation type="unfinished"></translation>
+        <translation>Мин. и макс. длина: диапазон длин размера (пусто: от 1.5 до 12 d).</translation>
     </message>
     <message>
         <source>Colour of the parts</source>
-        <translation type="unfinished"></translation>
+        <translation>Цвет деталей</translation>
     </message>
     <message>
         <source>Save the changes to your standard parts library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить изменения в вашей библиотеке стандартных изделий?</translation>
     </message>
     <message>
         <source>Import a standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Импорт библиотеки стандартных изделий</translation>
     </message>
     <message>
         <source>Standard parts library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека стандартных изделий (*.json)</translation>
     </message>
     <message>
         <source>Export your standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Экспорт вашей библиотеки стандартных изделий</translation>
     </message>
     <message>
         <source>Own nut size</source>
@@ -5933,7 +5938,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Use the library&apos;s sizes</source>
-        <translation type="unfinished"></translation>
+        <translation>Взять размеры из библиотеки</translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -5949,7 +5954,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Lip length</source>
-        <translation type="unfinished"></translation>
+        <translation>Длина отгиба</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -5961,7 +5966,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Save to library…</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить в библиотеку…</translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -6193,11 +6198,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Unequal angle (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Неравнополочный уголок (L)</translation>
     </message>
     <message>
         <source>T-section (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Тавр (T)</translation>
     </message>
     <message>
         <source>Channel (UPN)</source>
@@ -6205,15 +6210,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Channel (UPE)</source>
-        <translation type="unfinished"></translation>
+        <translation>Швеллер (UPE)</translation>
     </message>
     <message>
         <source>Channel (UAP)</source>
-        <translation type="unfinished"></translation>
+        <translation>Швеллер (UAP)</translation>
     </message>
     <message>
         <source>I-beam, tapered flanges (IPN)</source>
-        <translation type="unfinished"></translation>
+        <translation>Двутавр с уклоном полок (IPN)</translation>
     </message>
     <message>
         <source>I-beam (IPE)</source>
@@ -6221,15 +6226,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>I-beam, light (IPE A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Двутавр облегчённый (IPE A)</translation>
     </message>
     <message>
         <source>I-beam, heavy (IPE O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Двутавр усиленный (IPE O)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HE AA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Широкополочный двутавр (HE AA)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HEA)</source>
@@ -6241,27 +6246,27 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Wide-flange beam (HEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>Широкополочный двутавр (HEM)</translation>
     </message>
     <message>
         <source>Cold-formed channel (U)</source>
-        <translation type="unfinished"></translation>
+        <translation>Гнутый швеллер (U)</translation>
     </message>
     <message>
         <source>Cold-formed lipped channel (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Гнутый швеллер с отгибами (C)</translation>
     </message>
     <message>
         <source>Cold-formed lipped zed (Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Гнутый Z-профиль с отгибами (Z)</translation>
     </message>
     <message>
         <source>Cold-formed hat (omega)</source>
-        <translation type="unfinished"></translation>
+        <translation>Гнутый шляпный профиль (омега)</translation>
     </message>
     <message>
         <source>Cold-formed sigma (Σ)</source>
-        <translation type="unfinished"></translation>
+        <translation>Гнутый сигма-профиль (Σ)</translation>
     </message>
     <message>
         <source>Flat bar</source>
@@ -6313,11 +6318,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Parametric sketch</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметрический эскиз</translation>
     </message>
     <message>
         <source>Sketched outlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Контуры из эскизов</translation>
     </message>
 </context>
 </TS>

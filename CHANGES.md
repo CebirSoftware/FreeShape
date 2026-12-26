@@ -3,6 +3,9 @@
 
 ## Unreleased
 
+- **Translations**: the library windows (profiles, standard parts, materials), the Material dialog and the
+  material, coating, standard part and profile names are translated into German, Spanish, French, Italian,
+  Japanese, Russian and Chinese; every language now has all 1577 texts (still unchecked by a native speaker).
 - **Nesting and Part weights with the material library**: Nest for cutting lists the material library's materials
   (3D printing filaments left out) and starts with the one the parts of that thickness are all made of, else
   S235JR. The Part weights example plugin gives each part's weight in its own material and the total, and what

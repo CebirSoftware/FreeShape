@@ -443,44 +443,45 @@
     </message>
     <message>
         <source>Save profile to library</source>
-        <translation type="unfinished"></translation>
+        <translation>将轮廓保存到型材库</translation>
     </message>
     <message>
         <source>One of your families of this kind, or the name of a new one</source>
-        <translation type="unfinished"></translation>
+        <translation>你的同类系列之一，或新系列的名称</translation>
     </message>
     <message>
         <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
 Outline: the section as it is now.</source>
-        <translation type="unfinished"></translation>
+        <translation>参数化: 系列保留草图，每个尺寸是其变量值的一行 — 更多尺寸在型材库窗口中添加。
+外形: 截面的当前形状。</translation>
     </message>
     <message>
         <source>Parametric: sizes from {variables}</source>
-        <translation type="unfinished"></translation>
+        <translation>参数化: 尺寸来自 {variables}</translation>
     </message>
     <message>
         <source>Outline: the section as it is now</source>
-        <translation type="unfinished"></translation>
+        <translation>外形: 截面的当前形状</translation>
     </message>
     <message>
         <source>What the section is called in the family: the Size in the Frame dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>截面在系列中的名称: 即框架对话框中的“尺寸”</translation>
     </message>
     <message>
         <source>Keep as</source>
-        <translation type="unfinished"></translation>
+        <translation>保存为</translation>
     </message>
     <message>
         <source>Family</source>
-        <translation type="unfinished"></translation>
+        <translation>系列</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>名称</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>{n} row</source>
@@ -992,7 +993,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Show seam edges</source>
-        <translation type="unfinished"></translation>
+        <translation>显示接缝边</translation>
     </message>
     <message>
         <source>Perspective view</source>
@@ -1148,7 +1149,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>材料…</translation>
     </message>
     <message>
         <source>Check interference</source>
@@ -1236,39 +1237,39 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material: {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>材料: {name}</translation>
     </message>
     <message>
         <source>Mass: {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>质量: {mass}</translation>
     </message>
     <message>
         <source>Material: {id} isn&apos;t in your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料: {id} 不在你的材料库中</translation>
     </message>
     <message>
         <source>Mass (PLA, 1.24 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>质量（PLA，1.24 g/cm³）: {mass} g</translation>
     </message>
     <message>
         <source>Mass (aluminium, 2.7 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>质量（铝，2.7 g/cm³）: {mass} g</translation>
     </message>
     <message>
         <source>Volume: {v}</source>
-        <translation type="unfinished"></translation>
+        <translation>体积: {v}</translation>
     </message>
     <message>
         <source>Surface area: {a}</source>
-        <translation type="unfinished"></translation>
+        <translation>表面积: {a}</translation>
     </message>
     <message>
         <source>Centre of mass: ({x}, {y}, {z}) {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>质心: ({x}, {y}, {z}) {unit}</translation>
     </message>
     <message>
         <source>Bounding box: {x} × {y} × {z} {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>包围盒: {x} × {y} × {z} {unit}</translation>
     </message>
     <message>
         <source>Make driving</source>
@@ -1997,7 +1998,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Profile library — the sections Frame offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>型材库 — 框架提供的截面: 你自己的尺寸和系列</translation>
     </message>
     <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
@@ -2041,7 +2042,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material library — what parts can be made of and the coatings they can have: density, strength, heat, each value with its source</source>
-        <translation type="unfinished"></translation>
+        <translation>材料库 — 零件可用的材料及其涂层: 密度、强度、热性能，每个值都附有来源</translation>
     </message>
     <message>
         <source>Variable — a #name for any dimension: a length, angle, number or text, or measured from the model (it follows the model)</source>
@@ -2093,7 +2094,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>标准件库 — 插入提供的螺钉、螺母和垫圈: 你自己的尺寸和系列</translation>
     </message>
     <message>
         <source>Move / rotate the selected parts by exact amounts</source>
@@ -2525,378 +2526,381 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>its outline can&apos;t be read</source>
-        <translation type="unfinished"></translation>
+        <translation>无法读取其外形</translation>
     </message>
     <message>
         <source>No size to show</source>
-        <translation type="unfinished"></translation>
+        <translation>没有可显示的尺寸</translation>
     </message>
     <message>
         <source>Profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>型材库</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same sketch, with a size table of its own.
 A family of another shape comes from a sketch: draw it, use it as a Frame&apos;s profile and Save to library there.</source>
-        <translation type="unfinished"></translation>
+        <translation>以此系列的副本开始的自定义系列: 草图相同，尺寸表独立。
+其他形状的系列来自草图: 绘制草图，将其用作框架的轮廓，并在那里保存到库。</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Frame tool&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>框架工具“类型”列表中的系列名称</translation>
     </message>
     <message>
         <source>What a frame part&apos;s name starts with: &quot;SHS&quot; gives &quot;SHS 40x40x3 - 500 mm&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>框架零件名称的开头: “SHS” 得到 “SHS 40x40x3 - 500 mm”</translation>
     </message>
     <message>
         <source>The standard the sizes are from; the cut list&apos;s Standard column</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸所依据的标准；切割清单的“标准”列</translation>
     </message>
     <message>
         <source>What frames and scripts know the family by. Frames made with another id keep the sizes they were made with.</source>
-        <translation type="unfinished"></translation>
+        <translation>框架和脚本识别该系列的标识。用其他 ID 创建的框架保留创建时的尺寸。</translation>
     </message>
     <message>
         <source>The size a new frame of this family starts with</source>
-        <translation type="unfinished"></translation>
+        <translation>此系列新建框架时的初始尺寸</translation>
     </message>
     <message>
         <source>In part names</source>
-        <translation type="unfinished"></translation>
+        <translation>零件名称中</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>ID</translation>
     </message>
     <message>
         <source>Kind</source>
-        <translation type="unfinished"></translation>
+        <translation>类别</translation>
     </message>
     <message>
         <source>Default size</source>
-        <translation type="unfinished"></translation>
+        <translation>默认尺寸</translation>
     </message>
     <message>
         <source>A size to a row: its name and the sketch&apos;s variables (lengths in mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>每行一个尺寸: 名称及草图变量的值（长度单位 mm）。可用 Ctrl+V 粘贴从电子表格复制的行。</translation>
     </message>
     <message>
         <source>Limits the sizes must keep</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸必须满足的限制</translation>
     </message>
     <message>
         <source>A limit to a line: two expressions of the sketch&apos;s variables with &lt; or &gt; between them and, after a colon, what to say of a size that doesn&apos;t keep it.
     #t &lt; #w / 2 : The wall must be less than half the width
 A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dialog is refused with the same words.</source>
-        <translation type="unfinished"></translation>
+        <translation>每行一个限制: 两个由草图变量组成的表达式，中间用 &lt; 或 &gt;，冒号后写尺寸不满足时显示的提示。
+    #t &lt; #w / 2 : 壁厚必须小于宽度的一半
+违反限制的尺寸不会保存，框架对话框中的自定义尺寸也会以同样的提示被拒绝。</translation>
     </message>
     <message>
         <source>Add size</source>
-        <translation type="unfinished"></translation>
+        <translation>添加尺寸</translation>
     </message>
     <message>
         <source>Remove size</source>
-        <translation type="unfinished"></translation>
+        <translation>删除尺寸</translation>
     </message>
     <message>
         <source>Take out the rows selected</source>
-        <translation type="unfinished"></translation>
+        <translation>删除所选行</translation>
     </message>
     <message>
         <source>Families from a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>从库文件导入系列 (JSON)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes from a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>从电子表格导入此系列的尺寸 (CSV)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes for a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>将此系列的尺寸导出为电子表格 (CSV)…</translation>
     </message>
     <message>
         <source>This family as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>将此系列导出为库文件 (JSON)…</translation>
     </message>
     <message>
         <source>Your library as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>将你的库导出为库文件 (JSON)…</translation>
     </message>
     <message>
         <source>Write your library; the Frame tool offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>写入你的库；框架工具立即可用</translation>
     </message>
     <message>
         <source>yours</source>
-        <translation type="unfinished"></translation>
+        <translation>自定义</translation>
     </message>
     <message>
         <source>changed</source>
-        <translation type="unfinished"></translation>
+        <translation>已修改</translation>
     </message>
     <message>
         <source>The sketch&apos;s variable #{name}</source>
-        <translation type="unfinished"></translation>
+        <translation>草图变量 #{name}</translation>
     </message>
     <message>
         <source>Sections saved from sketches (the Frame dialog&apos;s Save to library). They can be renamed and removed here; a new one comes from a sketch.</source>
-        <translation type="unfinished"></translation>
+        <translation>从草图保存的截面（框架对话框中的“保存到库”）。可在此重命名和删除；新截面需从草图创建。</translation>
     </message>
     <message>
         <source>The columns are the variables of the family&apos;s sketch: {names}</source>
-        <translation type="unfinished"></translation>
+        <translation>各列为该系列草图的变量: {names}</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>恢复</translation>
     </message>
     <message>
         <source>Put the built-in family back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>将内置系列恢复为 FreeShape 原样</translation>
     </message>
     <message>
         <source>Take this family out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>从你的库中删除此系列</translation>
     </message>
     <message>
         <source>{where}: {what} must be a number, or a range such as 360 – 510</source>
-        <translation type="unfinished"></translation>
+        <translation>{where}: {what} 必须是数字，或如 360 – 510 的范围</translation>
     </message>
     <message>
         <source>Property</source>
-        <translation type="unfinished"></translation>
+        <translation>属性</translation>
     </message>
     <message>
         <source>Condition</source>
-        <translation type="unfinished"></translation>
+        <translation>条件</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>来源</translation>
     </message>
     <message>
         <source>What sort of value it is: a standard&apos;s nominal value or its minimum, a producer&apos;s typical value, a range, or one derived from published values</source>
-        <translation type="unfinished"></translation>
+        <translation>值的类别: 标准的公称值或最小值、生产商的典型值、范围，或由公开数据推导的值</translation>
     </message>
     <message>
         <source>Source says: {quote}</source>
-        <translation type="unfinished"></translation>
+        <translation>来源原文: {quote}</translation>
     </message>
     <message>
         <source>Material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料库</translation>
     </message>
     <message>
         <source>Materials</source>
-        <translation type="unfinished"></translation>
+        <translation>材料</translation>
     </message>
     <message>
         <source>Coatings</source>
-        <translation type="unfinished"></translation>
+        <translation>涂层</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>查找</translation>
     </message>
     <message>
         <source>One of your own that starts as a copy of this one</source>
-        <translation type="unfinished"></translation>
+        <translation>以此项的副本开始的自定义项</translation>
     </message>
     <message>
         <source>What parts and scripts know it by</source>
-        <translation type="unfinished"></translation>
+        <translation>零件和脚本识别它的标识</translation>
     </message>
     <message>
         <source>Its designation in the standard, and its material number</source>
-        <translation type="unfinished"></translation>
+        <translation>其在标准中的牌号及材料编号</translation>
     </message>
     <message>
         <source>Other names it is known by, separated by semicolons</source>
-        <translation type="unfinished"></translation>
+        <translation>其他名称，用分号分隔</translation>
     </message>
     <message>
         <source>How parts of it look</source>
-        <translation type="unfinished"></translation>
+        <translation>由它制成的零件的外观</translation>
     </message>
     <message>
         <source>the part keeps its own</source>
-        <translation type="unfinished"></translation>
+        <translation>零件保留自身颜色</translation>
     </message>
     <message>
         <source>A coating whose colour is chosen for each part, such as a powder coat or a paint</source>
-        <translation type="unfinished"></translation>
+        <translation>颜色按零件选择的涂层，如粉末涂层或油漆</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>组</translation>
     </message>
     <message>
         <source>Designation</source>
-        <translation type="unfinished"></translation>
+        <translation>牌号</translation>
     </message>
     <message>
         <source>Also known as</source>
-        <translation type="unfinished"></translation>
+        <translation>别名</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>外观</translation>
     </message>
     <message>
         <source>For</source>
-        <translation type="unfinished"></translation>
+        <translation>适用于</translation>
     </message>
     <message>
         <source>Classes the standard gives (each with its own values where they differ)</source>
-        <translation type="unfinished"></translation>
+        <translation>标准给出的等级（不同之处各有其值）</translation>
     </message>
     <message>
         <source>Class</source>
-        <translation type="unfinished"></translation>
+        <translation>等级</translation>
     </message>
     <message>
         <source>Add class</source>
-        <translation type="unfinished"></translation>
+        <translation>添加等级</translation>
     </message>
     <message>
         <source>Remove class</source>
-        <translation type="unfinished"></translation>
+        <translation>删除等级</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>注释</translation>
     </message>
     <message>
         <source>Materials and coatings from a library file (JSON)</source>
-        <translation type="unfinished"></translation>
+        <translation>从库文件导入材料和涂层 (JSON)</translation>
     </message>
     <message>
         <source>This one as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>将此项导出为库文件 (JSON)…</translation>
     </message>
     <message>
         <source>Write your library</source>
-        <translation type="unfinished"></translation>
+        <translation>写入你的库</translation>
     </message>
     <message>
         <source>The id {id} is used twice</source>
-        <translation type="unfinished"></translation>
+        <translation>ID {id} 被重复使用</translation>
     </message>
     <message>
         <source>Also from its sources: {list}</source>
-        <translation type="unfinished"></translation>
+        <translation>其来源中还有: {list}</translation>
     </message>
     <message>
         <source>Put the built-in one back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>将内置项恢复为 FreeShape 原样</translation>
     </message>
     <message>
         <source>Take this one out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>从你的库中删除此项</translation>
     </message>
     <message>
         <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
-        <translation type="unfinished"></translation>
+        <translation>你的库文件无法使用（{why}）。在此保存将新建一个库文件；旧文件保留为 {name}.bak。</translation>
     </message>
     <message>
         <source>Changes not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>更改尚未保存。</translation>
     </message>
     <message>
         <source>Your library: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>你的库: {path}</translation>
     </message>
     <message>
         <source>Saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>已保存。</translation>
     </message>
     <message>
         <source>Save the changes to your material library?</source>
-        <translation type="unfinished"></translation>
+        <translation>保存对材料库的更改？</translation>
     </message>
     <message>
         <source>Import a material library</source>
-        <translation type="unfinished"></translation>
+        <translation>导入材料库</translation>
     </message>
     <message>
         <source>Material library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>材料库 (*.json)</translation>
     </message>
     <message>
         <source>{m} materials and {c} coatings from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>来自 {file} 的 {m} 种材料和 {c} 种涂层。尚未保存。</translation>
     </message>
     <message>
         <source>Your library has nothing of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>你的库还没有自己的内容。</translation>
     </message>
     <message>
         <source>Export your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>导出你的材料库</translation>
     </message>
     <message>
         <source>Save the changes to your profile library?</source>
-        <translation type="unfinished"></translation>
+        <translation>保存对型材库的更改？</translation>
     </message>
     <message>
         <source>Import a profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>导入型材库</translation>
     </message>
     <message>
         <source>Profile library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>型材库 (*.json)</translation>
     </message>
     <message>
         <source>{n} families from {file}: {new} new, {old} in place of the ones here. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>来自 {file} 的 {n} 个系列: {new} 个新增，{old} 个替换现有系列。尚未保存。</translation>
     </message>
     <message>
         <source>{why}: they go in and out as library files.</source>
-        <translation type="unfinished"></translation>
+        <translation>{why}: 它们以库文件的形式导入和导出。</translation>
     </message>
     <message>
         <source>Import a size table</source>
-        <translation type="unfinished"></translation>
+        <translation>导入尺寸表</translation>
     </message>
     <message>
         <source>Size table (*.csv *.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸表 (*.csv *.txt)</translation>
     </message>
     <message>
         <source>{file} can&apos;t be read: {why}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法读取 {file}: {why}</translation>
     </message>
     <message>
         <source>{n} sizes from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>来自 {file} 的 {n} 个尺寸。尚未保存。</translation>
     </message>
     <message>
         <source>Written: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>已写入: {path}</translation>
     </message>
     <message>
         <source>Export the size table</source>
-        <translation type="unfinished"></translation>
+        <translation>导出尺寸表</translation>
     </message>
     <message>
         <source>Size table (*.csv)</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸表 (*.csv)</translation>
     </message>
     <message>
         <source>Export the family</source>
-        <translation type="unfinished"></translation>
+        <translation>导出系列</translation>
     </message>
     <message>
         <source>Your library has no families of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>你的库还没有自己的系列。</translation>
     </message>
     <message>
         <source>Export your profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>导出你的型材库</translation>
     </message>
     <message>
         <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
-        <translation type="unfinished"></translation>
+        <translation>框架工具提供的截面: 修改尺寸表，添加自定义系列，导入和导出。</translation>
     </message>
     <message>
         <source>Helix</source>
@@ -3092,7 +3096,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>What parts can be made of and the coatings they can have: density, strength and heat, each value with its kind and source; add your own.</source>
-        <translation type="unfinished"></translation>
+        <translation>零件可用的材料及其涂层: 密度、强度和热性能，每个值都附有类别和来源；可添加自定义项。</translation>
     </message>
     <message>
         <source>Derived</source>
@@ -3652,91 +3656,91 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Steel</source>
-        <translation type="unfinished"></translation>
+        <translation>钢</translation>
     </message>
     <message>
         <source>Cast iron</source>
-        <translation type="unfinished"></translation>
+        <translation>铸铁</translation>
     </message>
     <message>
         <source>Stainless steel</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢</translation>
     </message>
     <message>
         <source>Aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>铝</translation>
     </message>
     <message>
         <source>Copper alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>铜合金</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished"></translation>
+        <translation>镁</translation>
     </message>
     <message>
         <source>Titanium</source>
-        <translation type="unfinished"></translation>
+        <translation>钛</translation>
     </message>
     <message>
         <source>Zinc alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>锌合金</translation>
     </message>
     <message>
         <source>Nickel alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>镍合金</translation>
     </message>
     <message>
         <source>Timber</source>
-        <translation type="unfinished"></translation>
+        <translation>木材</translation>
     </message>
     <message>
         <source>Plastics</source>
-        <translation type="unfinished"></translation>
+        <translation>塑料</translation>
     </message>
     <message>
         <source>3D printing</source>
-        <translation type="unfinished"></translation>
+        <translation>3D 打印</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>其他</translation>
     </message>
     <message>
         <source>Young&apos;s modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>杨氏模量</translation>
     </message>
     <message>
         <source>Poisson&apos;s ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>泊松比</translation>
     </message>
     <message>
         <source>Yield strength</source>
-        <translation type="unfinished"></translation>
+        <translation>屈服强度</translation>
     </message>
     <message>
         <source>Tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>抗拉强度</translation>
     </message>
     <message>
         <source>Elongation at break</source>
-        <translation type="unfinished"></translation>
+        <translation>断后伸长率</translation>
     </message>
     <message>
         <source>Thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>热导率</translation>
     </message>
     <message>
         <source>Thermal expansion</source>
-        <translation type="unfinished"></translation>
+        <translation>热膨胀系数</translation>
     </message>
     <message>
         <source>Specific heat</source>
-        <translation type="unfinished"></translation>
+        <translation>比热容</translation>
     </message>
     <message>
         <source>Melting point</source>
-        <translation type="unfinished"></translation>
+        <translation>熔点</translation>
     </message>
     <message>
         <source>Thickness</source>
@@ -3744,31 +3748,31 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Mass per area</source>
-        <translation type="unfinished"></translation>
+        <translation>单位面积质量</translation>
     </message>
     <message>
         <source>nominal</source>
-        <translation type="unfinished"></translation>
+        <translation>公称值</translation>
     </message>
     <message>
         <source>typical</source>
-        <translation type="unfinished"></translation>
+        <translation>典型值</translation>
     </message>
     <message>
         <source>minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>最小值</translation>
     </message>
     <message>
         <source>maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>最大值</translation>
     </message>
     <message>
         <source>range</source>
-        <translation type="unfinished"></translation>
+        <translation>范围</translation>
     </message>
     <message>
         <source>derived</source>
-        <translation type="unfinished"></translation>
+        <translation>推导值</translation>
     </message>
     <message>
         <source>Bend radius (inside)</source>
@@ -4876,371 +4880,371 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Structural steel S235JR</source>
-        <translation type="unfinished"></translation>
+        <translation>结构钢 S235JR</translation>
     </message>
     <message>
         <source>Structural steel S275JR</source>
-        <translation type="unfinished"></translation>
+        <translation>结构钢 S275JR</translation>
     </message>
     <message>
         <source>Structural steel S355J2</source>
-        <translation type="unfinished"></translation>
+        <translation>结构钢 S355J2</translation>
     </message>
     <message>
         <source>Cold-rolled steel sheet DC01</source>
-        <translation type="unfinished"></translation>
+        <translation>冷轧钢板 DC01</translation>
     </message>
     <message>
         <source>Galvanized steel sheet DX51D+Z</source>
-        <translation type="unfinished"></translation>
+        <translation>镀锌钢板 DX51D+Z</translation>
     </message>
     <message>
         <source>Steel C45, normalised</source>
-        <translation type="unfinished"></translation>
+        <translation>C45 钢，正火</translation>
     </message>
     <message>
         <source>Steel C45, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>C45 钢，调质</translation>
     </message>
     <message>
         <source>Steel 42CrMo4, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>42CrMo4 钢，调质</translation>
     </message>
     <message>
         <source>Grey cast iron EN-GJL-250</source>
-        <translation type="unfinished"></translation>
+        <translation>灰铸铁 EN-GJL-250</translation>
     </message>
     <message>
         <source>Ductile cast iron EN-GJS-400-15</source>
-        <translation type="unfinished"></translation>
+        <translation>球墨铸铁 EN-GJS-400-15</translation>
     </message>
     <message>
         <source>Stainless steel 1.4301 (304)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4301 (304)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4307 (304L)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4307 (304L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4401 (316)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4401 (316)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4404 (316L)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4404 (316L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4305 (303)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4305 (303)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4016 (430)</source>
-        <translation type="unfinished"></translation>
+        <translation>不锈钢 1.4016 (430)</translation>
     </message>
     <message>
         <source>Duplex stainless steel 1.4462 (2205)</source>
-        <translation type="unfinished"></translation>
+        <translation>双相不锈钢 1.4462 (2205)</translation>
     </message>
     <message>
         <source>Aluminium EN AW-1050A H14</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-1050A H14</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5754 H22</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-5754 H22</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5083 H111</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-5083 H111</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6060 T66</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-6060 T66</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6063 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-6063 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6061 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-6061 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6082 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-6082 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-7075 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>铝 EN AW-7075 T6</translation>
     </message>
     <message>
         <source>Cast aluminium EN AC-42100 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>铸造铝合金 EN AC-42100 T6</translation>
     </message>
     <message>
         <source>Copper Cu-ETP, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>铜 Cu-ETP，半硬</translation>
     </message>
     <message>
         <source>Free-cutting brass CuZn39Pb3</source>
-        <translation type="unfinished"></translation>
+        <translation>易切削黄铜 CuZn39Pb3</translation>
     </message>
     <message>
         <source>Brass CuZn37, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>黄铜 CuZn37，半硬</translation>
     </message>
     <message>
         <source>Tin bronze CuSn8</source>
-        <translation type="unfinished"></translation>
+        <translation>锡青铜 CuSn8</translation>
     </message>
     <message>
         <source>Cast tin bronze CuSn12-C</source>
-        <translation type="unfinished"></translation>
+        <translation>铸造锡青铜 CuSn12-C</translation>
     </message>
     <message>
         <source>Titanium Grade 2</source>
-        <translation type="unfinished"></translation>
+        <translation>钛 Grade 2</translation>
     </message>
     <message>
         <source>Titanium Grade 5 (Ti-6Al-4V)</source>
-        <translation type="unfinished"></translation>
+        <translation>钛 Grade 5 (Ti-6Al-4V)</translation>
     </message>
     <message>
         <source>Softwood timber C24</source>
-        <translation type="unfinished"></translation>
+        <translation>针叶材 C24</translation>
     </message>
     <message>
         <source>ABS</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS</translation>
     </message>
     <message>
         <source>Polycarbonate (PC)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚碳酸酯 (PC)</translation>
     </message>
     <message>
         <source>Acrylic (PMMA), cast</source>
-        <translation type="unfinished"></translation>
+        <translation>亚克力 (PMMA)，浇铸</translation>
     </message>
     <message>
         <source>Acetal (POM-C)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚甲醛 (POM-C)</translation>
     </message>
     <message>
         <source>Polyamide 6 (PA6)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚酰胺 6 (PA6)</translation>
     </message>
     <message>
         <source>Polyamide 66 (PA66)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚酰胺 66 (PA66)</translation>
     </message>
     <message>
         <source>Polyamide 12 (PA12)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚酰胺 12 (PA12)</translation>
     </message>
     <message>
         <source>Polypropylene (PP-H)</source>
-        <translation type="unfinished"></translation>
+        <translation>聚丙烯 (PP-H)</translation>
     </message>
     <message>
         <source>Polyethylene PE-HD</source>
-        <translation type="unfinished"></translation>
+        <translation>聚乙烯 PE-HD</translation>
     </message>
     <message>
         <source>Polyethylene PE-UHMW</source>
-        <translation type="unfinished"></translation>
+        <translation>聚乙烯 PE-UHMW</translation>
     </message>
     <message>
         <source>PTFE</source>
-        <translation type="unfinished"></translation>
+        <translation>PTFE</translation>
     </message>
     <message>
         <source>PVC-U</source>
-        <translation type="unfinished"></translation>
+        <translation>PVC-U</translation>
     </message>
     <message>
         <source>PET</source>
-        <translation type="unfinished"></translation>
+        <translation>PET</translation>
     </message>
     <message>
         <source>PEEK</source>
-        <translation type="unfinished"></translation>
+        <translation>PEEK</translation>
     </message>
     <message>
         <source>PLA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PLA，3D 打印</translation>
     </message>
     <message>
         <source>PETG, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PETG，3D 打印</translation>
     </message>
     <message>
         <source>ASA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ASA，3D 打印</translation>
     </message>
     <message>
         <source>PC blend, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC 共混物，3D 打印</translation>
     </message>
     <message>
         <source>PA11 carbon fibre, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PA11 碳纤维，3D 打印</translation>
     </message>
     <message>
         <source>ABS, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS，3D 打印</translation>
     </message>
     <message>
         <source>PC, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC，3D 打印</translation>
     </message>
     <message>
         <source>Nylon PA6/66, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>尼龙 PA6/66，3D 打印</translation>
     </message>
     <message>
         <source>TPU 95A, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>TPU 95A，3D 打印</translation>
     </message>
     <message>
         <source>PA12, laser sintered</source>
-        <translation type="unfinished"></translation>
+        <translation>PA12，激光烧结</translation>
     </message>
     <message>
         <source>Photopolymer resin (SLA)</source>
-        <translation type="unfinished"></translation>
+        <translation>光敏树脂 (SLA)</translation>
     </message>
     <message>
         <source>Nickel alloy 625, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>镍合金 625，退火</translation>
     </message>
     <message>
         <source>Nickel alloy 718, aged</source>
-        <translation type="unfinished"></translation>
+        <translation>镍合金 718，时效</translation>
     </message>
     <message>
         <source>Nickel-copper alloy 400, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>镍铜合金 400，退火</translation>
     </message>
     <message>
         <source>Nickel alloy C-276</source>
-        <translation type="unfinished"></translation>
+        <translation>镍合金 C-276</translation>
     </message>
     <message>
         <source>Nickel alloy 600, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>镍合金 600，退火</translation>
     </message>
     <message>
         <source>Tool steel 1.2379, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>工具钢 1.2379，淬火</translation>
     </message>
     <message>
         <source>Tool steel 1.2842, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>工具钢 1.2842，淬火</translation>
     </message>
     <message>
         <source>Hot-work tool steel 1.2344, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>热作模具钢 1.2344，淬火</translation>
     </message>
     <message>
         <source>Mould steel 1.2312, pre-hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>模具钢 1.2312，预硬</translation>
     </message>
     <message>
         <source>Spring steel 51CrV4, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>弹簧钢 51CrV4，淬火</translation>
     </message>
     <message>
         <source>Case-hardening steel 16MnCr5</source>
-        <translation type="unfinished"></translation>
+        <translation>渗碳钢 16MnCr5</translation>
     </message>
     <message>
         <source>16MnCr5, case hardened (core)</source>
-        <translation type="unfinished"></translation>
+        <translation>16MnCr5，渗碳淬火（心部）</translation>
     </message>
     <message>
         <source>Zamak 3 (ZP3), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 3 (ZP3)，压铸</translation>
     </message>
     <message>
         <source>Zamak 5 (ZP5), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 5 (ZP5)，压铸</translation>
     </message>
     <message>
         <source>Magnesium AZ31B-H24 sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>镁 AZ31B-H24 板材</translation>
     </message>
     <message>
         <source>Magnesium AZ91D, die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>镁 AZ91D，压铸</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Ni5Fe4 (CW307G)</source>
-        <translation type="unfinished"></translation>
+        <translation>镍铝青铜 CuAl10Ni5Fe4 (CW307G)</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Fe5Ni5-C (CC333G)</source>
-        <translation type="unfinished"></translation>
+        <translation>镍铝青铜 CuAl10Fe5Ni5-C (CC333G)</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing</source>
-        <translation type="unfinished"></translation>
+        <translation>热浸镀锌</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>热浸镀锌，紧固件</translation>
     </message>
     <message>
         <source>Zinc plating</source>
-        <translation type="unfinished"></translation>
+        <translation>电镀锌</translation>
     </message>
     <message>
         <source>Zinc plating, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>电镀锌，紧固件</translation>
     </message>
     <message>
         <source>Zinc flake coating</source>
-        <translation type="unfinished"></translation>
+        <translation>锌片涂层</translation>
     </message>
     <message>
         <source>Electroless nickel</source>
-        <translation type="unfinished"></translation>
+        <translation>化学镀镍</translation>
     </message>
     <message>
         <source>Nickel + chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>镍 + 铬电镀</translation>
     </message>
     <message>
         <source>Hard chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>镀硬铬</translation>
     </message>
     <message>
         <source>Black oxide</source>
-        <translation type="unfinished"></translation>
+        <translation>发黑</translation>
     </message>
     <message>
         <source>Phosphate coating</source>
-        <translation type="unfinished"></translation>
+        <translation>磷化</translation>
     </message>
     <message>
         <source>Passivation</source>
-        <translation type="unfinished"></translation>
+        <translation>钝化</translation>
     </message>
     <message>
         <source>Anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>阳极氧化</translation>
     </message>
     <message>
         <source>Hard anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>硬质阳极氧化</translation>
     </message>
     <message>
         <source>Powder coating on aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>铝材粉末喷涂</translation>
     </message>
     <message>
         <source>Paint system for steel (ISO 12944-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>钢结构涂装体系 (ISO 12944-5)</translation>
     </message>
     <message>
         <source>Value</source>
@@ -5464,47 +5468,47 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>E {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>E {value} MPa</translation>
     </message>
     <message>
         <source>yield {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>屈服 {value} MPa</translation>
     </message>
     <message>
         <source>{mass} (the coating {coating})</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass}（涂层 {coating}）</translation>
     </message>
     <message>
         <source>{mass} (the coating&apos;s mass isn&apos;t known)</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass}（涂层质量未知）</translation>
     </message>
     <message>
         <source>Material</source>
-        <translation type="unfinished"></translation>
+        <translation>材料</translation>
     </message>
     <message>
         <source>The coating&apos;s class in its standard: how thick it is, so its mass</source>
-        <translation type="unfinished"></translation>
+        <translation>涂层在其标准中的等级: 厚度，从而决定质量</translation>
     </message>
     <message>
         <source>Coating</source>
-        <translation type="unfinished"></translation>
+        <translation>涂层</translation>
     </message>
     <message>
         <source>Mass</source>
-        <translation type="unfinished"></translation>
+        <translation>质量</translation>
     </message>
     <message>
         <source>Colour the parts as the material (or the coating)</source>
-        <translation type="unfinished"></translation>
+        <translation>按材料（或涂层）为零件着色</translation>
     </message>
     <message>
         <source>Material library…</source>
-        <translation type="unfinished"></translation>
+        <translation>材料库…</translation>
     </message>
     <message>
         <source>Not in your material library: {ids}. Choosing again replaces it.</source>
-        <translation type="unfinished"></translation>
+        <translation>不在你的材料库中: {ids}。重新选择将替换它。</translation>
     </message>
     <message>
         <source>None</source>
@@ -5512,191 +5516,191 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>{id} (not in your library)</source>
-        <translation type="unfinished"></translation>
+        <translation>{id}（不在你的库中）</translation>
     </message>
     <message>
         <source>{name} (not meant for this material)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name}（不适用于此材料）</translation>
     </message>
     <message>
         <source>Not given</source>
-        <translation type="unfinished"></translation>
+        <translation>未指定</translation>
     </message>
     <message>
         <source>Choose a material</source>
-        <translation type="unfinished"></translation>
+        <translation>选择材料</translation>
     </message>
     <message>
         <source>Socket head cap screw — ISO 4762</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角圆柱头螺钉 — ISO 4762</translation>
     </message>
     <message>
         <source>Countersunk socket screw — ISO 10642</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角沉头螺钉 — ISO 10642</translation>
     </message>
     <message>
         <source>Button head socket screw — ISO 7380</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角平圆头螺钉 — ISO 7380</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess — ISO 7045</source>
-        <translation type="unfinished"></translation>
+        <translation>十字槽盘头螺钉 — ISO 7045</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess — ISO 7046-1</source>
-        <translation type="unfinished"></translation>
+        <translation>十字槽沉头螺钉 — ISO 7046-1</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket — ISO 14580</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角花形圆柱头螺钉 — ISO 14580</translation>
     </message>
     <message>
         <source>Hex head screw — ISO 4017</source>
-        <translation type="unfinished"></translation>
+        <translation>六角头螺栓（全螺纹） — ISO 4017</translation>
     </message>
     <message>
         <source>Hex head bolt — ISO 4014</source>
-        <translation type="unfinished"></translation>
+        <translation>六角头螺栓 — ISO 4014</translation>
     </message>
     <message>
         <source>Set screw, flat point — ISO 4026</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角平端紧定螺钉 — ISO 4026</translation>
     </message>
     <message>
         <source>Set screw, cone point — ISO 4027</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角锥端紧定螺钉 — ISO 4027</translation>
     </message>
     <message>
         <source>Set screw, cup point — ISO 4029</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角凹端紧定螺钉 — ISO 4029</translation>
     </message>
     <message>
         <source>Threaded rod — DIN 975</source>
-        <translation type="unfinished"></translation>
+        <translation>全螺纹螺杆 — DIN 975</translation>
     </message>
     <message>
         <source>Hex nut — ISO 4032</source>
-        <translation type="unfinished"></translation>
+        <translation>六角螺母 — ISO 4032</translation>
     </message>
     <message>
         <source>Thin hex nut — ISO 4035</source>
-        <translation type="unfinished"></translation>
+        <translation>六角薄螺母 — ISO 4035</translation>
     </message>
     <message>
         <source>Nylon insert lock nut — DIN 985</source>
-        <translation type="unfinished"></translation>
+        <translation>尼龙嵌件锁紧螺母 — DIN 985</translation>
     </message>
     <message>
         <source>Hex flange nut — ISO 4161</source>
-        <translation type="unfinished"></translation>
+        <translation>六角法兰面螺母 — ISO 4161</translation>
     </message>
     <message>
         <source>Cap nut — DIN 1587</source>
-        <translation type="unfinished"></translation>
+        <translation>盖形螺母 — DIN 1587</translation>
     </message>
     <message>
         <source>Square nut — DIN 557</source>
-        <translation type="unfinished"></translation>
+        <translation>方螺母 — DIN 557</translation>
     </message>
     <message>
         <source>Plain washer — ISO 7089</source>
-        <translation type="unfinished"></translation>
+        <translation>平垫圈 — ISO 7089</translation>
     </message>
     <message>
         <source>Small washer — ISO 7092</source>
-        <translation type="unfinished"></translation>
+        <translation>小垫圈 — ISO 7092</translation>
     </message>
     <message>
         <source>Large washer — ISO 7093</source>
-        <translation type="unfinished"></translation>
+        <translation>大垫圈 — ISO 7093</translation>
     </message>
     <message>
         <source>Spring lock washer — DIN 127 B</source>
-        <translation type="unfinished"></translation>
+        <translation>弹簧垫圈 — DIN 127 B</translation>
     </message>
     <message>
         <source>Dowel pin — ISO 8734</source>
-        <translation type="unfinished"></translation>
+        <translation>淬硬圆柱销 — ISO 8734</translation>
     </message>
     <message>
         <source>Parallel pin — ISO 2338</source>
-        <translation type="unfinished"></translation>
+        <translation>圆柱销 — ISO 2338</translation>
     </message>
     <message>
         <source>Slotted spring pin — ISO 8752</source>
-        <translation type="unfinished"></translation>
+        <translation>弹性圆柱销（直槽） — ISO 8752</translation>
     </message>
     <message>
         <source>Retaining ring for shafts — DIN 471</source>
-        <translation type="unfinished"></translation>
+        <translation>轴用弹性挡圈 — DIN 471</translation>
     </message>
     <message>
         <source>Retaining ring for bores — DIN 472</source>
-        <translation type="unfinished"></translation>
+        <translation>孔用弹性挡圈 — DIN 472</translation>
     </message>
     <message>
         <source>Parallel key, round ends — DIN 6885 A</source>
-        <translation type="unfinished"></translation>
+        <translation>圆头平键 — DIN 6885 A</translation>
     </message>
     <message>
         <source>Split pin — ISO 1234</source>
-        <translation type="unfinished"></translation>
+        <translation>开口销 — ISO 1234</translation>
     </message>
     <message>
         <source>Deep groove ball bearing — DIN 625-1</source>
-        <translation type="unfinished"></translation>
+        <translation>深沟球轴承 — DIN 625-1</translation>
     </message>
     <message>
         <source>Heat-set threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>热熔螺纹嵌件</translation>
     </message>
     <message>
         <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
-        <translation type="unfinished"></translation>
+        <translation>此系列零件可选的长度 (mm)。尺寸自身的范围 — “最短”和“最长”列 — 会缩小这些长度；没有范围的尺寸取其 d 的 1.5 到 12 倍。</translation>
     </message>
     <message>
         <source>Socket head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角圆柱头螺钉</translation>
     </message>
     <message>
         <source>Countersunk screw</source>
-        <translation type="unfinished"></translation>
+        <translation>沉头螺钉</translation>
     </message>
     <message>
         <source>Button head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>平圆头螺钉</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>十字槽盘头螺钉</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>十字槽沉头螺钉</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket</source>
-        <translation type="unfinished"></translation>
+        <translation>内六角花形圆柱头螺钉</translation>
     </message>
     <message>
         <source>Set screw, flat point</source>
-        <translation type="unfinished"></translation>
+        <translation>平端紧定螺钉</translation>
     </message>
     <message>
         <source>Set screw, cone point</source>
-        <translation type="unfinished"></translation>
+        <translation>锥端紧定螺钉</translation>
     </message>
     <message>
         <source>Set screw, cup point</source>
-        <translation type="unfinished"></translation>
+        <translation>凹端紧定螺钉</translation>
     </message>
     <message>
         <source>Hex head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>六角头螺栓（全螺纹）</translation>
     </message>
     <message>
         <source>Hex head bolt</source>
-        <translation type="unfinished"></translation>
+        <translation>六角头螺栓</translation>
     </message>
     <message>
         <source>Hex nut</source>
@@ -5704,7 +5708,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Nylon insert lock nut</source>
-        <translation type="unfinished"></translation>
+        <translation>尼龙嵌件锁紧螺母</translation>
     </message>
     <message>
         <source>Square nut</source>
@@ -5712,168 +5716,169 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Hex flange nut</source>
-        <translation type="unfinished"></translation>
+        <translation>六角法兰面螺母</translation>
     </message>
     <message>
         <source>Cap nut</source>
-        <translation type="unfinished"></translation>
+        <translation>盖形螺母</translation>
     </message>
     <message>
         <source>Washer</source>
-        <translation type="unfinished"></translation>
+        <translation>垫圈</translation>
     </message>
     <message>
         <source>Spring lock washer</source>
-        <translation type="unfinished"></translation>
+        <translation>弹簧垫圈</translation>
     </message>
     <message>
         <source>Retaining ring for shafts</source>
-        <translation type="unfinished"></translation>
+        <translation>轴用弹性挡圈</translation>
     </message>
     <message>
         <source>Retaining ring for bores</source>
-        <translation type="unfinished"></translation>
+        <translation>孔用弹性挡圈</translation>
     </message>
     <message>
         <source>Parallel key</source>
-        <translation type="unfinished"></translation>
+        <translation>平键</translation>
     </message>
     <message>
         <source>Split pin</source>
-        <translation type="unfinished"></translation>
+        <translation>开口销</translation>
     </message>
     <message>
         <source>Pin</source>
-        <translation type="unfinished"></translation>
+        <translation>销</translation>
     </message>
     <message>
         <source>Slotted spring pin</source>
-        <translation type="unfinished"></translation>
+        <translation>弹性圆柱销（直槽）</translation>
     </message>
     <message>
         <source>Ball bearing</source>
-        <translation type="unfinished"></translation>
+        <translation>球轴承</translation>
     </message>
     <message>
         <source>Threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>螺纹嵌件</translation>
     </message>
     <message>
         <source>{size}: {name} is missing</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: 缺少 {name}</translation>
     </message>
     <message>
         <source>{size}: {name} must be a number, not {cell}</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: {name} 必须是数字，而不是 {cell}</translation>
     </message>
     <message>
         <source>Lengths: {cell} isn&apos;t a length in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>长度: {cell} 不是以 mm 为单位的长度</translation>
     </message>
     <message>
         <source>Lengths: give the lengths offered, in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>长度: 请给出可选的长度，单位 mm</translation>
     </message>
     <message>
         <source>A size needs a name</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸需要名称</translation>
     </message>
     <message>
         <source>{size}: give both the shortest and the longest length, or neither</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: 最短和最长长度要么都填，要么都不填</translation>
     </message>
     <message>
         <source>Standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>标准件库</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same kind of part, with a size table of its own.</source>
-        <translation type="unfinished"></translation>
+        <translation>以此系列的副本开始的自定义系列: 零件种类相同，尺寸表独立。</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Insert panel&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>插入面板“类型”列表中的系列名称</translation>
     </message>
     <message>
         <source>The standard the sizes are from; it goes in the part&apos;s name</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸所依据的标准；会写入零件名称</translation>
     </message>
     <message>
         <source>What assemblies and scripts know the family by. Parts already inserted keep the size they were inserted with.</source>
-        <translation type="unfinished"></translation>
+        <translation>装配体和脚本识别该系列的标识。已插入的零件保留插入时的尺寸。</translation>
     </message>
     <message>
         <source>How a part is named: {standard}, {size}, {length}, {label} and the size table&apos;s columns can be used.
 Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quot; for parts without a length.</source>
-        <translation type="unfinished"></translation>
+        <translation>零件的命名方式: 可使用 {standard}、{size}、{length}、{label} 以及尺寸表的列。
+留空: “{standard} {size} × {length}”，无长度的零件为“{standard} {size}”。</translation>
     </message>
     <message>
         <source>The colour of the parts of this family</source>
-        <translation type="unfinished"></translation>
+        <translation>此系列零件的颜色</translation>
     </message>
     <message>
         <source>The size the Insert panel offers first for this family</source>
-        <translation type="unfinished"></translation>
+        <translation>插入面板为此系列首先提供的尺寸</translation>
     </message>
     <message>
         <source>Part name</source>
-        <translation type="unfinished"></translation>
+        <translation>零件名称</translation>
     </message>
     <message>
         <source>Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>长度</translation>
     </message>
     <message>
         <source>Colour</source>
-        <translation type="unfinished"></translation>
+        <translation>颜色</translation>
     </message>
     <message>
         <source>A size to a row: its name and the numbers its kind of part is drawn from (mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>每行一个尺寸: 名称及绘制此类零件所用的数值 (mm)。可用 Ctrl+V 粘贴从电子表格复制的行。</translation>
     </message>
     <message>
         <source>Write your library; the Insert panel offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>写入你的库；插入面板立即可用</translation>
     </message>
     <message>
         <source>Shortest</source>
-        <translation type="unfinished"></translation>
+        <translation>最短</translation>
     </message>
     <message>
         <source>Longest</source>
-        <translation type="unfinished"></translation>
+        <translation>最长</translation>
     </message>
     <message>
         <source>The size&apos;s length range: only the lengths from the shortest to the longest are offered. Empty: from 1.5 to 12 times d.</source>
-        <translation type="unfinished"></translation>
+        <translation>该尺寸的长度范围: 只提供从最短到最长之间的长度。留空: d 的 1.5 到 12 倍。</translation>
     </message>
     <message>
         <source>The columns are what the part is drawn from, in mm, as the standard names them: {names}.</source>
-        <translation type="unfinished"></translation>
+        <translation>各列是绘制零件所用的数值，单位 mm，按标准中的名称: {names}。</translation>
     </message>
     <message>
         <source>Shortest and longest: the size&apos;s length range (empty: from 1.5 to 12 times d).</source>
-        <translation type="unfinished"></translation>
+        <translation>最短和最长: 该尺寸的长度范围（留空: d 的 1.5 到 12 倍）。</translation>
     </message>
     <message>
         <source>Colour of the parts</source>
-        <translation type="unfinished"></translation>
+        <translation>零件颜色</translation>
     </message>
     <message>
         <source>Save the changes to your standard parts library?</source>
-        <translation type="unfinished"></translation>
+        <translation>保存对标准件库的更改？</translation>
     </message>
     <message>
         <source>Import a standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>导入标准件库</translation>
     </message>
     <message>
         <source>Standard parts library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>标准件库 (*.json)</translation>
     </message>
     <message>
         <source>Export your standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>导出你的标准件库</translation>
     </message>
     <message>
         <source>Own nut size</source>
@@ -5933,7 +5938,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Use the library&apos;s sizes</source>
-        <translation type="unfinished"></translation>
+        <translation>使用库中的尺寸</translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -5949,7 +5954,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Lip length</source>
-        <translation type="unfinished"></translation>
+        <translation>卷边长度</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -5961,7 +5966,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Save to library…</source>
-        <translation type="unfinished"></translation>
+        <translation>保存到库…</translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -6193,11 +6198,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Unequal angle (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>不等边角钢 (L)</translation>
     </message>
     <message>
         <source>T-section (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>T 型钢 (T)</translation>
     </message>
     <message>
         <source>Channel (UPN)</source>
@@ -6205,15 +6210,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Channel (UPE)</source>
-        <translation type="unfinished"></translation>
+        <translation>槽钢 (UPE)</translation>
     </message>
     <message>
         <source>Channel (UAP)</source>
-        <translation type="unfinished"></translation>
+        <translation>槽钢 (UAP)</translation>
     </message>
     <message>
         <source>I-beam, tapered flanges (IPN)</source>
-        <translation type="unfinished"></translation>
+        <translation>工字钢，斜翼缘 (IPN)</translation>
     </message>
     <message>
         <source>I-beam (IPE)</source>
@@ -6221,15 +6226,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>I-beam, light (IPE A)</source>
-        <translation type="unfinished"></translation>
+        <translation>工字钢，轻型 (IPE A)</translation>
     </message>
     <message>
         <source>I-beam, heavy (IPE O)</source>
-        <translation type="unfinished"></translation>
+        <translation>工字钢，重型 (IPE O)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HE AA)</source>
-        <translation type="unfinished"></translation>
+        <translation>宽翼缘 H 型钢 (HE AA)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HEA)</source>
@@ -6241,27 +6246,27 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Wide-flange beam (HEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>宽翼缘 H 型钢 (HEM)</translation>
     </message>
     <message>
         <source>Cold-formed channel (U)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷弯槽钢 (U)</translation>
     </message>
     <message>
         <source>Cold-formed lipped channel (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷弯卷边槽钢 (C)</translation>
     </message>
     <message>
         <source>Cold-formed lipped zed (Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷弯卷边 Z 型钢 (Z)</translation>
     </message>
     <message>
         <source>Cold-formed hat (omega)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷弯帽形钢 (Ω)</translation>
     </message>
     <message>
         <source>Cold-formed sigma (Σ)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷弯 Σ 型钢 (Σ)</translation>
     </message>
     <message>
         <source>Flat bar</source>
@@ -6313,11 +6318,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Parametric sketch</source>
-        <translation type="unfinished"></translation>
+        <translation>参数化草图</translation>
     </message>
     <message>
         <source>Sketched outlines</source>
-        <translation type="unfinished"></translation>
+        <translation>草图外形</translation>
     </message>
 </context>
 </TS>

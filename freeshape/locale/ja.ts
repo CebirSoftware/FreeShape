@@ -301,7 +301,7 @@
     </message>
     <message>
         <source>Profile library — the sections Frame offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリ — フレームで使える断面: 独自のサイズとファミリ</translation>
     </message>
     <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
@@ -345,7 +345,7 @@
     </message>
     <message>
         <source>Material library — what parts can be made of and the coatings they can have: density, strength, heat, each value with its source</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリ — パーツの材料と表面処理: 密度、強度、熱特性。各値に出典付き</translation>
     </message>
     <message>
         <source>Variable — a #name for any dimension: a length, angle, number or text, or measured from the model (it follows the model)</source>
@@ -397,7 +397,7 @@
     </message>
     <message>
         <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリ — 挿入で使えるねじ、ナット、座金: 独自のサイズとファミリ</translation>
     </message>
     <message>
         <source>Move / rotate the selected parts by exact amounts</source>
@@ -829,378 +829,381 @@
     </message>
     <message>
         <source>its outline can&apos;t be read</source>
-        <translation type="unfinished"></translation>
+        <translation>輪郭を読み取れません</translation>
     </message>
     <message>
         <source>No size to show</source>
-        <translation type="unfinished"></translation>
+        <translation>表示するサイズがありません</translation>
     </message>
     <message>
         <source>Profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリ</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same sketch, with a size table of its own.
 A family of another shape comes from a sketch: draw it, use it as a Frame&apos;s profile and Save to library there.</source>
-        <translation type="unfinished"></translation>
+        <translation>これをコピーして独自のファミリを作ります: スケッチは同じで、サイズ表は独自のものになります。
+別の形状のファミリはスケッチから作ります: スケッチを描き、フレームのプロファイルに使い、そこで「ライブラリに保存」します。</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Frame tool&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>フレームツールのタイプ一覧に表示されるファミリ名</translation>
     </message>
     <message>
         <source>What a frame part&apos;s name starts with: &quot;SHS&quot; gives &quot;SHS 40x40x3 - 500 mm&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>フレームのパーツ名の先頭: 「SHS」なら「SHS 40x40x3 - 500 mm」になります</translation>
     </message>
     <message>
         <source>The standard the sizes are from; the cut list&apos;s Standard column</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズの出典となる規格。切断リストの「規格」列に入ります</translation>
     </message>
     <message>
         <source>What frames and scripts know the family by. Frames made with another id keep the sizes they were made with.</source>
-        <translation type="unfinished"></translation>
+        <translation>フレームとスクリプトがこのファミリを識別する ID です。別の ID で作ったフレームは、作成時のサイズを保持します。</translation>
     </message>
     <message>
         <source>The size a new frame of this family starts with</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリで新しいフレームを作るときの最初のサイズ</translation>
     </message>
     <message>
         <source>In part names</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツ名での表記</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>ID</translation>
     </message>
     <message>
         <source>Kind</source>
-        <translation type="unfinished"></translation>
+        <translation>種類</translation>
     </message>
     <message>
         <source>Default size</source>
-        <translation type="unfinished"></translation>
+        <translation>既定のサイズ</translation>
     </message>
     <message>
         <source>A size to a row: its name and the sketch&apos;s variables (lengths in mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>1 行に 1 サイズ: 名前とスケッチの変数 (長さは mm)。表計算ソフトからコピーした行は Ctrl+V で貼り付けられます。</translation>
     </message>
     <message>
         <source>Limits the sizes must keep</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズが守るべき制限</translation>
     </message>
     <message>
         <source>A limit to a line: two expressions of the sketch&apos;s variables with &lt; or &gt; between them and, after a colon, what to say of a size that doesn&apos;t keep it.
     #t &lt; #w / 2 : The wall must be less than half the width
 A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dialog is refused with the same words.</source>
-        <translation type="unfinished"></translation>
+        <translation>1 行に 1 つの制限: スケッチの変数を使った 2 つの式を &lt; または &gt; でつなぎ、コロンの後に、制限を守らないサイズに対して表示するメッセージを書きます。
+    #t &lt; #w / 2 : 肉厚は幅の半分未満にしてください
+制限を破るサイズは保存されず、フレームのダイアログで入力した任意サイズも同じメッセージで拒否されます。</translation>
     </message>
     <message>
         <source>Add size</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズを追加</translation>
     </message>
     <message>
         <source>Remove size</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズを削除</translation>
     </message>
     <message>
         <source>Take out the rows selected</source>
-        <translation type="unfinished"></translation>
+        <translation>選択した行を削除します</translation>
     </message>
     <message>
         <source>Families from a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリファイル (JSON) からファミリ…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes from a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>表計算ファイル (CSV) からこのファミリのサイズ…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes for a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリのサイズを表計算ファイル (CSV) へ…</translation>
     </message>
     <message>
         <source>This family as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリをライブラリファイル (JSON) として…</translation>
     </message>
     <message>
         <source>Your library as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリ全体をライブラリファイル (JSON) として…</translation>
     </message>
     <message>
         <source>Write your library; the Frame tool offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリを書き込みます。フレームツールですぐに使えます</translation>
     </message>
     <message>
         <source>yours</source>
-        <translation type="unfinished"></translation>
+        <translation>独自</translation>
     </message>
     <message>
         <source>changed</source>
-        <translation type="unfinished"></translation>
+        <translation>変更済み</translation>
     </message>
     <message>
         <source>The sketch&apos;s variable #{name}</source>
-        <translation type="unfinished"></translation>
+        <translation>スケッチの変数 #{name}</translation>
     </message>
     <message>
         <source>Sections saved from sketches (the Frame dialog&apos;s Save to library). They can be renamed and removed here; a new one comes from a sketch.</source>
-        <translation type="unfinished"></translation>
+        <translation>スケッチから保存した断面 (フレームのダイアログの「ライブラリに保存」)。ここでは名前の変更と削除ができます。新しい断面はスケッチから作ります。</translation>
     </message>
     <message>
         <source>The columns are the variables of the family&apos;s sketch: {names}</source>
-        <translation type="unfinished"></translation>
+        <translation>列はファミリのスケッチの変数です: {names}</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>復元</translation>
     </message>
     <message>
         <source>Put the built-in family back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>内蔵のファミリを FreeShape の元の状態に戻します</translation>
     </message>
     <message>
         <source>Take this family out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリをライブラリから削除します</translation>
     </message>
     <message>
         <source>{where}: {what} must be a number, or a range such as 360 – 510</source>
-        <translation type="unfinished"></translation>
+        <translation>{where}: {what} は数値、または 360 – 510 のような範囲にしてください</translation>
     </message>
     <message>
         <source>Property</source>
-        <translation type="unfinished"></translation>
+        <translation>特性</translation>
     </message>
     <message>
         <source>Condition</source>
-        <translation type="unfinished"></translation>
+        <translation>条件</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>出典</translation>
     </message>
     <message>
         <source>What sort of value it is: a standard&apos;s nominal value or its minimum, a producer&apos;s typical value, a range, or one derived from published values</source>
-        <translation type="unfinished"></translation>
+        <translation>値の種類: 規格の公称値または最小値、メーカーの代表値、範囲、または公表値から導いた値</translation>
     </message>
     <message>
         <source>Source says: {quote}</source>
-        <translation type="unfinished"></translation>
+        <translation>出典の記載: {quote}</translation>
     </message>
     <message>
         <source>Material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリ</translation>
     </message>
     <message>
         <source>Materials</source>
-        <translation type="unfinished"></translation>
+        <translation>材料</translation>
     </message>
     <message>
         <source>Coatings</source>
-        <translation type="unfinished"></translation>
+        <translation>表面処理</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>検索</translation>
     </message>
     <message>
         <source>One of your own that starts as a copy of this one</source>
-        <translation type="unfinished"></translation>
+        <translation>これをコピーして独自のものを作ります</translation>
     </message>
     <message>
         <source>What parts and scripts know it by</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツとスクリプトがこれを識別する ID</translation>
     </message>
     <message>
         <source>Its designation in the standard, and its material number</source>
-        <translation type="unfinished"></translation>
+        <translation>規格での記号と材料番号</translation>
     </message>
     <message>
         <source>Other names it is known by, separated by semicolons</source>
-        <translation type="unfinished"></translation>
+        <translation>ほかの呼び名 (セミコロン区切り)</translation>
     </message>
     <message>
         <source>How parts of it look</source>
-        <translation type="unfinished"></translation>
+        <translation>これを使ったパーツの見た目</translation>
     </message>
     <message>
         <source>the part keeps its own</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツごとの色を使う</translation>
     </message>
     <message>
         <source>A coating whose colour is chosen for each part, such as a powder coat or a paint</source>
-        <translation type="unfinished"></translation>
+        <translation>粉体塗装や塗装など、色をパーツごとに選ぶ表面処理</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>グループ</translation>
     </message>
     <message>
         <source>Designation</source>
-        <translation type="unfinished"></translation>
+        <translation>記号</translation>
     </message>
     <message>
         <source>Also known as</source>
-        <translation type="unfinished"></translation>
+        <translation>別名</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>外観</translation>
     </message>
     <message>
         <source>For</source>
-        <translation type="unfinished"></translation>
+        <translation>対象</translation>
     </message>
     <message>
         <source>Classes the standard gives (each with its own values where they differ)</source>
-        <translation type="unfinished"></translation>
+        <translation>規格の等級 (値が異なる場合は等級ごとの値)</translation>
     </message>
     <message>
         <source>Class</source>
-        <translation type="unfinished"></translation>
+        <translation>等級</translation>
     </message>
     <message>
         <source>Add class</source>
-        <translation type="unfinished"></translation>
+        <translation>等級を追加</translation>
     </message>
     <message>
         <source>Remove class</source>
-        <translation type="unfinished"></translation>
+        <translation>等級を削除</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>備考</translation>
     </message>
     <message>
         <source>Materials and coatings from a library file (JSON)</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリファイル (JSON) から材料と表面処理</translation>
     </message>
     <message>
         <source>This one as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>これをライブラリファイル (JSON) として…</translation>
     </message>
     <message>
         <source>Write your library</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリを書き込む</translation>
     </message>
     <message>
         <source>The id {id} is used twice</source>
-        <translation type="unfinished"></translation>
+        <translation>ID {id} が重複しています</translation>
     </message>
     <message>
         <source>Also from its sources: {list}</source>
-        <translation type="unfinished"></translation>
+        <translation>出典にあるその他の値: {list}</translation>
     </message>
     <message>
         <source>Put the built-in one back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>内蔵のものを FreeShape の元の状態に戻します</translation>
     </message>
     <message>
         <source>Take this one out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>これをライブラリから削除します</translation>
     </message>
     <message>
         <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリファイルを使用できません ({why})。ここで保存すると新しいファイルになり、古いファイルは {name}.bak として残ります。</translation>
     </message>
     <message>
         <source>Changes not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>変更はまだ保存されていません。</translation>
     </message>
     <message>
         <source>Your library: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリ: {path}</translation>
     </message>
     <message>
         <source>Saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>保存しました。</translation>
     </message>
     <message>
         <source>Save the changes to your material library?</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリへの変更を保存しますか？</translation>
     </message>
     <message>
         <source>Import a material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリをインポート</translation>
     </message>
     <message>
         <source>Material library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリ (*.json)</translation>
     </message>
     <message>
         <source>{m} materials and {c} coatings from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} から材料 {m} 件と表面処理 {c} 件。まだ保存されていません。</translation>
     </message>
     <message>
         <source>Your library has nothing of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリにはまだ独自の項目がありません。</translation>
     </message>
     <message>
         <source>Export your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリをエクスポート</translation>
     </message>
     <message>
         <source>Save the changes to your profile library?</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリへの変更を保存しますか？</translation>
     </message>
     <message>
         <source>Import a profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリをインポート</translation>
     </message>
     <message>
         <source>Profile library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリ (*.json)</translation>
     </message>
     <message>
         <source>{n} families from {file}: {new} new, {old} in place of the ones here. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} から {n} 個のファミリ: 新規 {new} 個、既存のものと置き換え {old} 個。まだ保存されていません。</translation>
     </message>
     <message>
         <source>{why}: they go in and out as library files.</source>
-        <translation type="unfinished"></translation>
+        <translation>{why}: ライブラリファイルとしてインポート・エクスポートします。</translation>
     </message>
     <message>
         <source>Import a size table</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズ表をインポート</translation>
     </message>
     <message>
         <source>Size table (*.csv *.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズ表 (*.csv *.txt)</translation>
     </message>
     <message>
         <source>{file} can&apos;t be read: {why}</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} を読み込めません: {why}</translation>
     </message>
     <message>
         <source>{n} sizes from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} から {n} 個のサイズ。まだ保存されていません。</translation>
     </message>
     <message>
         <source>Written: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>書き込みました: {path}</translation>
     </message>
     <message>
         <source>Export the size table</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズ表をエクスポート</translation>
     </message>
     <message>
         <source>Size table (*.csv)</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズ表 (*.csv)</translation>
     </message>
     <message>
         <source>Export the family</source>
-        <translation type="unfinished"></translation>
+        <translation>ファミリをエクスポート</translation>
     </message>
     <message>
         <source>Your library has no families of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリにはまだ独自のファミリがありません。</translation>
     </message>
     <message>
         <source>Export your profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルライブラリをエクスポート</translation>
     </message>
     <message>
         <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
-        <translation type="unfinished"></translation>
+        <translation>フレームツールで使える断面: サイズ表の変更、独自のファミリの追加、インポートとエクスポートができます。</translation>
     </message>
     <message>
         <source>Helix</source>
@@ -1396,7 +1399,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>What parts can be made of and the coatings they can have: density, strength and heat, each value with its kind and source; add your own.</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツの材料と表面処理: 密度、強度、熱特性を、各値の種類と出典付きで示します。独自のものも追加できます。</translation>
     </message>
     <message>
         <source>Derived</source>
@@ -1956,91 +1959,91 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Steel</source>
-        <translation type="unfinished"></translation>
+        <translation>鋼</translation>
     </message>
     <message>
         <source>Cast iron</source>
-        <translation type="unfinished"></translation>
+        <translation>鋳鉄</translation>
     </message>
     <message>
         <source>Stainless steel</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼</translation>
     </message>
     <message>
         <source>Aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム</translation>
     </message>
     <message>
         <source>Copper alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>銅合金</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished"></translation>
+        <translation>マグネシウム</translation>
     </message>
     <message>
         <source>Titanium</source>
-        <translation type="unfinished"></translation>
+        <translation>チタン</translation>
     </message>
     <message>
         <source>Zinc alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>亜鉛合金</translation>
     </message>
     <message>
         <source>Nickel alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル合金</translation>
     </message>
     <message>
         <source>Timber</source>
-        <translation type="unfinished"></translation>
+        <translation>木材</translation>
     </message>
     <message>
         <source>Plastics</source>
-        <translation type="unfinished"></translation>
+        <translation>プラスチック</translation>
     </message>
     <message>
         <source>3D printing</source>
-        <translation type="unfinished"></translation>
+        <translation>3D プリント</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>その他</translation>
     </message>
     <message>
         <source>Young&apos;s modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>ヤング率</translation>
     </message>
     <message>
         <source>Poisson&apos;s ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>ポアソン比</translation>
     </message>
     <message>
         <source>Yield strength</source>
-        <translation type="unfinished"></translation>
+        <translation>降伏強さ</translation>
     </message>
     <message>
         <source>Tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>引張強さ</translation>
     </message>
     <message>
         <source>Elongation at break</source>
-        <translation type="unfinished"></translation>
+        <translation>破断伸び</translation>
     </message>
     <message>
         <source>Thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>熱伝導率</translation>
     </message>
     <message>
         <source>Thermal expansion</source>
-        <translation type="unfinished"></translation>
+        <translation>熱膨張係数</translation>
     </message>
     <message>
         <source>Specific heat</source>
-        <translation type="unfinished"></translation>
+        <translation>比熱</translation>
     </message>
     <message>
         <source>Melting point</source>
-        <translation type="unfinished"></translation>
+        <translation>融点</translation>
     </message>
     <message>
         <source>Thickness</source>
@@ -2048,31 +2051,31 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Mass per area</source>
-        <translation type="unfinished"></translation>
+        <translation>面積あたりの質量</translation>
     </message>
     <message>
         <source>nominal</source>
-        <translation type="unfinished"></translation>
+        <translation>公称</translation>
     </message>
     <message>
         <source>typical</source>
-        <translation type="unfinished"></translation>
+        <translation>代表値</translation>
     </message>
     <message>
         <source>minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>最小</translation>
     </message>
     <message>
         <source>maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>最大</translation>
     </message>
     <message>
         <source>range</source>
-        <translation type="unfinished"></translation>
+        <translation>範囲</translation>
     </message>
     <message>
         <source>derived</source>
-        <translation type="unfinished"></translation>
+        <translation>導出値</translation>
     </message>
     <message>
         <source>Bend radius (inside)</source>
@@ -3180,371 +3183,371 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Structural steel S235JR</source>
-        <translation type="unfinished"></translation>
+        <translation>構造用鋼 S235JR</translation>
     </message>
     <message>
         <source>Structural steel S275JR</source>
-        <translation type="unfinished"></translation>
+        <translation>構造用鋼 S275JR</translation>
     </message>
     <message>
         <source>Structural steel S355J2</source>
-        <translation type="unfinished"></translation>
+        <translation>構造用鋼 S355J2</translation>
     </message>
     <message>
         <source>Cold-rolled steel sheet DC01</source>
-        <translation type="unfinished"></translation>
+        <translation>冷間圧延鋼板 DC01</translation>
     </message>
     <message>
         <source>Galvanized steel sheet DX51D+Z</source>
-        <translation type="unfinished"></translation>
+        <translation>溶融亜鉛めっき鋼板 DX51D+Z</translation>
     </message>
     <message>
         <source>Steel C45, normalised</source>
-        <translation type="unfinished"></translation>
+        <translation>炭素鋼 C45、焼ならし</translation>
     </message>
     <message>
         <source>Steel C45, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>炭素鋼 C45、焼入れ焼戻し</translation>
     </message>
     <message>
         <source>Steel 42CrMo4, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>クロムモリブデン鋼 42CrMo4、焼入れ焼戻し</translation>
     </message>
     <message>
         <source>Grey cast iron EN-GJL-250</source>
-        <translation type="unfinished"></translation>
+        <translation>ねずみ鋳鉄 EN-GJL-250</translation>
     </message>
     <message>
         <source>Ductile cast iron EN-GJS-400-15</source>
-        <translation type="unfinished"></translation>
+        <translation>球状黒鉛鋳鉄 EN-GJS-400-15</translation>
     </message>
     <message>
         <source>Stainless steel 1.4301 (304)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4301 (304)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4307 (304L)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4307 (304L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4401 (316)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4401 (316)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4404 (316L)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4404 (316L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4305 (303)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4305 (303)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4016 (430)</source>
-        <translation type="unfinished"></translation>
+        <translation>ステンレス鋼 1.4016 (430)</translation>
     </message>
     <message>
         <source>Duplex stainless steel 1.4462 (2205)</source>
-        <translation type="unfinished"></translation>
+        <translation>二相ステンレス鋼 1.4462 (2205)</translation>
     </message>
     <message>
         <source>Aluminium EN AW-1050A H14</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-1050A H14</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5754 H22</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-5754 H22</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5083 H111</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-5083 H111</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6060 T66</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-6060 T66</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6063 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-6063 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6061 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-6061 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6082 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-6082 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-7075 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム EN AW-7075 T6</translation>
     </message>
     <message>
         <source>Cast aluminium EN AC-42100 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウム合金鋳物 EN AC-42100 T6</translation>
     </message>
     <message>
         <source>Copper Cu-ETP, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>銅 Cu-ETP、半硬質</translation>
     </message>
     <message>
         <source>Free-cutting brass CuZn39Pb3</source>
-        <translation type="unfinished"></translation>
+        <translation>快削黄銅 CuZn39Pb3</translation>
     </message>
     <message>
         <source>Brass CuZn37, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>黄銅 CuZn37、半硬質</translation>
     </message>
     <message>
         <source>Tin bronze CuSn8</source>
-        <translation type="unfinished"></translation>
+        <translation>すず青銅 CuSn8</translation>
     </message>
     <message>
         <source>Cast tin bronze CuSn12-C</source>
-        <translation type="unfinished"></translation>
+        <translation>すず青銅鋳物 CuSn12-C</translation>
     </message>
     <message>
         <source>Titanium Grade 2</source>
-        <translation type="unfinished"></translation>
+        <translation>チタン Grade 2</translation>
     </message>
     <message>
         <source>Titanium Grade 5 (Ti-6Al-4V)</source>
-        <translation type="unfinished"></translation>
+        <translation>チタン Grade 5 (Ti-6Al-4V)</translation>
     </message>
     <message>
         <source>Softwood timber C24</source>
-        <translation type="unfinished"></translation>
+        <translation>針葉樹構造用製材 C24</translation>
     </message>
     <message>
         <source>ABS</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS</translation>
     </message>
     <message>
         <source>Polycarbonate (PC)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリカーボネート (PC)</translation>
     </message>
     <message>
         <source>Acrylic (PMMA), cast</source>
-        <translation type="unfinished"></translation>
+        <translation>アクリル (PMMA)、キャスト</translation>
     </message>
     <message>
         <source>Acetal (POM-C)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリアセタール (POM-C)</translation>
     </message>
     <message>
         <source>Polyamide 6 (PA6)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリアミド 6 (PA6)</translation>
     </message>
     <message>
         <source>Polyamide 66 (PA66)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリアミド 66 (PA66)</translation>
     </message>
     <message>
         <source>Polyamide 12 (PA12)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリアミド 12 (PA12)</translation>
     </message>
     <message>
         <source>Polypropylene (PP-H)</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリプロピレン (PP-H)</translation>
     </message>
     <message>
         <source>Polyethylene PE-HD</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリエチレン PE-HD</translation>
     </message>
     <message>
         <source>Polyethylene PE-UHMW</source>
-        <translation type="unfinished"></translation>
+        <translation>ポリエチレン PE-UHMW</translation>
     </message>
     <message>
         <source>PTFE</source>
-        <translation type="unfinished"></translation>
+        <translation>PTFE</translation>
     </message>
     <message>
         <source>PVC-U</source>
-        <translation type="unfinished"></translation>
+        <translation>PVC-U</translation>
     </message>
     <message>
         <source>PET</source>
-        <translation type="unfinished"></translation>
+        <translation>PET</translation>
     </message>
     <message>
         <source>PEEK</source>
-        <translation type="unfinished"></translation>
+        <translation>PEEK</translation>
     </message>
     <message>
         <source>PLA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PLA、3D プリント</translation>
     </message>
     <message>
         <source>PETG, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PETG、3D プリント</translation>
     </message>
     <message>
         <source>ASA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ASA、3D プリント</translation>
     </message>
     <message>
         <source>PC blend, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC ブレンド、3D プリント</translation>
     </message>
     <message>
         <source>PA11 carbon fibre, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PA11 カーボンファイバー、3D プリント</translation>
     </message>
     <message>
         <source>ABS, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS、3D プリント</translation>
     </message>
     <message>
         <source>PC, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC、3D プリント</translation>
     </message>
     <message>
         <source>Nylon PA6/66, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ナイロン PA6/66、3D プリント</translation>
     </message>
     <message>
         <source>TPU 95A, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>TPU 95A、3D プリント</translation>
     </message>
     <message>
         <source>PA12, laser sintered</source>
-        <translation type="unfinished"></translation>
+        <translation>PA12、レーザー焼結</translation>
     </message>
     <message>
         <source>Photopolymer resin (SLA)</source>
-        <translation type="unfinished"></translation>
+        <translation>光硬化性樹脂 (SLA)</translation>
     </message>
     <message>
         <source>Nickel alloy 625, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル合金 625、焼なまし</translation>
     </message>
     <message>
         <source>Nickel alloy 718, aged</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル合金 718、時効処理</translation>
     </message>
     <message>
         <source>Nickel-copper alloy 400, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル銅合金 400、焼なまし</translation>
     </message>
     <message>
         <source>Nickel alloy C-276</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル合金 C-276</translation>
     </message>
     <message>
         <source>Nickel alloy 600, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル合金 600、焼なまし</translation>
     </message>
     <message>
         <source>Tool steel 1.2379, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>工具鋼 1.2379、焼入れ</translation>
     </message>
     <message>
         <source>Tool steel 1.2842, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>工具鋼 1.2842、焼入れ</translation>
     </message>
     <message>
         <source>Hot-work tool steel 1.2344, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>熱間工具鋼 1.2344、焼入れ</translation>
     </message>
     <message>
         <source>Mould steel 1.2312, pre-hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>金型用鋼 1.2312、プリハードン</translation>
     </message>
     <message>
         <source>Spring steel 51CrV4, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>ばね鋼 51CrV4、焼入れ</translation>
     </message>
     <message>
         <source>Case-hardening steel 16MnCr5</source>
-        <translation type="unfinished"></translation>
+        <translation>肌焼鋼 16MnCr5</translation>
     </message>
     <message>
         <source>16MnCr5, case hardened (core)</source>
-        <translation type="unfinished"></translation>
+        <translation>16MnCr5、浸炭焼入れ (心部)</translation>
     </message>
     <message>
         <source>Zamak 3 (ZP3), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 3 (ZP3)、ダイカスト</translation>
     </message>
     <message>
         <source>Zamak 5 (ZP5), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 5 (ZP5)、ダイカスト</translation>
     </message>
     <message>
         <source>Magnesium AZ31B-H24 sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>マグネシウム AZ31B-H24 板</translation>
     </message>
     <message>
         <source>Magnesium AZ91D, die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>マグネシウム AZ91D、ダイカスト</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Ni5Fe4 (CW307G)</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケルアルミニウム青銅 CuAl10Ni5Fe4 (CW307G)</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Fe5Ni5-C (CC333G)</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケルアルミニウム青銅 CuAl10Fe5Ni5-C (CC333G)</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing</source>
-        <translation type="unfinished"></translation>
+        <translation>溶融亜鉛めっき</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>溶融亜鉛めっき、締結部品用</translation>
     </message>
     <message>
         <source>Zinc plating</source>
-        <translation type="unfinished"></translation>
+        <translation>電気亜鉛めっき</translation>
     </message>
     <message>
         <source>Zinc plating, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>電気亜鉛めっき、締結部品用</translation>
     </message>
     <message>
         <source>Zinc flake coating</source>
-        <translation type="unfinished"></translation>
+        <translation>ジンクフレークコーティング</translation>
     </message>
     <message>
         <source>Electroless nickel</source>
-        <translation type="unfinished"></translation>
+        <translation>無電解ニッケルめっき</translation>
     </message>
     <message>
         <source>Nickel + chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>ニッケル + クロムめっき</translation>
     </message>
     <message>
         <source>Hard chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>硬質クロムめっき</translation>
     </message>
     <message>
         <source>Black oxide</source>
-        <translation type="unfinished"></translation>
+        <translation>黒染め</translation>
     </message>
     <message>
         <source>Phosphate coating</source>
-        <translation type="unfinished"></translation>
+        <translation>りん酸塩処理</translation>
     </message>
     <message>
         <source>Passivation</source>
-        <translation type="unfinished"></translation>
+        <translation>不動態化処理</translation>
     </message>
     <message>
         <source>Anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>陽極酸化処理</translation>
     </message>
     <message>
         <source>Hard anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>硬質陽極酸化処理</translation>
     </message>
     <message>
         <source>Powder coating on aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>アルミニウムへの粉体塗装</translation>
     </message>
     <message>
         <source>Paint system for steel (ISO 12944-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>鋼の塗装系 (ISO 12944-5)</translation>
     </message>
     <message>
         <source>Value</source>
@@ -3692,7 +3695,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Use the library&apos;s sizes</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリのサイズを使用</translation>
     </message>
     <message>
         <source>Square tube (SHS)</source>
@@ -3712,11 +3715,11 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Unequal angle (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>不等辺山形鋼 (L)</translation>
     </message>
     <message>
         <source>T-section (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>T 形鋼 (T)</translation>
     </message>
     <message>
         <source>Channel (UPN)</source>
@@ -3724,15 +3727,15 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Channel (UPE)</source>
-        <translation type="unfinished"></translation>
+        <translation>溝形鋼 (UPE)</translation>
     </message>
     <message>
         <source>Channel (UAP)</source>
-        <translation type="unfinished"></translation>
+        <translation>溝形鋼 (UAP)</translation>
     </message>
     <message>
         <source>I-beam, tapered flanges (IPN)</source>
-        <translation type="unfinished"></translation>
+        <translation>I 形鋼、テーパーフランジ (IPN)</translation>
     </message>
     <message>
         <source>I-beam (IPE)</source>
@@ -3740,15 +3743,15 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>I-beam, light (IPE A)</source>
-        <translation type="unfinished"></translation>
+        <translation>I 形鋼、軽量 (IPE A)</translation>
     </message>
     <message>
         <source>I-beam, heavy (IPE O)</source>
-        <translation type="unfinished"></translation>
+        <translation>I 形鋼、重量 (IPE O)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HE AA)</source>
-        <translation type="unfinished"></translation>
+        <translation>H 形鋼 (HE AA)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HEA)</source>
@@ -3760,27 +3763,27 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Wide-flange beam (HEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>H 形鋼 (HEM)</translation>
     </message>
     <message>
         <source>Cold-formed channel (U)</source>
-        <translation type="unfinished"></translation>
+        <translation>軽溝形鋼 (U)</translation>
     </message>
     <message>
         <source>Cold-formed lipped channel (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>リップ溝形鋼 (C)</translation>
     </message>
     <message>
         <source>Cold-formed lipped zed (Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>リップ Z 形鋼 (Z)</translation>
     </message>
     <message>
         <source>Cold-formed hat (omega)</source>
-        <translation type="unfinished"></translation>
+        <translation>ハット形鋼 (オメガ)</translation>
     </message>
     <message>
         <source>Cold-formed sigma (Σ)</source>
-        <translation type="unfinished"></translation>
+        <translation>冷間成形シグマ形鋼 (Σ)</translation>
     </message>
     <message>
         <source>Flat bar</source>
@@ -3796,127 +3799,127 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Socket head cap screw — ISO 4762</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付きボルト — ISO 4762</translation>
     </message>
     <message>
         <source>Countersunk socket screw — ISO 10642</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き皿ボルト — ISO 10642</translation>
     </message>
     <message>
         <source>Button head socket screw — ISO 7380</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付きボタンボルト — ISO 7380</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess — ISO 7045</source>
-        <translation type="unfinished"></translation>
+        <translation>十字穴付きなべ小ねじ — ISO 7045</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess — ISO 7046-1</source>
-        <translation type="unfinished"></translation>
+        <translation>十字穴付き皿小ねじ — ISO 7046-1</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket — ISO 14580</source>
-        <translation type="unfinished"></translation>
+        <translation>ヘクサロビュラ穴付きチーズ小ねじ — ISO 14580</translation>
     </message>
     <message>
         <source>Hex head screw — ISO 4017</source>
-        <translation type="unfinished"></translation>
+        <translation>全ねじ六角ボルト — ISO 4017</translation>
     </message>
     <message>
         <source>Hex head bolt — ISO 4014</source>
-        <translation type="unfinished"></translation>
+        <translation>半ねじ六角ボルト — ISO 4014</translation>
     </message>
     <message>
         <source>Set screw, flat point — ISO 4026</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ 平先 — ISO 4026</translation>
     </message>
     <message>
         <source>Set screw, cone point — ISO 4027</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ とがり先 — ISO 4027</translation>
     </message>
     <message>
         <source>Set screw, cup point — ISO 4029</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ くぼみ先 — ISO 4029</translation>
     </message>
     <message>
         <source>Threaded rod — DIN 975</source>
-        <translation type="unfinished"></translation>
+        <translation>寸切りボルト — DIN 975</translation>
     </message>
     <message>
         <source>Hex nut — ISO 4032</source>
-        <translation type="unfinished"></translation>
+        <translation>六角ナット — ISO 4032</translation>
     </message>
     <message>
         <source>Thin hex nut — ISO 4035</source>
-        <translation type="unfinished"></translation>
+        <translation>六角薄ナット — ISO 4035</translation>
     </message>
     <message>
         <source>Nylon insert lock nut — DIN 985</source>
-        <translation type="unfinished"></translation>
+        <translation>ナイロンナット — DIN 985</translation>
     </message>
     <message>
         <source>Hex flange nut — ISO 4161</source>
-        <translation type="unfinished"></translation>
+        <translation>フランジ付き六角ナット — ISO 4161</translation>
     </message>
     <message>
         <source>Cap nut — DIN 1587</source>
-        <translation type="unfinished"></translation>
+        <translation>袋ナット — DIN 1587</translation>
     </message>
     <message>
         <source>Square nut — DIN 557</source>
-        <translation type="unfinished"></translation>
+        <translation>四角ナット — DIN 557</translation>
     </message>
     <message>
         <source>Plain washer — ISO 7089</source>
-        <translation type="unfinished"></translation>
+        <translation>平座金 — ISO 7089</translation>
     </message>
     <message>
         <source>Small washer — ISO 7092</source>
-        <translation type="unfinished"></translation>
+        <translation>平座金 小形 — ISO 7092</translation>
     </message>
     <message>
         <source>Large washer — ISO 7093</source>
-        <translation type="unfinished"></translation>
+        <translation>平座金 大形 — ISO 7093</translation>
     </message>
     <message>
         <source>Spring lock washer — DIN 127 B</source>
-        <translation type="unfinished"></translation>
+        <translation>ばね座金 — DIN 127 B</translation>
     </message>
     <message>
         <source>Dowel pin — ISO 8734</source>
-        <translation type="unfinished"></translation>
+        <translation>ダウエルピン — ISO 8734</translation>
     </message>
     <message>
         <source>Parallel pin — ISO 2338</source>
-        <translation type="unfinished"></translation>
+        <translation>平行ピン — ISO 2338</translation>
     </message>
     <message>
         <source>Slotted spring pin — ISO 8752</source>
-        <translation type="unfinished"></translation>
+        <translation>スプリングピン — ISO 8752</translation>
     </message>
     <message>
         <source>Retaining ring for shafts — DIN 471</source>
-        <translation type="unfinished"></translation>
+        <translation>軸用止め輪 — DIN 471</translation>
     </message>
     <message>
         <source>Retaining ring for bores — DIN 472</source>
-        <translation type="unfinished"></translation>
+        <translation>穴用止め輪 — DIN 472</translation>
     </message>
     <message>
         <source>Parallel key, round ends — DIN 6885 A</source>
-        <translation type="unfinished"></translation>
+        <translation>平行キー 両丸形 — DIN 6885 A</translation>
     </message>
     <message>
         <source>Split pin — ISO 1234</source>
-        <translation type="unfinished"></translation>
+        <translation>割りピン — ISO 1234</translation>
     </message>
     <message>
         <source>Deep groove ball bearing — DIN 625-1</source>
-        <translation type="unfinished"></translation>
+        <translation>深溝玉軸受 — DIN 625-1</translation>
     </message>
     <message>
         <source>Heat-set threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>熱圧入ねじインサート</translation>
     </message>
     <message>
         <source>Size of the sketch circles</source>
@@ -4000,47 +4003,47 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>E {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>E {value} MPa</translation>
     </message>
     <message>
         <source>yield {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>降伏 {value} MPa</translation>
     </message>
     <message>
         <source>{mass} (the coating {coating})</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (うち表面処理 {coating})</translation>
     </message>
     <message>
         <source>{mass} (the coating&apos;s mass isn&apos;t known)</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (表面処理の質量は不明)</translation>
     </message>
     <message>
         <source>Material</source>
-        <translation type="unfinished"></translation>
+        <translation>材料</translation>
     </message>
     <message>
         <source>The coating&apos;s class in its standard: how thick it is, so its mass</source>
-        <translation type="unfinished"></translation>
+        <translation>規格での表面処理の等級: 厚さ、つまり質量が決まります</translation>
     </message>
     <message>
         <source>Coating</source>
-        <translation type="unfinished"></translation>
+        <translation>表面処理</translation>
     </message>
     <message>
         <source>Mass</source>
-        <translation type="unfinished"></translation>
+        <translation>質量</translation>
     </message>
     <message>
         <source>Colour the parts as the material (or the coating)</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツを材料 (または表面処理) の色にする</translation>
     </message>
     <message>
         <source>Material library…</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリ…</translation>
     </message>
     <message>
         <source>Not in your material library: {ids}. Choosing again replaces it.</source>
-        <translation type="unfinished"></translation>
+        <translation>材料ライブラリにありません: {ids}。選び直すと置き換わります。</translation>
     </message>
     <message>
         <source>None</source>
@@ -4048,67 +4051,67 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>{id} (not in your library)</source>
-        <translation type="unfinished"></translation>
+        <translation>{id} (ライブラリにありません)</translation>
     </message>
     <message>
         <source>{name} (not meant for this material)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} (この材料向けではありません)</translation>
     </message>
     <message>
         <source>Not given</source>
-        <translation type="unfinished"></translation>
+        <translation>指定なし</translation>
     </message>
     <message>
         <source>Choose a material</source>
-        <translation type="unfinished"></translation>
+        <translation>材料を選択</translation>
     </message>
     <message>
         <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリの部品に用意する長さ (mm)。サイズごとの範囲 — 「最短」と「最長」の列 — で絞り込まれます。範囲のないサイズでは d の 1.5 倍から 12 倍までになります。</translation>
     </message>
     <message>
         <source>Socket head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付きボルト</translation>
     </message>
     <message>
         <source>Countersunk screw</source>
-        <translation type="unfinished"></translation>
+        <translation>皿ねじ</translation>
     </message>
     <message>
         <source>Button head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>ボタンボルト</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>十字穴付きなべ小ねじ</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>十字穴付き皿小ねじ</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket</source>
-        <translation type="unfinished"></translation>
+        <translation>ヘクサロビュラ穴付きチーズ小ねじ</translation>
     </message>
     <message>
         <source>Set screw, flat point</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ 平先</translation>
     </message>
     <message>
         <source>Set screw, cone point</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ とがり先</translation>
     </message>
     <message>
         <source>Set screw, cup point</source>
-        <translation type="unfinished"></translation>
+        <translation>六角穴付き止めねじ くぼみ先</translation>
     </message>
     <message>
         <source>Hex head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>全ねじ六角ボルト</translation>
     </message>
     <message>
         <source>Hex head bolt</source>
-        <translation type="unfinished"></translation>
+        <translation>半ねじ六角ボルト</translation>
     </message>
     <message>
         <source>Hex nut</source>
@@ -4116,7 +4119,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Nylon insert lock nut</source>
-        <translation type="unfinished"></translation>
+        <translation>ナイロンナット</translation>
     </message>
     <message>
         <source>Square nut</source>
@@ -4124,168 +4127,169 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Hex flange nut</source>
-        <translation type="unfinished"></translation>
+        <translation>フランジ付き六角ナット</translation>
     </message>
     <message>
         <source>Cap nut</source>
-        <translation type="unfinished"></translation>
+        <translation>袋ナット</translation>
     </message>
     <message>
         <source>Washer</source>
-        <translation type="unfinished"></translation>
+        <translation>座金</translation>
     </message>
     <message>
         <source>Spring lock washer</source>
-        <translation type="unfinished"></translation>
+        <translation>ばね座金</translation>
     </message>
     <message>
         <source>Retaining ring for shafts</source>
-        <translation type="unfinished"></translation>
+        <translation>軸用止め輪</translation>
     </message>
     <message>
         <source>Retaining ring for bores</source>
-        <translation type="unfinished"></translation>
+        <translation>穴用止め輪</translation>
     </message>
     <message>
         <source>Parallel key</source>
-        <translation type="unfinished"></translation>
+        <translation>平行キー</translation>
     </message>
     <message>
         <source>Split pin</source>
-        <translation type="unfinished"></translation>
+        <translation>割りピン</translation>
     </message>
     <message>
         <source>Pin</source>
-        <translation type="unfinished"></translation>
+        <translation>ピン</translation>
     </message>
     <message>
         <source>Slotted spring pin</source>
-        <translation type="unfinished"></translation>
+        <translation>スプリングピン</translation>
     </message>
     <message>
         <source>Ball bearing</source>
-        <translation type="unfinished"></translation>
+        <translation>玉軸受</translation>
     </message>
     <message>
         <source>Threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>ねじインサート</translation>
     </message>
     <message>
         <source>{size}: {name} is missing</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: {name} がありません</translation>
     </message>
     <message>
         <source>{size}: {name} must be a number, not {cell}</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: {name} は数値にしてください ({cell} ではなく)</translation>
     </message>
     <message>
         <source>Lengths: {cell} isn&apos;t a length in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>長さ: {cell} は mm の長さではありません</translation>
     </message>
     <message>
         <source>Lengths: give the lengths offered, in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>長さ: 用意する長さを mm で入力してください</translation>
     </message>
     <message>
         <source>A size needs a name</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズには名前が必要です</translation>
     </message>
     <message>
         <source>{size}: give both the shortest and the longest length, or neither</source>
-        <translation type="unfinished"></translation>
+        <translation>{size}: 最短と最長の長さを両方入力するか、両方とも空欄にしてください</translation>
     </message>
     <message>
         <source>Standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリ</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same kind of part, with a size table of its own.</source>
-        <translation type="unfinished"></translation>
+        <translation>これをコピーして独自のファミリを作ります: 部品の種類は同じで、サイズ表は独自のものになります。</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Insert panel&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>挿入パネルのタイプ一覧に表示されるファミリ名</translation>
     </message>
     <message>
         <source>The standard the sizes are from; it goes in the part&apos;s name</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズの出典となる規格。パーツ名に入ります</translation>
     </message>
     <message>
         <source>What assemblies and scripts know the family by. Parts already inserted keep the size they were inserted with.</source>
-        <translation type="unfinished"></translation>
+        <translation>アセンブリとスクリプトがこのファミリを識別する ID です。挿入済みのパーツは挿入時のサイズを保持します。</translation>
     </message>
     <message>
         <source>How a part is named: {standard}, {size}, {length}, {label} and the size table&apos;s columns can be used.
 Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quot; for parts without a length.</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツ名の付け方: {standard}、{size}、{length}、{label} とサイズ表の列を使えます。
+空欄の場合: 「{standard} {size} × {length}」、長さのないパーツは「{standard} {size}」。</translation>
     </message>
     <message>
         <source>The colour of the parts of this family</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリのパーツの色</translation>
     </message>
     <message>
         <source>The size the Insert panel offers first for this family</source>
-        <translation type="unfinished"></translation>
+        <translation>このファミリで挿入パネルが最初に表示するサイズ</translation>
     </message>
     <message>
         <source>Part name</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツ名</translation>
     </message>
     <message>
         <source>Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>長さ</translation>
     </message>
     <message>
         <source>Colour</source>
-        <translation type="unfinished"></translation>
+        <translation>色</translation>
     </message>
     <message>
         <source>A size to a row: its name and the numbers its kind of part is drawn from (mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>1 行に 1 サイズ: 名前と、部品の形状を決める数値 (mm)。表計算ソフトからコピーした行は Ctrl+V で貼り付けられます。</translation>
     </message>
     <message>
         <source>Write your library; the Insert panel offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリを書き込みます。挿入パネルですぐに使えます</translation>
     </message>
     <message>
         <source>Shortest</source>
-        <translation type="unfinished"></translation>
+        <translation>最短</translation>
     </message>
     <message>
         <source>Longest</source>
-        <translation type="unfinished"></translation>
+        <translation>最長</translation>
     </message>
     <message>
         <source>The size&apos;s length range: only the lengths from the shortest to the longest are offered. Empty: from 1.5 to 12 times d.</source>
-        <translation type="unfinished"></translation>
+        <translation>サイズの長さの範囲: 最短から最長までの長さだけが表示されます。空欄の場合: d の 1.5 倍から 12 倍まで。</translation>
     </message>
     <message>
         <source>The columns are what the part is drawn from, in mm, as the standard names them: {names}.</source>
-        <translation type="unfinished"></translation>
+        <translation>列は部品の形状を決める寸法 (mm) で、名前は規格に従います: {names}。</translation>
     </message>
     <message>
         <source>Shortest and longest: the size&apos;s length range (empty: from 1.5 to 12 times d).</source>
-        <translation type="unfinished"></translation>
+        <translation>最短と最長: サイズの長さの範囲 (空欄の場合: d の 1.5 倍から 12 倍まで)。</translation>
     </message>
     <message>
         <source>Colour of the parts</source>
-        <translation type="unfinished"></translation>
+        <translation>パーツの色</translation>
     </message>
     <message>
         <source>Save the changes to your standard parts library?</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリへの変更を保存しますか？</translation>
     </message>
     <message>
         <source>Import a standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリをインポート</translation>
     </message>
     <message>
         <source>Standard parts library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリ (*.json)</translation>
     </message>
     <message>
         <source>Export your standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>標準部品ライブラリをエクスポート</translation>
     </message>
     <message>
         <source>Own nut size</source>
@@ -4357,7 +4361,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Lip length</source>
-        <translation type="unfinished"></translation>
+        <translation>リップ長さ</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -4369,7 +4373,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Save to library…</source>
-        <translation type="unfinished"></translation>
+        <translation>ライブラリに保存…</translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -4881,7 +4885,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Show seam edges</source>
-        <translation type="unfinished"></translation>
+        <translation>シームエッジを表示</translation>
     </message>
     <message>
         <source>Perspective view</source>
@@ -5037,7 +5041,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>材料…</translation>
     </message>
     <message>
         <source>Check interference</source>
@@ -5125,39 +5129,39 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Material: {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>材料: {name}</translation>
     </message>
     <message>
         <source>Mass: {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>質量: {mass}</translation>
     </message>
     <message>
         <source>Material: {id} isn&apos;t in your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>材料: {id} は材料ライブラリにありません</translation>
     </message>
     <message>
         <source>Mass (PLA, 1.24 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>質量 (PLA、1.24 g/cm³): {mass} g</translation>
     </message>
     <message>
         <source>Mass (aluminium, 2.7 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>質量 (アルミニウム、2.7 g/cm³): {mass} g</translation>
     </message>
     <message>
         <source>Volume: {v}</source>
-        <translation type="unfinished"></translation>
+        <translation>体積: {v}</translation>
     </message>
     <message>
         <source>Surface area: {a}</source>
-        <translation type="unfinished"></translation>
+        <translation>表面積: {a}</translation>
     </message>
     <message>
         <source>Centre of mass: ({x}, {y}, {z}) {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>重心: ({x}, {y}, {z}) {unit}</translation>
     </message>
     <message>
         <source>Bounding box: {x} × {y} × {z} {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>バウンディングボックス: {x} × {y} × {z} {unit}</translation>
     </message>
     <message>
         <source>Make driving</source>
@@ -5663,44 +5667,45 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Save profile to library</source>
-        <translation type="unfinished"></translation>
+        <translation>プロファイルをライブラリに保存</translation>
     </message>
     <message>
         <source>One of your families of this kind, or the name of a new one</source>
-        <translation type="unfinished"></translation>
+        <translation>この種類の自分のファミリ、または新しいファミリの名前</translation>
     </message>
     <message>
         <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
 Outline: the section as it is now.</source>
-        <translation type="unfinished"></translation>
+        <translation>パラメトリック: ファミリはスケッチを保持し、各サイズはその変数の値の 1 行になります — サイズはプロファイルライブラリのウィンドウで追加できます。
+輪郭: 現在の断面のまま保存します。</translation>
     </message>
     <message>
         <source>Parametric: sizes from {variables}</source>
-        <translation type="unfinished"></translation>
+        <translation>パラメトリック: {variables} からサイズを作成</translation>
     </message>
     <message>
         <source>Outline: the section as it is now</source>
-        <translation type="unfinished"></translation>
+        <translation>輪郭: 現在の断面のまま</translation>
     </message>
     <message>
         <source>What the section is called in the family: the Size in the Frame dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>ファミリ内での断面の名前: フレームのダイアログでのサイズ</translation>
     </message>
     <message>
         <source>Keep as</source>
-        <translation type="unfinished"></translation>
+        <translation>保存形式</translation>
     </message>
     <message>
         <source>Family</source>
-        <translation type="unfinished"></translation>
+        <translation>ファミリ</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>名前</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <source>{n} row</source>
@@ -6313,11 +6318,11 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Parametric sketch</source>
-        <translation type="unfinished"></translation>
+        <translation>パラメトリックスケッチ</translation>
     </message>
     <message>
         <source>Sketched outlines</source>
-        <translation type="unfinished"></translation>
+        <translation>スケッチした輪郭</translation>
     </message>
 </context>
 </TS>
