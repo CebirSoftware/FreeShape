@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+- **Material library window** (Part Studio toolbar, next to Simulation, or the command search): the materials by
+  group and the coatings, each property in a table with its value (a range as 360 – 510), its kind (nominal,
+  minimum, typical, range, derived), the condition it holds for and its source; the source's own words are in the
+  row's tip. A coating also shows the materials it is for, whether it keeps the part's colour, and its standard's
+  classes. Find narrows the list. Duplicate starts one of your own; a built-in one can be changed and restored. A
+  changed value drops the quote that went with the old one. Save writes your own library file, a file that can't
+  be read is kept as .bak, and materials and coatings go in and out as library files (JSON). The materials' other
+  names are now plain names (St 37-2, UNS C11000 …), without notes on where they come from.
 - **Coatings in the material library** — 15 surface treatments with a published standard: hot-dip galvanizing
   (ISO 1461, and ISO 10684 for fasteners), zinc plating (ISO 2081, ISO 4042), zinc flake (ISO 10683), electroless
   nickel (ISO 4527), nickel + chromium (ISO 1456), hard chromium (ISO 6158), black oxide (ISO 11408), phosphating

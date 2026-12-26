@@ -701,6 +701,10 @@ class MainWindow(QMainWindow):
             C("variable", "Variable", "A #name to use in any dimension: a length, angle, number or expression "
               "with its unit, or measured from the model (distance, area, volume…) so it follows the model.",
               lambda: F_("measure_value"), "parameter measure value distance area volume angle unit"),
+            C("materials_library", "Material library", "What parts can be made of and the coatings they can "
+              "have: density, strength and heat, each value with its kind and source; add your own.",
+              self.show_materials_library, "material steel aluminium plastic density strength coating "
+              "galvanizing anodizing"),
             C("derived", "Derived", "Bring parts from another Part Studio, kept linked.", lambda: F_("derived"),
               "link reference copy other studio"),
             C("configs", "Configurations", "Sizes or versions of this Part Studio from a table of variable values.",
@@ -962,6 +966,8 @@ class MainWindow(QMainWindow):
         self.btn_sim = self._tb(h, "simulation", "Simulation — stress and deflection of a part under load, or how hot "
                                 "it runs with heat going in (a heatsink)", lambda: self.toggle_simulation(),
                                 checkable=True)
+        self._tb(h, "materials_library", "Material library — what parts can be made of and the coatings they can "
+                 "have: density, strength, heat, each value with its source", self.show_materials_library)
         h.addWidget(_sep())
         # the Part Studio itself: variables, configurations, linked parts, history, plugins
         self._tb_group(h, [("variable", "Variable — a #name for any dimension: a length, angle, number or text, or "
@@ -5253,6 +5259,18 @@ class MainWindow(QMainWindow):
         t = getattr(self, "_stdparts_library", None)
         if t is None or not t.isVisible():
             t = self._stdparts_library = StdPartsLibrary(self)
+        t.show()
+        t.raise_()
+        t.activateWindow()
+        return t
+
+    # ------------------------------------------------------------------ material library
+    def show_materials_library(self):
+        """The materials parts can be made of and the coatings they can have, to look through and change."""
+        from .materials_library_ui import MaterialsLibrary
+        t = getattr(self, "_materials_library", None)
+        if t is None or not t.isVisible():
+            t = self._materials_library = MaterialsLibrary(self)
         t.show()
         t.raise_()
         t.activateWindow()

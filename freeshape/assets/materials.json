@@ -1,7 +1,7 @@
 {
  "version": 1,
  "materials": [
-  {"id": "s235jr", "name": "Structural steel S235JR", "group": "steel", "designation": "S235JR / 1.0038", "standard": "EN 10025-2", "aliases": ["St 37-2 (old DIN 17100, per Salzgitter)"], "color": [0.55, 0.57, 0.6],
+  {"id": "s235jr", "name": "Structural steel S235JR", "group": "steel", "designation": "S235JR / 1.0038", "standard": "EN 10025-2", "aliases": ["St 37-2"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "nominal", "condition": "independent of temperature (EN 1993-1-2 3.2.2)", "quote": "EN 1993-1-2:2005, 3.2.2 Unit mass, p.20: 'The unit mass of steel ρa may be considered to be independent of the steel temperature. The following value may be taken: ρa = 7850 kg/m3'", "source": "s1"},
     "E": {"value": 210000, "kind": "nominal", "condition": "design value, EN 1993-1-1 3.2.6", "quote": "EN 1993-1-1:2005, 3.2.6(1), p.28: 'modulus of elasticity E = 210 000 N/mm2'", "source": "s2"},
@@ -22,7 +22,7 @@
    },
    "notes": "Physical/elastic values are the Eurocode design values for all structural steels of EN 1993-1-1 (not grade-specific). Strength values are EN 10025-2 minimums as quoted by Salzgitter Flachstahl (hot-rolled strip, product thickness up to 25 mm); yield and tensile fall with thickness. Tensile values: longitudinal samples; for strip/sheet ≥ 600 mm wide they apply transverse. No melting value found."
   },
-  {"id": "s275jr", "name": "Structural steel S275JR", "group": "steel", "designation": "S275JR / 1.0044", "standard": "EN 10025-2", "aliases": ["St 44-2 (old DIN 17100, per Salzgitter)"], "color": [0.55, 0.57, 0.6],
+  {"id": "s275jr", "name": "Structural steel S275JR", "group": "steel", "designation": "S275JR / 1.0044", "standard": "EN 10025-2", "aliases": ["St 44-2"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "nominal", "condition": "independent of temperature (EN 1993-1-2 3.2.2)", "quote": "EN 1993-1-2:2005, 3.2.2 Unit mass, p.20: 'The unit mass of steel ρa may be considered to be independent of the steel temperature. The following value may be taken: ρa = 7850 kg/m3'", "source": "s1"},
     "E": {"value": 210000, "kind": "nominal", "condition": "design value, EN 1993-1-1 3.2.6", "quote": "EN 1993-1-1:2005, 3.2.6(1), p.28: 'modulus of elasticity E = 210 000 N/mm2'", "source": "s2"},
@@ -43,7 +43,7 @@
    },
    "notes": "Physical/elastic values are the Eurocode design values for all structural steels of EN 1993-1-1 (not grade-specific). Strength values are EN 10025-2 minimums as quoted by Salzgitter Flachstahl (hot-rolled strip, product thickness up to 25 mm); yield and tensile fall with thickness. Tensile values: longitudinal samples; for strip/sheet ≥ 600 mm wide they apply transverse. No melting value found."
   },
-  {"id": "s355j2", "name": "Structural steel S355J2", "group": "steel", "designation": "S355J2 / 1.0577", "standard": "EN 10025-2", "aliases": ["St 52-3 N (old DIN 17100, per Salzgitter)"], "color": [0.55, 0.57, 0.6],
+  {"id": "s355j2", "name": "Structural steel S355J2", "group": "steel", "designation": "S355J2 / 1.0577", "standard": "EN 10025-2", "aliases": ["St 52-3 N"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "nominal", "condition": "independent of temperature (EN 1993-1-2 3.2.2)", "quote": "EN 1993-1-2:2005, 3.2.2 Unit mass, p.20: 'The unit mass of steel ρa may be considered to be independent of the steel temperature. The following value may be taken: ρa = 7850 kg/m3'", "source": "s1"},
     "E": {"value": 210000, "kind": "nominal", "condition": "design value, EN 1993-1-1 3.2.6", "quote": "EN 1993-1-1:2005, 3.2.6(1), p.28: 'modulus of elasticity E = 210 000 N/mm2'", "source": "s2"},
@@ -97,7 +97,7 @@
    },
    "notes": "Values are for the steel substrate; the zinc coating (+Z, mass e.g. Z100–Z275 by order) is ignored for mass/stiffness. Mechanical values from producer thyssenkrupp Steel; voestalpine 'Hot-dip galvanized steel strip' sheet gives the same 'DX51D EN 10346 Trans. 270 - 500 22'. No yield strength is specified for DX51D — use a conservative assumption for stress checks. Physical values are SECONDARY (thyssenkrupp Materials Services stockist data sheet, guide values)."
   },
-  {"id": "c45_n", "name": "Steel C45, normalised", "group": "steel", "designation": "C45+N / 1.0503", "standard": "EN 10083-2 (ISO 683-1)", "aliases": ["SAE 1045 (Saarstahl)", "BS 080M46 (Saarstahl)", "AFNOR C45 / AF65C45 (Saarstahl)"], "color": [0.55, 0.57, 0.6],
+  {"id": "c45_n", "name": "Steel C45, normalised", "group": "steel", "designation": "C45+N / 1.0503", "standard": "EN 10083-2 (ISO 683-1)", "aliases": ["SAE 1045", "BS 080M46", "AF65C45"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "typical", "condition": "20 °C", "quote": "Lucefin Group, C45E technical card (hot-rolled steels C45), p.3: 'Density Kg/dm3 7.85' (column 20 °C). Ovako gives 'Density (kg/m3) 7800'", "source": "s7"},
     "E": {"value": 210000, "kind": "typical", "condition": "ambient", "quote": "Ovako Steel Navigator C45, 'Other properties (typical values)': 'Youngs module (GPa) 210 | Poisson´s ratio (-) 0.3 | Shear module (GPa) 80 | Density (kg/m3) 7800'", "source": "s8"},
@@ -115,7 +115,7 @@
    },
    "notes": "Strength values are the EN 10083-2 minimums for the +N condition, thinnest range d ≤ 16 mm (Saarstahl sheet: d >16–100: Rp0.2 ≥ 305, Rm ≥ 580; d >100–250: ≥ 275 / ≥ 560). Physical values are producer typical values (Lucefin, Ovako); thermal conductivity differs between producers (Ovako 40–45, Lucefin 50, thyssenkrupp Materials C40E…C60E group sheet 41,7 W/mK) so a range is given. Lucefin lists E = 220 GPa at 20 °C, Ovako 210 GPa; 210 GPa is used."
   },
-  {"id": "c45_qt", "name": "Steel C45, quenched and tempered", "group": "steel", "designation": "C45+QT / 1.0503", "standard": "EN 10083-2 (ISO 683-1)", "aliases": ["SAE 1045 (Saarstahl)", "BS 080M46 (Saarstahl)"], "color": [0.55, 0.57, 0.6],
+  {"id": "c45_qt", "name": "Steel C45, quenched and tempered", "group": "steel", "designation": "C45+QT / 1.0503", "standard": "EN 10083-2 (ISO 683-1)", "aliases": ["SAE 1045", "BS 080M46"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "typical", "condition": "20 °C", "quote": "Lucefin Group, C45E technical card (hot-rolled steels C45), p.3: 'Density Kg/dm3 7.85' (column 20 °C). Ovako gives 'Density (kg/m3) 7800'", "source": "s7"},
     "E": {"value": 210000, "kind": "typical", "condition": "ambient", "quote": "Ovako Steel Navigator C45, 'Other properties (typical values)': 'Youngs module (GPa) 210 | Poisson´s ratio (-) 0.3 | Shear module (GPa) 80 | Density (kg/m3) 7800'", "source": "s8"},
@@ -133,7 +133,7 @@
    },
    "notes": "Strength values are EN 10083-2 +QT values for the thinnest range d ≤ 16 mm / t ≤ 8 mm (Saarstahl); they fall with size (d >40–100 mm: Rp0.2 ≥ 370, Rm 630–780). Physical values as for C45+N (producer typical values; conductivity 40–50 W/mK depending on producer)."
   },
-  {"id": "42crmo4_qt", "name": "Steel 42CrMo4, quenched and tempered", "group": "steel", "designation": "42CrMo4+QT / 1.7225", "standard": "EN 10083-3 (ISO 683-2)", "aliases": ["SAE 4140H / 4140RH (Saarstahl)", "AISI 4140 / 4137 (Swiss Steel)", "BS 708M40, 709M40, 708A42 (Saarstahl)", "AFNOR 42CD4 (Saarstahl)", "JIS SCM440 (Swiss Steel)"], "color": [0.55, 0.57, 0.6],
+  {"id": "42crmo4_qt", "name": "Steel 42CrMo4, quenched and tempered", "group": "steel", "designation": "42CrMo4+QT / 1.7225", "standard": "EN 10083-3 (ISO 683-2)", "aliases": ["SAE 4140H", "AISI 4140", "BS 708M40", "42CD4", "SCM440"], "color": [0.55, 0.57, 0.6],
    "properties": {
     "density": {"value": 7.85, "kind": "typical", "condition": "20 °C; Lucefin cites DIN SEW 310 (08/1992)", "quote": "Lucefin 42CrMo4 card p.2: 'Density Kg/dm3 7.85' (20 °C column); 'Physical properties according to DIN SEW 310 (08/1992) standard.'", "source": "s10"},
     "E": {"value": 210000, "kind": "typical", "condition": "20 °C", "quote": "Swiss Steel Group 42CrMo(S)4 +QT +SH datasheet p.2, 'Physical properties approx. value': 'E-Module in GPa 210'; Ovako 42CrMo4: 'Youngs module (GPa) 210'", "source": "s11"},
@@ -152,7 +152,7 @@
    },
    "notes": "Strength values: EN 10083-3 +QT, thinnest range d ≤ 16 mm (Saarstahl). They fall strongly with section size (d >40–100: Rp0.2 ≥ 650, Rm 900–1100; d >160–250: ≥ 500, 750–900). Physical values: producers disagree slightly — density 7.85 (Lucefin/SEW 310, thyssenkrupp Materials), 7.80 (Ovako), 7.72 (Swiss Steel); conductivity 45.1 / 42.6 / 40–45 W/mK. Lucefin's E-modulus row (230 GPa at 20 °C) looks inconsistent and was not used; thyssenkrupp Materials gives 212 GPa."
   },
-  {"id": "en_gjl_250", "name": "Grey cast iron EN-GJL-250", "group": "cast_iron", "designation": "EN-GJL-250 / EN-JL1040", "standard": "EN 1561", "aliases": ["ISO 185 Grade 250 (comparable, per KE foundry sheet)", "ASTM A48 Class 35/40 (comparable, per KE foundry sheet)"], "color": [0.38, 0.39, 0.4],
+  {"id": "en_gjl_250", "name": "Grey cast iron EN-GJL-250", "group": "cast_iron", "designation": "EN-GJL-250 / EN-JL1040", "standard": "EN 1561", "aliases": ["ISO 185 Grade 250", "ASTM A48 Class 35/40"], "color": [0.38, 0.39, 0.4],
    "properties": {
     "density": {"value": 7.2, "kind": "typical", "condition": "20 °C", "quote": "Kemptener Eisengießerei Adam Hönig AG, 'KE-Werksnorm angelehnt an DIN EN-1561' (Stand 11.12.06), Physikalische Eigenschaften: 'Dichte ρ g/cm3 … 7,20' (EN-GJL-250 column)", "source": "s14"},
     "E": {"value": [103000, 118000], "kind": "range", "condition": "load-dependent ('lastabhängig'), separately cast Ø 30 mm test bar", "quote": "KE sheet: 'E-Modul (lastabhängig) E kN/mm … 103 bis 118' (EN-GJL-250)", "source": "s14"},
@@ -171,7 +171,7 @@
    },
    "notes": "Source is a foundry's works standard 'based on DIN EN 1561' (dated 2006), i.e. it reproduces the EN 1561 grade and informative values. Grey iron is not linear-elastic: E depends on stress level, tensile strength drops with wall thickness (the sheet gives Rm per wall thickness), and it is much stronger in compression than tension. No true yield point. Conductivity at 20 °C not given; 100 °C value used."
   },
-  {"id": "en_gjs_400_15", "name": "Ductile cast iron EN-GJS-400-15", "group": "cast_iron", "designation": "EN-GJS-400-15 / EN-JS1030", "standard": "EN 1563", "aliases": ["GGG-40 (old DIN 1693 name, per BDG brochure)"], "color": [0.38, 0.39, 0.4],
+  {"id": "en_gjs_400_15", "name": "Ductile cast iron EN-GJS-400-15", "group": "cast_iron", "designation": "EN-GJS-400-15 / EN-JS1030", "standard": "EN 1563", "aliases": ["GGG-40"], "color": [0.38, 0.39, 0.4],
    "properties": {
     "density": {"value": 7.1, "kind": "typical", "condition": "guide value per DIN EN 1563 Annex B (informative)", "quote": "BDG 'Gusseisen mit Kugelgraphit', konstruieren + giessen 32 (2007) Nr. 2, Tabelle 9 (p.57): 'Dichte 14 [g/dm³] 7,1' [sic, kg/dm³]; footnote 14: 'Richtwerte nach DIN EN 1563, Anhang B (informativ)'", "source": "s15"},
     "E": {"value": 169000, "kind": "typical", "condition": "E0, guide value per EN 1563 Annex B", "quote": "BDG Tabelle 9 (p.57): 'Elastizitätsmodul E0 14 [kN/mm²] 169'", "source": "s15"},
@@ -390,7 +390,7 @@
    },
    "notes": "EN 485-2 groups H22 and H32 in one row. Mechanical values are minimums. Physical values are typical."
   },
-  {"id": "en_aw_5083_h111", "name": "Aluminium EN AW-5083 H111", "group": "aluminium", "designation": "EN AW-5083 [AlMg4,5Mn0,7] O/H111 / 3.3547", "standard": "EN 485-2 (mechanical), EN 573-3 (composition)", "aliases": ["A95083 (thyssenkrupp UK sheet)"], "color": [0.8, 0.82, 0.84],
+  {"id": "en_aw_5083_h111", "name": "Aluminium EN AW-5083 H111", "group": "aluminium", "designation": "EN AW-5083 [AlMg4,5Mn0,7] O/H111 / 3.3547", "standard": "EN 485-2 (mechanical), EN 573-3 (composition)", "aliases": ["A95083"], "color": [0.8, 0.82, 0.84],
    "properties": {
     "density": {"value": 2.66, "kind": "typical", "condition": "room temperature", "quote": "Gleich EN AW-5083 technical data sheet, p.1: 'Density [g/cm³] 2,66' (Wieland and Bikar also 2.66)", "source": "s36"},
     "E": {"value": 70000, "kind": "typical", "condition": "room temperature", "quote": "Gleich, p.1: 'Module of elasticity [GPa] 70' (Wieland and Bikar give 71 GPa)", "source": "s36"},
@@ -448,7 +448,7 @@
    },
    "notes": "EN 755-2:2016 minimums for extruded profiles (Hydro). Hydro notes 6063 is increasingly replaced by 6060. Physical data: typical, ref. MNC Handbok nr 12."
   },
-  {"id": "en_aw_6061_t6", "name": "Aluminium EN AW-6061 T6", "group": "aluminium", "designation": "EN AW-6061 [AlMg1SiCu] T6 (extrusion), T651 (plate) / 3.3211", "standard": "EN 755-2 (extrusions), EN 485-2 (plate), EN 573-3 (composition)", "aliases": ["AA 6061", "UNS A96061 (NIST page)"], "color": [0.8, 0.82, 0.84],
+  {"id": "en_aw_6061_t6", "name": "Aluminium EN AW-6061 T6", "group": "aluminium", "designation": "EN AW-6061 [AlMg1SiCu] T6 (extrusion), T651 (plate) / 3.3211", "standard": "EN 755-2 (extrusions), EN 485-2 (plate), EN 573-3 (composition)", "aliases": ["AA 6061", "A96061"], "color": [0.8, 0.82, 0.84],
    "properties": {
     "density": {"value": 2.7, "kind": "nominal", "condition": "20 °C", "quote": "Kaiser Aluminum alloy 6061 sheet/coil/plate data sheet Rev. 05/06, p.2: 'Nominal Density (68 °F/20 °C) ... 2.70 Mg/m3' (copy hosted by Protolabs)", "source": "s40"},
     "E": {"value": 70000, "kind": "typical", "condition": "room temperature", "quote": "Wieland SMH EN AW-6061 sheet, p.1: 'Modulus of elasticity MPa 70000' (Kaiser typical: 68.3 GPa; NIST fit: ~70.4 GPa at 293 K)", "source": "s41"},
@@ -507,7 +507,7 @@
    },
    "notes": "EN 485-2 minimums are strongly thickness-dependent; the plate values drop sharply above ~80 mm (Gleich also warns of this). Wieland's table starts at 6 mm (no sheet rows below 6 mm). Gleich's typical summary for T651 plate: Rp0.2 240-460, Rm 360-540, A50 2-8 %. Poor weldability (Gleich: fusion welding rated 6 = unsuitable) and limited corrosion resistance."
   },
-  {"id": "en_ac_42100_t6", "name": "Cast aluminium EN AC-42100 T6", "group": "aluminium", "designation": "EN AC-42100 [AlSi7Mg0,3] T6 (Rheinfelden trade name Anticorodal-70)", "standard": "EN 1706 (castings), EN 1676 (ingots)", "aliases": ["Anticorodal-70 (Rheinfelden)", "Anticorodal-78dv (Rheinfelden, Sr-modified variant, same EN number)"], "color": [0.8, 0.82, 0.84],
+  {"id": "en_ac_42100_t6", "name": "Cast aluminium EN AC-42100 T6", "group": "aluminium", "designation": "EN AC-42100 [AlSi7Mg0,3] T6 (Rheinfelden trade name Anticorodal-70)", "standard": "EN 1706 (castings), EN 1676 (ingots)", "aliases": ["AlSi7Mg0.3", "Anticorodal-70"], "color": [0.8, 0.82, 0.84],
    "properties": {
     "density": {"value": 2.66, "kind": "typical", "condition": "approximate value, heat-treated state", "quote": "Rheinfelden 'Value base for processing' 06/2015, p.3 Physical properties, Anticorodal-70 row: 'Density (approximate value) kg/dm³ 2.66' (also REACH technical information: 'Density at 20°C: 2,66 g/cm³')", "source": "s49"},
     "E": {"value": [69000, 75000], "kind": "range", "condition": "heat-treated state", "quote": "Rheinfelden value base, p.3, Anticorodal-70 row: 'E Modul GPa 69 – 75'", "source": "s49"},
@@ -525,7 +525,7 @@
    },
    "notes": "Values are Rheinfelden Alloys producer data on separately cast specimens; the page does not explain the bracketed figures - they look like guaranteed/minimum values but this is not stated, so do not treat them as EN 1706 minimums without checking EN 1706. Properties in a real casting depend on wall thickness and casting process. Physical data apply to the heat-treated state; k and alpha are given for 20-200 °C. Heat treatment T6 (Rheinfelden): solution 520-545 °C 4-10 h, water quench, age 155-165 °C 6-8 h."
   },
-  {"id": "cu_etp", "name": "Copper Cu-ETP, half-hard", "group": "copper", "designation": "Cu-ETP / CW004A, temper R290 (H090)", "standard": "EN 13599 (strip/sheet) as tabulated by DKI (Stand 2005); composition EN 1652/13599 family", "aliases": ["UNS C11000 (DKI comparison table: 'USA ASTM (UNS) C11000'; Aurubis: 'Comparable standards: UNS C11000')", "E-Cu58 / 2.0065 (former DIN, DKI)"], "color": [0.72, 0.45, 0.2],
+  {"id": "cu_etp", "name": "Copper Cu-ETP, half-hard", "group": "copper", "designation": "Cu-ETP / CW004A, temper R290 (H090)", "standard": "EN 13599 (strip/sheet) as tabulated by DKI (Stand 2005); composition EN 1652/13599 family", "aliases": ["UNS C11000", "E-Cu58", "2.0065"], "color": [0.72, 0.45, 0.2],
    "properties": {
     "density": {"value": 8.93, "kind": "typical", "condition": "20 °C", "quote": "DKI Cu-ETP p.2, 3.1 Dichte: '20  8,93' g/cm3", "source": "s51"},
     "E": {"value": 130000, "kind": "typical", "condition": "20 °C, cold-worked (kaltumgeformt); annealed: 110000 MPa. Aurubis strip sheet gives 127 GPa", "quote": "DKI Cu-ETP p.4, 3.9 Elastizitätsmodul: '20 110 geglüht / 20 130 ... kaltumgeformt' kN/mm2", "source": "s51"},
@@ -544,7 +544,7 @@
    },
    "notes": "EN copper tempers: R-number = min tensile strength; ordering by R or H, not both. R290 strip ('half-hard' in common use, DKI does not name it). Bar R300/R280/R260 (EN 13601) and tube R290 (EN 13600, Rp0.2 ≥ 250, A ≥ 6) have similar values; see DKI sheet. DKI sheet is 'Stand 2005' (EN 13599:2002 era); current EN 13599 edition may differ in detail. Aurubis 2026 sheet (Cu-ETP strip, R290: Rm 290-360, Rp0.2 ≥250, A50 ≥4, HV 90-110; E 127 GPa, k 390, cp 394 J/kgK, alpha 17.7 for 20-300 °C) agrees. Poisson ratio is derived from copper.org E and G, not a published nu."
   },
-  {"id": "cuzn39pb3", "name": "Free-cutting brass CuZn39Pb3", "group": "copper", "designation": "CuZn39Pb3 / CW614N, temper R430", "standard": "EN 12164 (rod for free machining), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C38500 (DKI comparison table: 'USA ASTM (UNS) C38500')", "2.0401 (former DIN number, DKI); old designation 'Ms 58' (older DKI sheet CuZn39Pb3.pdf)"], "color": [0.79, 0.66, 0.32],
+  {"id": "cuzn39pb3", "name": "Free-cutting brass CuZn39Pb3", "group": "copper", "designation": "CuZn39Pb3 / CW614N, temper R430", "standard": "EN 12164 (rod for free machining), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C38500", "Ms 58", "2.0401"], "color": [0.79, 0.66, 0.32],
    "properties": {
     "density": {"value": 8.47, "kind": "typical", "condition": "20 °C", "quote": "DKI CuZn39Pb3 p.2, 3.1: '20  8,47' g/cm3", "source": "s53"},
     "E": {"value": 97000, "kind": "typical", "condition": "20 °C", "quote": "DKI CuZn39Pb3 p.3, 3.9: '20  97' kN/mm2", "source": "s53"},
@@ -563,7 +563,7 @@
    },
    "notes": "R430 is the usual cold-drawn condition of free-machining rod (DKI does not label R430 with a common name). Lead-containing alloy: check RoHS/drinking-water restrictions. Values tabulated by DKI from EN 12164 (2005 era); a 2016 edition exists. Poisson ratio derived from copper.org E and G for C38500."
   },
-  {"id": "cuzn37", "name": "Brass CuZn37, half-hard", "group": "copper", "designation": "CuZn37 / CW508L, temper R350 (H095)", "standard": "EN 1652 (plate, sheet, strip), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C27200, C27400 (DKI comparison table)", "2.0321 (former DIN number, DKI)"], "color": [0.82, 0.69, 0.35],
+  {"id": "cuzn37", "name": "Brass CuZn37, half-hard", "group": "copper", "designation": "CuZn37 / CW508L, temper R350 (H095)", "standard": "EN 1652 (plate, sheet, strip), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C27200", "2.0321"], "color": [0.82, 0.69, 0.35],
    "properties": {
     "density": {"value": 8.44, "kind": "typical", "condition": "20 °C", "quote": "DKI CuZn37 p.2, 3.1: '20  8,44' g/cm3", "source": "s55"},
     "E": {"value": 110000, "kind": "typical", "condition": "20 °C", "quote": "DKI CuZn37 p.3, 3.9: '20  110' kN/mm2", "source": "s55"},
@@ -582,7 +582,7 @@
    },
    "notes": "DKI text: 'R350/H095 = halbhart' (half-hard, former DIN 17007 terminology). Soft R300: Rm 300–370, Rp0.2 ≤180; hard R410: Rm 410–490, Rp0.2 ≥300. Rod (EN 12163): R370, Rm ≥370, Rp0.2 ≈300, A ≥12 for 2–40 mm. EN 1652 edition tabulated by DKI is the 2005-era one. Poisson ratio derived from copper.org E and G for C27200."
   },
-  {"id": "cusn8", "name": "Tin bronze CuSn8", "group": "copper", "designation": "CuSn8 / CW453K, temper R450 (H125)", "standard": "EN 12163 (rod for general purposes), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C52100 (DKI comparison table: 'USA ASTM (UNS) C52100')", "2.1030 (former DIN, DKI)"], "color": [0.66, 0.48, 0.28],
+  {"id": "cusn8", "name": "Tin bronze CuSn8", "group": "copper", "designation": "CuSn8 / CW453K, temper R450 (H125)", "standard": "EN 12163 (rod for general purposes), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C52100", "2.1030"], "color": [0.66, 0.48, 0.28],
    "properties": {
     "density": {"value": 8.79, "kind": "typical", "condition": "20 °C", "quote": "DKI CuSn8 p.2, 3.1: '20  8,79' g/cm3", "source": "s57"},
     "E": {"value": 109000, "kind": "typical", "condition": "20 °C, cold-worked (kaltumgeformt); annealed 115000 MPa", "quote": "DKI CuSn8 p.3, 3.9: '20 109 ... kaltumgeformt / 20 115 geglüht' kN/mm2", "source": "s57"},
@@ -601,7 +601,7 @@
    },
    "notes": "Strip/sheet EN 1652 R450: Rm 450–550, Rp0.2 ≥280 (info), A50mm ≥20 / A ≥23 — nearly the same numbers. Spring tempers up to R740 exist for strip. Soft rod R390: Rm ≥390, Rp0.2 ≈260, A ≥45. DKI does not name R450 'half-hard'. Poisson ratio derived from copper.org E and G for C52100."
   },
-  {"id": "cusn12_c", "name": "Cast tin bronze CuSn12-C", "group": "copper", "designation": "CuSn12-C / CC483K, CuSn12-C-GC", "standard": "EN 1982 (copper alloy castings), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C90800 (DKI comparison table)", "G-CuSn12 / 2.1052 (former DIN 1705, DKI)"], "color": [0.62, 0.45, 0.27],
+  {"id": "cusn12_c", "name": "Cast tin bronze CuSn12-C", "group": "copper", "designation": "CuSn12-C / CC483K, CuSn12-C-GC", "standard": "EN 1982 (copper alloy castings), as tabulated by DKI (Stand 2005)", "aliases": ["UNS C90800", "G-CuSn12", "2.1052"], "color": [0.62, 0.45, 0.27],
    "properties": {
     "density": {"value": 8.72, "kind": "typical", "condition": "20 °C", "quote": "DKI CuSn12-C p.2, 3.1: '20  8,72' g/cm3", "source": "s59"},
     "E": {"value": 97000, "kind": "typical", "condition": "20 °C", "quote": "DKI CuSn12-C p.3, 3.9: '20  97' kN/mm2", "source": "s59"},
@@ -621,7 +621,7 @@
    },
    "notes": "Cast alloy: properties depend on casting method (GS sand, GM chill/permanent mould, GC continuous, GZ centrifugal) and wall thickness; EN 1982 values are minima on separately cast test bars. Typical use: worm wheels, spindle nuts, bearings."
   },
-  {"id": "ti_grade2", "name": "Titanium Grade 2", "group": "titanium", "designation": "Grade 2 / UNS R50400 / 3.7035 (Ti 2)", "standard": "ASTM B265 (strip, sheet, plate) / ASTM B348 (bar); DIN 17860 family for 3.7035", "aliases": ["TIMETAL 50A ('equivalent to ASTM Grade 2', TIMET)", "ATI 40 (ATI)", "3.7035 (Zapp)", "UNS R50400 (ATI)"], "color": [0.6, 0.59, 0.57],
+  {"id": "ti_grade2", "name": "Titanium Grade 2", "group": "titanium", "designation": "Grade 2 / UNS R50400 / 3.7035 (Ti 2)", "standard": "ASTM B265 (strip, sheet, plate) / ASTM B348 (bar); DIN 17860 family for 3.7035", "aliases": ["UNS R50400", "3.7035"], "color": [0.6, 0.59, 0.57],
    "properties": {
     "density": {"value": 4.51, "kind": "typical", "condition": "room temperature", "quote": "TIMET TIMETAL 50A, Table 2: 'Density 0.163 lb in-3  4.51 g cm-3'", "source": "s60"},
     "E": {"value": 105000, "kind": "typical", "condition": "room temperature; TIMET gives a range 105–120 GPa (texture-dependent), Zapp 'approx. 105 GPa'", "quote": "TIMET 50A Table 2: 'Elastic Modulus* 15.2-17.4 Msi  105-120 GPa'", "source": "s60"},
@@ -643,7 +643,7 @@
    },
    "notes": "ASTM minima taken from ATI's product page, which quotes ASTM B265 for sheet/strip/plate (the ASTM text itself is paywalled and was not opened). DIN/3.7035 values differ: Zapp sheet lists Ti 2 'YS ≥ 270, UTS 390-540, A ≥ 22' (their column is labelled 'YS at 1.0 % offset'), and VdTÜV-Wb 230 is cited. Annealing: 700 °C/1 h/AC (TIMET). Poisson ratio from a stockist only (secondary) because no producer/standard source giving it was found."
   },
-  {"id": "ti_grade5", "name": "Titanium Grade 5 (Ti-6Al-4V)", "group": "titanium", "designation": "Grade 5 / Ti-6Al-4V / UNS R56400 / 3.7165 (TiAl6V4)", "standard": "ASTM B265 (sheet/plate) and ASTM B348 (bar), annealed", "aliases": ["TIMETAL 6-4 (TIMET, 'ASTM Grade 5')", "UNS R56400 (ATI, Zapp)", "3.7165, aerospace 3.7164 (Zapp)"], "color": [0.6, 0.59, 0.57],
+  {"id": "ti_grade5", "name": "Titanium Grade 5 (Ti-6Al-4V)", "group": "titanium", "designation": "Grade 5 / Ti-6Al-4V / UNS R56400 / 3.7165 (TiAl6V4)", "standard": "ASTM B265 (sheet/plate) and ASTM B348 (bar), annealed", "aliases": ["Ti-6Al-4V", "UNS R56400", "3.7165"], "color": [0.6, 0.59, 0.57],
    "properties": {
     "density": {"value": 4.42, "kind": "typical", "condition": "22 °C; ATI gives 4.47 g/cm3, Zapp 4420 kg/m3", "quote": "TIMET 6-4 Table 2: 'Density 72 22 0.160 lb in-3 4.42 g cm-3'", "source": "s65"},
     "E": {"value": 114000, "kind": "typical", "condition": "20 °C; TIMET range 107–122 GPa depending on texture and heat treatment", "quote": "Zapp TiAl6V4 sheet p.2: 'Modulus of elasticity* 114 [GPa]'; TIMET 6-4 Table 2: 'Young's Modulus 68 20 15.5-17.7 Msi 107-122 GPa'", "source": "s66"},
@@ -663,7 +663,7 @@
    },
    "notes": "Annealed (mill anneal, TIMET footnote: 1300°F/1hr/AC or slower). STA condition is much stronger (Mil-T-9047: Rm ≥ 1034–1137 MPa by size). ELI variant is Grade 23 (Rm ≥ 828, Rp0.2 ≥ 759). Sources disagree on melting range and density at the 1–2 % level (noted per property). TIMET sheet dated 2000, cites ASTM B265-95a / B348-95a; current ASTM editions were not opened."
   },
-  {"id": "timber_c24", "name": "Softwood timber C24", "group": "timber", "designation": "C24", "standard": "EN 338:2016, Table 1 (softwood, edgewise bending tests)", "aliases": ["S10 / C24M (DIN 4074-1 visual / machine grade; IDH holzbau handbuch 2009 Tabelle 3.2: 'C24 (S10/C24M)')"], "color": [0.8, 0.65, 0.42],
+  {"id": "timber_c24", "name": "Softwood timber C24", "group": "timber", "designation": "C24", "standard": "EN 338:2016, Table 1 (softwood, edgewise bending tests)", "aliases": ["S10"], "color": [0.8, 0.65, 0.42],
    "properties": {
     "density": {"value": 0.42, "kind": "typical", "condition": "mean density ρmean = 420 kg/m³ (0.50 percentile); characteristic ρk = 350 kg/m³ — see density_characteristic", "quote": "Swedish Wood, Design of timber structures Vol. 2 (2016), p.12, Table 3.3: 'Density ρmean 420' (C24 column); 'Source: Table according to SS-EN 338:2016'", "source": "s67"},
     "E": {"value": 11000, "kind": "typical", "condition": "E0,mean parallel to grain (deformation calculations); E0,05 = 7400 MPa; E90,mean = 370; Gmean = 690", "quote": "Table 3.3: 'Elastic modulus parallel to grain E0,mean 11 000'; 'Elastic modulus E0,05 7 400'; 'E90,mean 370'; 'Shear modulus Gmean 690'", "source": "s67"},
@@ -894,7 +894,7 @@
    },
    "notes": "Mitsubishi: 'figures ... are average values of tests run on dry test specimens machined out of rods 40-60 mm'. Röchling Polystone M natural (PE 1000) gives density >0,93, tensile modulus >650 MPa, thermal conductivity 0,40 W/(m*K), CLTE 150...230 x 10^-6/K, melting 130...135 °C, long-term service -250...80 °C, but no yield stress. Ensinger TECAFINE PE1000 natural (2017) gives modulus 700 MPa, yield 19 MPa, CLTE 18 x 10^-5 1/K."
   },
-  {"id": "ptfe", "name": "PTFE", "group": "plastic", "designation": "Ensinger TECAFLON PTFE natural", "standard": "producer data sheet (Ensinger, 2023/07/19, version AD); tests per ASTM D4894 / D696 / C177", "aliases": ["Teflon™ is a Chemours brand of PTFE resin"], "color": [0.96, 0.96, 0.96],
+  {"id": "ptfe", "name": "PTFE", "group": "plastic", "designation": "Ensinger TECAFLON PTFE natural", "standard": "producer data sheet (Ensinger, 2023/07/19, version AD); tests per ASTM D4894 / D696 / C177", "aliases": ["Teflon"], "color": [0.96, 0.96, 0.96],
    "properties": {
     "density": {"value": 2.15, "kind": "typical", "condition": "method not stated on sheet", "quote": "Density 2.15 g/cm3", "source": "s82"},
     "E": null,
@@ -934,7 +934,7 @@
    },
    "notes": "Same values in the Röchling PDF data sheet: https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf. UL 94 V0 at 3 mm / 6 mm. Low long-term service temperature (60 °C)."
   },
-  {"id": "pet", "name": "PET", "group": "plastic", "designation": "Ensinger TECADUR PET natural", "standard": "producer data sheet (Ensinger, 2020/05/13, version AD)", "aliases": ["PET-C (semi-crystalline PET stock shapes)"], "color": [0.85, 0.85, 0.82],
+  {"id": "pet", "name": "PET", "group": "plastic", "designation": "Ensinger TECADUR PET natural", "standard": "producer data sheet (Ensinger, 2020/05/13, version AD)", "aliases": ["PET-C"], "color": [0.85, 0.85, 0.82],
    "properties": {
     "density": {"value": 1.39, "kind": "typical", "condition": "test method not stated on sheet; sheet date 2020/05/13", "quote": "Density 1.39 g/cm3", "source": "s85"},
     "E": {"value": 3300, "kind": "typical", "condition": "tensile modulus, DIN EN ISO 527-2, 1 mm/min, specimen type 1b; typical (guideline) value, Ensinger stock shape; specimens machined from extruded rods (reference dimension typically Ø40-60 mm per DIN EN 15860), 23 °C", "quote": "Modulus of elasticity (tensile test) 1mm/min 3300 MPa DIN EN ISO 527-2", "source": "s85"},

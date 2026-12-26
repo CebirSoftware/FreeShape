@@ -344,6 +344,10 @@
         <translation>シミュレーション — 荷重を受けるパーツの応力とたわみ、または熱が加わったときの温度 (ヒートシンクなど)</translation>
     </message>
     <message>
+        <source>Material library — what parts can be made of and the coatings they can have: density, strength, heat, each value with its source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Variable — a #name for any dimension: a length, angle, number or text, or measured from the model (it follows the model)</source>
         <translation>変数 — 寸法に使える #名前: 長さ、角度、数値、文字、またはモデルから測定した値 (モデルに追従)</translation>
     </message>
@@ -959,6 +963,142 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>{where}: {what} must be a number, or a range such as 360 – 510</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Property</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What sort of value it is: a standard&apos;s nominal value or its minimum, a producer&apos;s typical value, a range, or one derived from published values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source says: {quote}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coatings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One of your own that starts as a copy of this one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What parts and scripts know it by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Its designation in the standard, and its material number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other names it is known by, separated by semicolons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How parts of it look</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>the part keeps its own</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A coating whose colour is chosen for each part, such as a powder coat or a paint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Designation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also known as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>For</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Classes the standard gives (each with its own values where they differ)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Materials and coatings from a library file (JSON)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This one as a library file (JSON)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write your library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The id {id} is used twice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also from its sources: {list}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Put the built-in one back as FreeShape has it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take this one out of your library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -972,6 +1112,30 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save the changes to your material library?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import a material library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material library (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{m} materials and {c} coatings from {file}. Not saved yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your library has nothing of its own yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export your material library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1229,6 +1393,10 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     <message>
         <source>A #name to use in any dimension: a length, angle, number or expression with its unit, or measured from the model (distance, area, volume…) so it follows the model.</source>
         <translation>どの寸法にも使える #名前: 単位付きの長さ、角度、数値、式、またはモデルから測定した値 (距離、面積、体積など)。測定値はモデルに追従します。</translation>
+    </message>
+    <message>
+        <source>What parts can be made of and the coatings they can have: density, strength and heat, each value with its kind and source; add your own.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Derived</source>
@@ -1787,8 +1955,112 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>スケッチ領域 — 板の輪郭</translation>
     </message>
     <message>
+        <source>Steel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cast iron</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copper alloys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Titanium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Timber</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plastics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>3D printing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Young&apos;s modulus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Poisson&apos;s ratio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Yield strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tensile strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Elongation at break</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thermal conductivity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thermal expansion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific heat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Melting point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Thickness</source>
         <translation>厚み</translation>
+    </message>
+    <message>
+        <source>Mass per area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>nominal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>typical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>minimum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>maximum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>derived</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Bend radius (inside)</source>
@@ -2893,6 +3165,302 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     <message>
         <source>Measured inertia</source>
         <translation>測定した慣性</translation>
+    </message>
+    <message>
+        <source>Structural steel S235JR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Structural steel S275JR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Structural steel S355J2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cold-rolled steel sheet DC01</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Galvanized steel sheet DX51D+Z</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steel C45, normalised</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steel C45, quenched and tempered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steel 42CrMo4, quenched and tempered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grey cast iron EN-GJL-250</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ductile cast iron EN-GJS-400-15</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4301 (304)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4307 (304L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4401 (316)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4404 (316L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4305 (303)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stainless steel 1.4016 (430)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duplex stainless steel 1.4462 (2205)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-1050A H14</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-5754 H22</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-5083 H111</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-6060 T66</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-6063 T6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-6061 T6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-6082 T6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aluminium EN AW-7075 T6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cast aluminium EN AC-42100 T6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copper Cu-ETP, half-hard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free-cutting brass CuZn39Pb3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brass CuZn37, half-hard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tin bronze CuSn8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cast tin bronze CuSn12-C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Titanium Grade 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Titanium Grade 5 (Ti-6Al-4V)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Softwood timber C24</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ABS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polycarbonate (PC)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Acrylic (PMMA), cast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Acetal (POM-C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polyamide 6 (PA6)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polyamide 66 (PA66)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polyamide 12 (PA12)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polypropylene (PP-H)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polyethylene PE-HD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polyethylene PE-UHMW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PTFE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PVC-U</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PET</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PEEK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLA, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PETG, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ASA, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PC blend, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PA11 carbon fibre, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ABS, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PC, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nylon PA6/66, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TPU 95A, printed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PA12, laser sintered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photopolymer resin (SLA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hot-dip galvanizing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hot-dip galvanizing, fasteners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zinc plating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zinc plating, fasteners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zinc flake coating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Electroless nickel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel + chromium plating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hard chromium plating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Black oxide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phosphate coating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Passivation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anodizing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hard anodizing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Powder coating on aluminium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Paint system for steel (ISO 12944-5)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Value</source>
