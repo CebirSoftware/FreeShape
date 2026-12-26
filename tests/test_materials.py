@@ -10,13 +10,13 @@ from freeshape import materials as M
 def own(tmp_path, monkeypatch):
     path = tmp_path / "materials.json"
     monkeypatch.setenv("FREESHAPE_MATERIALS", str(path))
-    M.save_user({})
+    M.save_user()
     yield path
-    M.save_user({})
+    M.save_user()
 
 
 def test_every_built_in_material_has_a_density_and_says_where_its_values_come_from():
-    mats = M.builtin()
+    mats = M.builtin()["materials"]
     assert len(mats) >= 50
     for mid, m in mats.items():
         assert M.density(m) > 0, mid
@@ -29,7 +29,7 @@ def test_every_built_in_material_has_a_density_and_says_where_its_values_come_fr
 
 
 def test_the_simulation_can_have_its_numbers_for_every_metal():
-    for mid, m in M.builtin().items():
+    for mid, m in M.builtin()["materials"].items():
         if m["group"] in ("steel", "cast_iron", "stainless", "aluminium", "copper", "titanium"):
             for key in ("E", "nu", "yield", "k"):
                 if (mid, key) not in (("dx51d_z", "yield"),  # (EN 10346 sets no yield strength for DX51D)
@@ -60,15 +60,16 @@ def test_poissons_ratio_comes_from_a_reference_where_the_producers_give_none():
 
 
 def test_melting_has_its_place_even_where_no_value_is_known():
-    for m in M.builtin().values():
+    for m in M.builtin()["materials"].values():
         assert "melting" in m["properties"]
     assert M.get("s235jr")["properties"]["melting"] is None
     assert M.get("cu_etp")["properties"]["melting"] is not None
 
 
 def test_the_built_in_file_reads_back_as_it_is_written():
-    data = M.library_data(M.builtin())
-    assert M.read_library(json.loads(M.library_text(data))) == M.builtin()
+    b = M.builtin()
+    data = M.library_data(b["materials"], b["coatings"])
+    assert M.read_library(json.loads(M.library_text(data))) == b
 
 
 def test_your_own_material_is_added_and_one_of_the_same_id_takes_the_built_in_ones_place(own):
@@ -77,20 +78,21 @@ def test_your_own_material_is_added_and_one_of_the_same_id_takes_the_built_in_on
                             "properties": {"density": {"value": 0.69, "kind": "typical",
                                                        "condition": "air dry"}}})
     M.save_user({"s235jr": s235, "oak": mine})
+    assert M.coatings() == M.builtin()["coatings"]
     mats = M.materials()
     assert mats["s235jr"]["name"] == "My S235"
     assert list(mats)[-1] == "oak" and M.density(mats["oak"]) == 0.69
     assert M.value(mats["oak"], "E") is None
     saved = json.loads(own.read_text(encoding="utf-8"))
     assert {s["url"] for s in saved["sources"]} >= {M.get("s235jr")["properties"]["E"]["source"]["url"]}
-    M.save_user({})
+    M.save_user()
     assert not own.exists() and M.get("s235jr")["name"] == "Structural steel S235JR"
 
 
 def test_an_unreadable_own_file_is_said_and_the_built_in_library_stays(own):
     own.write_text('{"materials": [{"id": "x", "name": "X"}]}', encoding="utf-8")
     assert "needs its density" in M.user_error()
-    assert M.materials() == M.builtin()
+    assert M.materials() == M.builtin()["materials"]
 
 
 @pytest.mark.parametrize("raw, says", [
@@ -114,3 +116,49 @@ def test_a_material_with_plain_numbers_is_read():
     assert m["properties"]["density"] == {"value": 2.5, "kind": "typical"}
     assert m["properties"]["tensile"]["kind"] == "range" and M.value(m, "tensile") == 200
     assert m["group"] == "other"
+
+
+def test_coatings_say_their_standard_what_they_are_for_and_their_mass():
+    coats = M.builtin()["coatings"]
+    assert len(coats) >= 12
+    for cid, c in coats.items():
+        assert c["standard"] and c["substrates"], cid
+        assert all(s in M.GROUPS for s in c["substrates"]), cid
+    hdg = M.get_coating("hot_dip_galvanizing")
+    assert hdg["standard"].startswith("ISO 1461") and M.coating_value(hdg, "density") == 7.2
+    assert M.mass_per_area(hdg, "steel > 6 mm") == 610           # (the class's mean mass, as ISO 1461 gives it)
+    zn = M.get_coating("zinc_plating")
+    assert M.coating_value(zn, "thickness", "Fe/Zn 8") == 8
+    assert M.mass_per_area(zn, "Fe/Zn 8") == pytest.approx(8 * 7.133)   # (thickness × density)
+    assert M.mass_per_area(M.get_coating("passivation")) is None        # (adds nothing to the mass)
+    assert M.get_coating("powder_coating_aluminium")["color"] is None   # (the colour is yours to choose)
+
+
+def test_a_material_is_offered_the_coatings_for_its_group():
+    al = set(M.coatings_for(M.get("en_aw_6082_t6")))
+    assert {"anodizing", "hard_anodizing", "powder_coating_aluminium"} <= al
+    assert "hot_dip_galvanizing" not in al
+    assert "hot_dip_galvanizing" in M.coatings_for(M.get("s235jr"))
+    assert M.coatings_for(M.get("abs")) == {}
+
+
+def test_your_own_coating_is_added(own):
+    mine = M.read_coating({"id": "cerakote", "name": "My ceramic coat", "standard": "works spec 12",
+                           "substrates": ["steel", "aluminium"], "color": [0.2, 0.3, 0.2],
+                           "properties": {"thickness": 25, "density": 1.9},
+                           "classes": [{"designation": "thin", "properties": {"thickness": 12}}]})
+    M.save_user(coatings={"cerakote": mine})
+    assert list(M.coatings())[-1] == "cerakote" and M.materials() == M.builtin()["materials"]
+    c = M.get_coating("cerakote")
+    assert M.mass_per_area(c) == pytest.approx(47.5) and M.mass_per_area(c, "thin") == pytest.approx(22.8)
+
+
+@pytest.mark.parametrize("raw, says", [
+    ({"id": "c", "name": "C", "substrates": ["glass"]}, "substrates"),
+    ({"id": "c", "name": "C", "properties": {"thickness": 0}}, "more than 0"),
+    ({"id": "c", "name": "C", "classes": [{"designation": "a"}, {"designation": "a"}]}, "used twice"),
+    ({"id": "c", "name": "C", "classes": [{"properties": {}}]}, "designation"),
+])
+def test_a_coating_that_cant_be_used_says_why(raw, says):
+    with pytest.raises(M.LibraryError, match=says):
+        M.read_library({"coatings": [raw]})

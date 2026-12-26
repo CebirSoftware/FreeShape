@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+- **Coatings in the material library** — 15 surface treatments with a published standard: hot-dip galvanizing
+  (ISO 1461, and ISO 10684 for fasteners), zinc plating (ISO 2081, ISO 4042), zinc flake (ISO 10683), electroless
+  nickel (ISO 4527), nickel + chromium (ISO 1456), hard chromium (ISO 6158), black oxide (ISO 11408), phosphating
+  (ISO 9717), stainless passivation (ASTM A967), anodizing (ISO 7599) and hard anodizing (ISO 10074), powder
+  coating on aluminium (QUALICOAT / GSB) and paint systems for steel (ISO 12944-5). Each says which materials it is
+  for, its colour, thickness, density and mass per area, and its standard's classes (Fe/Zn 8, AA 15, QUALICOAT
+  Class 1 …), each value with its source; a coating's mass on a part comes from them.
 - **Material library** — 59 materials with their properties and where each comes from: structural, sheet and
   engineering steels, cast irons, stainless steels, aluminium alloys, copper alloys, titanium, softwood timber,
   engineering plastics and 3D-printing materials (assets/materials.json, read by freeshape/materials.py). Density,
