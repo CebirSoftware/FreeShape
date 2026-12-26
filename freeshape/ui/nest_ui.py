@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import materials as M
+from ..i18n import tr
 from .. import nesting as N
 from . import filedlg
 from .valuebox import select_on_click
@@ -35,7 +36,7 @@ class _Preview(QWidget):
         res = self.res
         if res is None or not res.sheets:
             p.setPen(QColor("#6b7685"))
-            p.drawText(self.rect(), Qt.AlignCenter, "Set a quantity for at least one part")
+            p.drawText(self.rect(), Qt.AlignCenter, tr("Set a quantity for at least one part"))
             return
         n = len(res.sheets)
         gap = N.SHEET_GAP
@@ -50,7 +51,7 @@ class _Preview(QWidget):
             p.setBrush(QColor("white"))
             p.drawRect(r)
             p.setPen(QColor("#4b5563"))
-            p.drawText(QPointF(r.left(), r.top() - 4), f"Sheet {si + 1}")
+            p.drawText(QPointF(r.left(), r.top() - 4), tr("Sheet {n}").format(n=si + 1))
             for pl in sheet:
                 part = res.parts[pl.part]
                 lines, circles, arcs, polys, bends = N.placed(part, pl, sx)
@@ -83,7 +84,7 @@ class NestDialog(QDialog):
     def __init__(self, main, doc):
         super().__init__(main)
         self.main, self.doc = main, doc
-        self.setWindowTitle("Nest for cutting")
+        self.setWindowTitle(tr("Nest for cutting"))
         self.resize(1080, 640)
         self.parts = []                 # (pid, name, thickness, flat pattern)
         state = doc.state
@@ -106,10 +107,10 @@ class NestDialog(QDialog):
         self.thick = QComboBox()
         for t in sorted({t for _p, _n, t, _f in self.parts}):
             self.thick.addItem(f"{t:g} mm", t)
-        form.addRow("Thickness:", self.thick)
+        form.addRow(tr("Thickness:"), self.thick)
         left.addLayout(form)
         self.table = QTableWidget(0, 2)
-        self.table.setHorizontalHeaderLabels(["Part", "Quantity"])
+        self.table.setHorizontalHeaderLabels([tr("Part"), tr("Quantity")])
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
         self.table.verticalHeader().setVisible(False)
         left.addWidget(self.table, 1)
@@ -118,36 +119,36 @@ class NestDialog(QDialog):
         self.preset = QComboBox()
         for name, w, h in N.SHEET_PRESETS:
             self.preset.addItem(name, (w, h))
-        self.preset.addItem("Custom", None)
-        form.addRow("Sheet:", self.preset)
+        self.preset.addItem(tr("Custom"), None)
+        form.addRow(tr("Sheet:"), self.preset)
         self.sw, self.sh = self._mm(3000, 1, 100000), self._mm(1500, 1, 100000)
         row = QHBoxLayout()
         row.addWidget(self.sw)
         row.addWidget(QLabel("×"))
         row.addWidget(self.sh)
-        form.addRow("Size:", row)
+        form.addRow(tr("Size:"), row)
         self.gap = self._mm(5, 0, 1000)
-        form.addRow("Gap between parts:", self.gap)
+        form.addRow(tr("Gap between parts:"), self.gap)
         self.margin = self._mm(10, 0, 1000)
-        form.addRow("Margin from edge:", self.margin)
+        form.addRow(tr("Margin from edge:"), self.margin)
         self.kerf = self._mm(0.0, 0, 20, dp=2)
-        self.kerf.setToolTip("Grows each outline by half this (holes shrink), so the cut lands on the line. "
-                             "Leave at 0 if your cutting software already compensates.")
-        form.addRow("Kerf compensation:", self.kerf)
-        self.turn = QCheckBox("Allow turning parts 90°")
+        self.kerf.setToolTip(tr("Grows each outline by half this (holes shrink), so the cut lands on the line. "
+                                "Leave at 0 if your cutting software already compensates."))
+        form.addRow(tr("Kerf compensation:"), self.kerf)
+        self.turn = QCheckBox(tr("Allow turning parts 90°"))
         self.turn.setChecked(True)
         form.addRow("", self.turn)
         self.mat = QComboBox()
         self._fill_materials()
-        self.mat.setToolTip("For the weights: the parts' own material (right-click ▸ Material…) when the parts of "
-                            "this thickness are all of one")
-        form.addRow("Material:", self.mat)
+        self.mat.setToolTip(tr("For the weights: the parts' own material (right-click ▸ Material…) when the parts "
+                               "of this thickness are all of one"))
+        form.addRow(tr("Material:"), self.mat)
         self.price = select_on_click(QDoubleSpinBox())
         self.price.setRange(0, 10000)
         self.price.setDecimals(2)
         self.price.setSpecialValueText("—")
         self.price.setSuffix(" /kg")
-        form.addRow("Sheet price:", self.price)
+        form.addRow(tr("Sheet price:"), self.price)
         left.addLayout(form)
 
         right = QVBoxLayout()
@@ -159,16 +160,16 @@ class NestDialog(QDialog):
         self.info.setTextInteractionFlags(Qt.TextSelectableByMouse)
         right.addWidget(self.info)
         if errors:
-            warn = QLabel("⚠ Couldn't unfold: " + "; ".join(errors))
+            warn = QLabel("⚠ " + tr("Couldn't unfold: {parts}").format(parts="; ".join(errors)))
             warn.setStyleSheet("color:#d93025;")
             warn.setWordWrap(True)
             right.addWidget(warn)
         btns = QHBoxLayout()
         btns.addStretch(1)
-        self.export_btn = QPushButton("Export DXF…")
+        self.export_btn = QPushButton(tr("Export DXF…"))
         self.export_btn.setDefault(True)
         self.export_btn.clicked.connect(self.export)
-        close = QPushButton("Close")
+        close = QPushButton(tr("Close"))
         close.clicked.connect(self.reject)
         btns.addWidget(self.export_btn)
         btns.addWidget(close)
@@ -216,7 +217,7 @@ class NestDialog(QDialog):
                 continue
             if mat["group"] != group:
                 group = mat["group"]
-                box.addItem(M.GROUPS.get(group, group), None)
+                box.addItem(tr(M.GROUPS.get(group, group)), None)
                 head = box.model().item(box.count() - 1)
                 head.setFlags(Qt.NoItemFlags)
                 f = QFont(head.font())
@@ -226,7 +227,7 @@ class NestDialog(QDialog):
             self._mat_ids[mid] = box.count() - 1
         if not self._mat_ids:
             for name, rho in N.MATERIALS:
-                box.addItem(f"{name} ({rho:g} g/cm³)", rho)
+                box.addItem(f"{tr(name)} ({rho:g} g/cm³)", rho)
         self._pick_material()
 
     def _pick_material(self):
@@ -285,14 +286,15 @@ class NestDialog(QDialog):
         self.preview.res = self.res
         self.preview.update()
         s = N.summary(self.res, self.mat.currentData() or 7.85, self.price.value() or None)
-        txt = (f"<b>{s['parts']} part(s) on {s['sheets']} sheet(s)</b> of {self.sw.value():g} × {self.sh.value():g} × "
-               f"{s['thickness']:g} mm · material used {s['use'] * 100:.0f}% · parts {s['part_kg']:.2f} kg · "
-               f"sheets {s['sheet_kg']:.2f} kg")
+        txt = "<b>" + tr("{parts} part(s) on {sheets} sheet(s)").format(parts=s["parts"], sheets=s["sheets"]) + \
+            "</b> " + tr("of {w} × {h} × {t} mm · material used {use}% · parts {part_kg} kg · sheets {sheet_kg} kg").format(
+                w=f"{self.sw.value():g}", h=f"{self.sh.value():g}", t=f"{s['thickness']:g}", use=f"{s['use'] * 100:.0f}",
+                part_kg=f"{s['part_kg']:.2f}", sheet_kg=f"{s['sheet_kg']:.2f}")
         if "cost" in s:
-            txt += f" · sheet cost {s['cost']:.2f}"
+            txt += " · " + tr("sheet cost {cost}").format(cost=f"{s['cost']:.2f}")
         lx, ly = s["last_used"]
-        txt += (f"<br>The last sheet is used up to {lx:.0f} mm along and {ly:.0f} mm up "
-                f"(offcut about {max(self.sw.value() - lx, 0):.0f} × {self.sh.value():g} mm).")
+        txt += "<br>" + tr("The last sheet is used up to {x} mm along and {y} mm up (offcut about {w} × {h} mm).").format(
+            x=f"{lx:.0f}", y=f"{ly:.0f}", w=f"{max(self.sw.value() - lx, 0):.0f}", h=f"{self.sh.value():g}")
         self.info.setText(txt)
         self.export_btn.setEnabled(self.res.count > 0)
 
@@ -300,7 +302,7 @@ class NestDialog(QDialog):
         if self.res is None or not self.res.count:
             return
         name = (getattr(self.doc, "name", "") or "nest").replace(" ", "_") + "_nest.dxf"
-        path, _ = filedlg.getSaveFileName(self, "Export nested sheets", name, "DXF (*.dxf)")
+        path, _ = filedlg.getSaveFileName(self, tr("Export nested sheets"), name, "DXF (*.dxf)")
         if not path:
             return
         if not path.lower().endswith(".dxf"):
@@ -308,10 +310,10 @@ class NestDialog(QDialog):
         try:
             N.export_dxf(self.res, path)
         except Exception as e:
-            QMessageBox.critical(self, "Nest for cutting", f"Couldn't export:\n{e}")
+            QMessageBox.critical(self, tr("Nest for cutting"), tr("Couldn't export:\n{error}").format(error=e))
             return
         try:
-            self.main.status.showMessage(f"Exported {self.res.count} parts on {len(self.res.sheets)} sheet(s): "
-                                         f"{os.path.basename(path)}", 8000)
+            self.main.status.showMessage(tr("Exported {parts} parts on {sheets} sheet(s): {file}").format(
+                parts=self.res.count, sheets=len(self.res.sheets), file=os.path.basename(path)), 8000)
         except Exception:
             pass

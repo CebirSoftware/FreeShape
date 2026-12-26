@@ -16,12 +16,13 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import kernel as K
+from .i18n import N_
 
 SHEET_PRESETS = [("3000 × 1500", 3000.0, 1500.0), ("2500 × 1250", 2500.0, 1250.0), ("2000 × 1000", 2000.0, 1000.0),
                  ("1220 × 2440 (8 × 4 ft)", 2440.0, 1220.0), ("1000 × 500", 1000.0, 500.0)]
 # the nesting window's materials only if the material library (materials.py) has none
-MATERIALS = [("Mild steel", 7.85), ("Stainless steel", 8.0), ("Aluminium", 2.70), ("Copper", 8.96),
-             ("Brass", 8.50), ("Zinc-coated steel", 7.85)]
+MATERIALS = [(N_("Mild steel"), 7.85), (N_("Stainless steel"), 8.0), (N_("Aluminium"), 2.70), (N_("Copper"), 8.96),
+             (N_("Brass"), 8.50), (N_("Zinc-coated steel"), 7.85)]
 
 
 @dataclass

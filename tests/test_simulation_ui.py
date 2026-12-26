@@ -274,3 +274,50 @@ def test_one_simulation_button_opens_the_panel_as_it_was_left():
     w.btn_sim.click()                                             # opens it again in heat, as it was left
     assert w.sim_panel.kind == "heat"
     w.close_simulation()
+
+
+def test_the_lists_are_kept_by_their_keys_not_the_words_shown():
+    """Each list's entry is kept in the setup by its English key (the item's data), never by the words shown: a
+    setup saved before the lists were translated loads as it was, and one saved in any language opens in any other."""
+    from freeshape import materials as M
+    from freeshape import simulation as sim
+    from freeshape.ui import simulation_ui as S
+    from test_nav import _window
+    app, w, vp = _window()
+    saved = {"kind": "heat", "material": "Aluminium 6061-T6", "mesh": "Fine", "fixed": [],
+             "force": {"faces": [], "value": "", "direction": "Into the faces"},
+             "pressure": {"faces": [], "value": ""},
+             "heat": {"heat_faces": [], "power": "", "temp_faces": [], "temp": "", "insulated": [],
+                      "cooling": "Water", "h": "600", "finish": "Bare metal", "ambient": "25"}}
+    w.doc.simulation = json.loads(json.dumps(saved))
+    w.toggle_simulation()
+    panel = w.sim_panel
+    for box, table in ((panel.mesh, S.MESH), (panel.direction, S.DIRECTIONS), (panel.cooling, S.COOLING),
+                       (panel.finish, S.FINISHES)):
+        assert [box.itemData(i) for i in range(box.count())] == list(table)
+    data = [panel.material.itemData(i) for i in range(panel.material.count())]
+    assert data[0] == S.PART_MATERIAL and set(sim.MATERIALS) <= set(data)
+    lib = M.get("en_aw_6082_t6")                                   # the library's: by its untranslated name
+    assert panel.material.itemText(data.index(lib["name"])) == M.shown_name(lib)
+    assert (panel.kind, panel.material.currentData(), panel.mesh.currentData(), panel.direction.currentData(),
+            panel.cooling.currentData(), panel.finish.currentData()) == \
+        ("heat", "Aluminium 6061-T6", "Fine", "Into the faces", "Water", "Bare metal")
+    panel._store_setup()
+    assert w.doc.simulation == saved                               # saved back as it was
+    for box in (panel.material, panel.mesh, panel.direction, panel.cooling, panel.finish):
+        for i in range(box.count()):                               # shown in another language
+            box.setItemText(i, "«" + box.itemText(i) + "»")
+    panel._store_setup()
+    assert w.doc.simulation == saved                               # … the setup still holds the keys
+    assert panel._material(None)[0] == "Aluminium 6061-T6"
+    panel.cooling.setCurrentIndex(panel.cooling.findData("Slow fan"))
+    assert panel.h.text() == "25" and w.doc.simulation["heat"]["cooling"] == "Slow fan"
+    panel.finish.setCurrentIndex(panel.finish.findData("No radiation"))
+    panel.mesh.setCurrentIndex(panel.mesh.findData("Coarse"))
+    s = w.doc.simulation
+    assert s["heat"]["finish"] == "No radiation" and s["mesh"] == "Coarse" and s["material"] == "Aluminium 6061-T6"
+    w.close_simulation()
+    w.doc.simulation = dict(saved, material="Not a material", mesh="Huge")    # unknown keys: the defaults
+    w.toggle_simulation()
+    assert w.sim_panel.material.currentData() == S.PART_MATERIAL and w.sim_panel.mesh.currentData() == "Medium"
+    w.close_simulation()

@@ -4621,15 +4621,15 @@ class MainWindow(QMainWindow):
                         base["config"] = cfg
                     entries = []
                     if len(st.parts) > 1:
-                        entries.append(("All parts", {**base, "part": "*"}))
+                        entries.append((tr("All parts"), {**base, "part": "*"}))
                     for p in st.parts.values():
                         entries.append((p.name, {**base, "part": p.id, "part_name": p.name}))
                         if p.id in getattr(st, "sheet", {}):
-                            entries.append((p.name + " — flat pattern", {**base, "part": p.id, "part_name": p.name,
+                            entries.append((tr("{part} — flat pattern").format(part=p.name), {**base, "part": p.id, "part_name": p.name,
                                                                           "flat": True}))
                     out.append((d.name + (f" · {cfg}" if cfg else ""), "part", entries))
             elif d.kind == "assembly" and d.instances:
-                out.append((d.name, "assembly", [("Whole assembly", {"kind": "assembly", "uid": d.uid,
+                out.append((d.name, "assembly", [(tr("Whole assembly"), {"kind": "assembly", "uid": d.uid,
                                                                       "path": d.path, "name": d.name})]))
         return out
 
@@ -4639,8 +4639,8 @@ class MainWindow(QMainWindow):
         from .drawing_ui import NewDrawingDialog
         sources = self.drawing_sources()
         if not sources:
-            QMessageBox.information(self, APP_NAME, "Make (or open) a part or an assembly first — a drawing shows "
-                                    "one of your open Part Studios or Assemblies.")
+            QMessageBox.information(self, APP_NAME, tr("Make (or open) a part or an assembly first — a drawing shows "
+                                                       "one of your open Part Studios or Assemblies."))
             return
         if preselect is None and self.doc is not None and self.doc.kind in ("studio", "assembly"):
             preselect = {"kind": self.doc.kind, "uid": self.doc.uid, "part": "*"}

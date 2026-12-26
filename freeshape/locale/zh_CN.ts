@@ -724,6 +724,38 @@ Outline: the section as it is now.</source>
         <translation>等轴测</translation>
     </message>
     <message>
+        <source>Title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drawing number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Revision</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drawn by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General tolerances</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Dimetric</source>
         <translation>二等轴测</translation>
     </message>
@@ -952,6 +984,22 @@ Outline: the section as it is now.</source>
         <translation>上一个视图</translation>
     </message>
     <message>
+        <source>All parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{part} — flat pattern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whole assembly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make (or open) a part or an assembly first — a drawing shows one of your open Part Studios or Assemblies.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Zoom to fit</source>
         <translation>缩放至全部</translation>
     </message>
@@ -1176,8 +1224,542 @@ Outline: the section as it is now.</source>
         <translation>隔离</translation>
     </message>
     <message>
+        <source>Instances</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixed — it won&apos;t move (right-click → Unfix to let it move)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part of the sub-assembly “{name}” — it moves as one; edit it in its own tab ({tab})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From {file}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From Part Studio “{name}”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ratio {ratio}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pinion radius {radius} mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pitch {pitch} mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} copies of {parts}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click to change the count or spacing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instances ({n})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mates ({n})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert parts from your Part Studios (or a STEP file) with the Insert button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{free} free instance(s) · {dof} degree(s) of freedom left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} mate(s) failing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag parts to move them through their mates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close (Esc)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a part to insert it. Pick a Part Studio to insert all its parts as they sit there. Inserted parts stay linked: edit them in their tab and the assembly updates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From file…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A FreeShape document (.fshape) or a STEP file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Library…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The standard parts library: change the size tables, add families of your own, import and export them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert standard part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your standard parts library isn&apos;t used: {error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {n} × {part}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(no parts yet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{name}  (as a sub-assembly)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert this assembly as one rigid group. Mate to any of its parts; edits made to it in its own tab show up here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Part Studios open — use “From file…”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {what}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert from file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the assembly:
+{error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {name} as a sub-assembly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {n} part(s) from {file}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted the parts of {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exploded view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parts are only moved apart for showing (and drawings); their real positions and mates don&apos;t change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto explode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move every part out from the fixed one along its nearest main axis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Add a step&lt;/b&gt; — select parts, then:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove step</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clear all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Assembled ↔ exploded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drawing of this exploded view…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>along {direction}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} part(s) moved apart — adjust or add steps below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Moved {n} part(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First mate connector</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second mate connector</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click a flat face, a round face (picks the end nearest the click), a circular edge or a straight edge on each part.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flip the primary (Z) axis — e.g. put a pin in the other way round</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn the second part 90° about the Z axis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click to select</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t use that: {error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick the second connector on a different part.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick a mate connector on each of the two parts first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>about {axis}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rotation is about the part&apos;s centre. Mated parts follow their mates afterwards.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume (mm³)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass (g)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total mass (g)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bill of materials — {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · total mass {mass} — without {parts}, which have no material</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · total mass {mass}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · no material given yet (right-click a part in its Part Studio ▸ Material…)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export bill of materials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {n} instance(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>That assembly isn&apos;t open and its file wasn&apos;t found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserted {n} standard part(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inserting {file}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Building the parts…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read {file}:
+{error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert at least two parts before adding a mate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit relation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Relation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Driving mate:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Driven mate:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Teeth (driving):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Teeth (driven):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pinion radius:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pitch (per turn):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Same direction (inside gear)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{relation}. The parts keep the position they have now as the start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make the mates first: revolute mates for gears, a revolute and a slider for rack and pinion, a cylindrical mate for a screw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select the parts to pattern first (in the list or the view).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Axis of {mate}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Round:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Count (with the original):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spacing:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Angle (360 = all the way round):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{name} added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{name} updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select a part (in the list or the graphics area) to move it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This part is fixed — right-click it and choose Unfix to move it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This part is fixed — right-click it and choose Unfix to drag it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unfix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use the part&apos;s colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move / rotate…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Part Studio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mass properties</source>
         <translation>质量属性</translation>
+    </message>
+    <message>
+        <source>Degrees of freedom: {dof} (fixed)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Degrees of freedom: {dof}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gear / rack / screw relation…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert parts…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instance colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete {names}?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} mate(s) on them will be deleted too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This part came from a STEP file — there&apos;s no Part Studio to open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The Part Studio for this part isn&apos;t open and its file can&apos;t be found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checking for interference…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No interference — no parts overlap.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} interference(s) found — shown in red. Click the button again to clear.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} pair(s) of parts overlap (shown in red):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert some parts first.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Shape info…</source>
@@ -1557,8 +2139,372 @@ Outline: the section as it is now.</source>
         <translation>S 菜单中</translation>
     </message>
     <message>
+        <source>Part&apos;s material</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coarse</source>
+        <comment>a mesh</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <comment>a mesh</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fine</source>
+        <comment>a mesh</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Still air</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slow fan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strong fan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Anodised or painted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bare metal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Polished metal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plastic</source>
+        <comment>a surface finish</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No radiation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Down (−Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Up (+Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into the faces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The simulation stopped without a result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the results: {error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Simulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close (the setup is kept with the document)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stress</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stress and deflection under forces and pressures</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Temperatures with heat going in and the part cooled (a heatsink)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The part&apos;s material: its stiffness and yield strength (stress), its conductivity (heat). The part&apos;s own is the one given it with right-click ▸ Material…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixed faces — held in place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Force on faces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>newtons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The total force, newtons, shared over the faces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Which way the force pushes (Into the faces: square to each face)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pressure on faces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pressure pushing into the faces, MPa (1 MPa = 1 N/mm² = 10 bar)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat in — faces the heat enters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>watts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The heat going in, watts, shared over the faces (a chip&apos;s power, say)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Held at a temperature (a cold plate)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At</source>
+        <comment>held at a temperature</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insulated faces — no heat crosses them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How the other faces are cooled: it sets the convection coefficient beside it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Convection coefficient, W/(m²·K): about 5–10 in still air, 20–100 with a fan, hundreds or more in water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cooling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How well the surface radiates heat: anodised or painted well, bare shiny metal hardly at all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <comment>a surface finish</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The air and surroundings, °C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Air</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finer is more accurate (especially round small fillets and holes) and slower</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mesh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stress (von Mises)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deflection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exaggerate the deformation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ready to run</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick the faces held fixed (where the part is bolted, glued or clamped)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The force isn&apos;t a number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The pressure isn&apos;t a number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick faces for a force (and type how many newtons) or for a pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The power isn&apos;t a number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type the temperature the faces are held at</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick the faces the heat goes into (and type how many watts), or faces held at a temperature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The cooling coefficient isn&apos;t a number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The air temperature isn&apos;t a number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A picked face can&apos;t be found on the model any more (red): take it out and pick again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Simulation works on one part at a time: pick faces of the same part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The picked part&apos;s own material ({default} if it has none)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The part has no material (right-click it ▸ Material…): {default} is used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The part&apos;s material {material} isn&apos;t in your material library: {default} is used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{material}, the part&apos;s material</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick faces of a part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A picked face isn&apos;t on the part any more — pick it again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Starting…</source>
         <translation>正在启动…</translation>
+    </message>
+    <message>
+        <source>{nodes} nodes, {elements} elements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hottest {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(air {temperature} °C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heated faces {value} on average</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coolest {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thermal resistance {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(to the air)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat given off {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exaggerate the deformation (×{scale})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Max stress {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(yield {strength})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(tensile {strength})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Max deflection {value}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yields — too weak</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>low</source>
+        <comment>a safety factor</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <comment>a safety factor</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Safety factor {value}</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Ready</source>
@@ -3455,12 +4401,414 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>重合</translation>
     </message>
     <message>
+        <source>Working out the exact views…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows: {what}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet  {size} · {scale} · first angle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet  {size} · {scale} · third angle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Views ({n})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Base view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{view} — {direction}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Named view — {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dimensions &amp; notes ({n})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Note: {text}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parts list ({n} rows)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Balloon {item}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{dimension}  (lost its edge)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Working out the exact views in the background — round edges look a little faceted until then.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag views to move them · right-click for options · D dimension · N note · F fit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Assembly “{name}”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{studio} · all parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{studio} · {part} (flat pattern)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Same as the sheet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New drawing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What should the drawing show?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First angle (ISO / BS 8888 — UK &amp; Europe)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Third angle (ANSI — USA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add the standard views (front, plan, side and isometric) at a scale that fits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your name or initials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create drawing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet and title block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First angle (ISO)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Third angle (ANSI)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Title block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changing the projection re-points the projected views. Changing the scale resizes every view that uses the sheet scale.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert a view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(as it is)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show hidden edges (dashed)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show tangent edges (where rounded faces meet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Centre marks on holes and round edges</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>e.g. VIEW A  (optional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Looking from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place on the sheet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dimension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured: {value} mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>e.g. 4×  </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>e.g.  ±0.1  or  THRU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Leave empty to show the measured value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Before the value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>After the value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Replace the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Horizontal</source>
         <translation>水平</translation>
     </message>
     <message>
+        <source>Aligned with the points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Vertical</source>
         <translation>竖直</translation>
+    </message>
+    <message>
+        <source>Dimension: click an edge, a circle, or two points (corners / hole centres) — then click where it should go. Esc to stop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Note: click where the note should go.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected view: click the view to project from.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click on the sheet to place the view. Esc to cancel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Section view: click two points on a view for the cutting line (it snaps level / upright), then click beside it to place the section — you look from that side.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Detail view: click the middle of the area to enlarge, click again for the circle&apos;s size, then click where the enlarged view goes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Balloon: click a part in a view, then click where its numbered balloon goes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move to the side of the view and click to place the projected view (off a corner gives an isometric view). Esc to cancel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move to the side of the view and click to place it (off a corner gives an isometric view). Esc to cancel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View properties…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected view from this…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Detail view…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto balloon this view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Centre marks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Insert view…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Note here…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet and title block…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Both ends of a dimension have to be in the same view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click where the dimension should go.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>That curve isn&apos;t a circle facing this view — pick its centre or edges instead</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click where the length should go — or click another edge (distance between them) or a point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Those edges aren&apos;t parallel — pick parallel edges (angles aren&apos;t supported yet)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Now click a second point or an edge.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dimension added. Click the next edge or point — Esc to stop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Every part seen in that view already has a balloon there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click on a part inside a view.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This drawing&apos;s model has no parts list (draw an assembly or all the parts of a studio).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item {item}: {name} — click where the balloon goes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Balloon: click another part, or Esc to stop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click in or just beside a view (not an isometric one).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click the other end of the cutting line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click to set the size of the circle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click where the view goes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DXF (AutoCAD)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PDF…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exported {path}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export failed:
+{error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export DXF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How should the drawing be sized in the DXF?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Views at true size (1:1) — everything scaled by {factor}×</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.
+Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial text, and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in AutoCAD / AutoCAD LT, DraftSight, LibreCAD and laser-cutter software.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -4583,8 +5931,97 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>自动（根据直径）</translation>
     </message>
     <message>
+        <source>Set a quantity for at least one part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet {n}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nest for cutting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thickness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Sheet:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gap between parts:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin from edge:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grows each outline by half this (holes shrink), so the cut lands on the line. Leave at 0 if your cutting software already compensates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kerf compensation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Allow turning parts 90°</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>For the weights: the parts&apos; own material (right-click ▸ Material…) when the parts of this thickness are all of one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Material:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet price:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t unfold: {parts}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export DXF…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{parts} part(s) on {sheets} sheet(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>of {w} × {h} × {t} mm · material used {use}% · parts {part_kg} kg · sheets {sheet_kg} kg</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sheet cost {cost}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The last sheet is used up to {x} mm along and {y} mm up (offcut about {w} × {h} mm).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export nested sheets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t export:
+{error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exported {parts} parts on {sheets} sheet(s): {file}</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Major diameter</source>
@@ -6323,6 +7760,174 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     <message>
         <source>Sketched outlines</source>
         <translation>草图外形</translation>
+    </message>
+    <message>
+        <source>Gear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Two turning mates turn together, by the ratio of their teeth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rack and pinion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A turning mate drives a sliding one: one turn moves 2π × the pinion radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Screw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A cylindrical mate moves along by the pitch for each turn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>flat face</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>round face (middle)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>round face (end)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sphere centre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>torus axis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>face</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>circular edge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>straight edge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>edge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mild steel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zinc-coated steel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown material {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>density</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yield or tensile strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>thermal conductivity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{name} can&apos;t be simulated: the material library gives it no {values}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Face {i} isn&apos;t on this part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Solving ({n} elements)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Radiation: pass {n}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The simulation failed: {error}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reading the part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Saving the results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Simulation needs a solid part (this one has no volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The part couldn&apos;t be meshed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fix at least one face, or the part would fly away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add a force or a pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meshing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A loaded face has no mesh on it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A fixed face has no mesh on it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A separate piece of this part is pushed but not held: fix a face on it too</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The solver didn&apos;t settle on an answer — try a coarser mesh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Put heat into a face (and say how many watts), or hold a face at a temperature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The heat has nowhere to go: leave some faces cooled by the air (not insulated), or hold one at a temperature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The temperatures didn&apos;t settle — check the power and cooling are sensible</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
