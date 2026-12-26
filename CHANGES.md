@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+- **Turkish**: the interface is translated into Turkish (Türkçe in the language menu), all 1975 texts, with the
+  terms Turkish CAD users know (Montaj, Çizim, Teknik resim, Unsur, Radyus, Pah, Açınım, Antet, Pafta…).
 - **Translatable panels**: the Assembly panel (with its dialogs and the bill of materials), the Drawing panel, the
   Simulation panel and Nest for cutting show their text in the chosen language. What is drawn on a sheet and what
   is written to a file (the title block's captions, the parts list, CSV, DXF) stays English. The Simulation
