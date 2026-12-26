@@ -309,7 +309,7 @@
    ["6.3", 5.9, 4, 12.6, 11.8],
    ["8", 7.5, 4, 16, 15]
   ]},
-  {"id": "bearing", "label": "Deep groove ball bearing", "standard": "", "shape": "bearing", "name": "Bearing {size} ({d}×{D}×{B})", "color": [0.62, 0.64, 0.68], "default": "608", "dims": ["d", "D", "B"], "sizes": [
+  {"id": "bearing", "label": "Deep groove ball bearing — DIN 625-1", "standard": "DIN 625-1", "shape": "bearing", "name": "Bearing {size} ({d}×{D}×{B})", "color": [0.62, 0.64, 0.68], "default": "608", "dims": ["d", "D", "B"], "sizes": [
    ["623", 3, 10, 4],
    ["624", 4, 13, 5],
    ["625", 5, 16, 5],

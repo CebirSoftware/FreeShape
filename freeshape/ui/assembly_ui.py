@@ -303,6 +303,9 @@ class InsertPanel(QFrame):
         self.std_family = QComboBox()
         self.std_size = QComboBox()
         self.std_len = QComboBox()
+        for c in (self.std_family, self.std_size, self.std_len):   # (a long name mustn't widen the panel)
+            c.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            c.setMinimumContentsLength(8)
         form.addRow("Type:", self.std_family)
         form.addRow("Size:", self.std_size)
         self.std_len_label = QLabel("Length:")
@@ -316,8 +319,19 @@ class InsertPanel(QFrame):
         b.clicked.connect(self._insert_std)
         row.addWidget(b, 1)
         form.addRow(row)
+        from .stdparts_library_ui import PartPicture
+        self.std_picture = PartPicture(280, 150)        # what Insert will add, before it is added
+        form.addRow(self.std_picture)
+        self.std_name = QLabel("")
+        self.std_name.setObjectName("muted")
+        self.std_name.setWordWrap(True)
+        self.std_name.setAlignment(Qt.AlignLeft | Qt.AlignTop)
+        # (two lines, always: the panel's height is set once, and the Length row's room goes to the list above)
+        self.std_name.setFixedHeight(2 * self.std_name.fontMetrics().lineSpacing() + 4)
+        form.addRow(self.std_name)
         self.std_family.currentIndexChanged.connect(lambda _i: self._std_sizes())
         self.std_size.currentIndexChanged.connect(lambda _i: self._std_lengths())
+        self.std_len.currentIndexChanged.connect(lambda _i: self._std_preview())
         self.refresh_std()
         return box
 
@@ -353,6 +367,7 @@ class InsertPanel(QFrame):
         from .. import stdparts as SP
         fam, size = self.std_family.currentData(), self.std_size.currentText()
         ls = SP.lengths_for(fam, size) if size in SP.families().get(fam, {}).get("sizes", {}) else None
+        self.std_len.blockSignals(True)
         self.std_len.clear()
         self.std_len.setVisible(ls is not None)
         self.std_len_label.setVisible(ls is not None)
@@ -360,6 +375,20 @@ class InsertPanel(QFrame):
             self.std_len.addItem(f"{L:g} mm", L)
         if ls:
             self.std_len.setCurrentIndex(ls.index(keep) if keep in ls else min(len(ls) - 1, 3))
+        self.std_len.blockSignals(False)
+        self._std_preview()
+
+    def _std_preview(self):
+        """Show the standard part Insert would add: its picture and its name."""
+        from .. import stdparts as SP
+        try:
+            spec = SP.spec(self.std_family.currentData(), self.std_size.currentText(), self.std_len.currentData())
+        except K.KernelError as e:
+            self.std_picture.show_part(None)
+            self.std_name.setText(str(e))
+            return
+        self.std_picture.show_part(spec)
+        self.std_name.setText(SP.name(spec) + "  ·  " + ", ".join(f"{k} {v:g}" for k, v in spec["dims"].items()))
 
     def _insert_std(self):
         from .. import stdparts as SP

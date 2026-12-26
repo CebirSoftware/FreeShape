@@ -29,6 +29,7 @@ def test_the_built_in_library_lists_the_families_in_order():
     assert m5 == {"d": 5.0, "dk": 8.5, "k": 5.0, "s": 4.0, "t": 2.5}
     assert fams["iso4762"]["shape"] == "socket_head_screw" and fams["iso4762"]["standard"] == "ISO 4762"
     assert fams["bearing"]["sizes"]["608"] == {"d": 8.0, "D": 22.0, "B": 7.0} and fams["bearing"]["lengths"] is None
+    assert fams["bearing"]["standard"] == "DIN 625-1" and fams["bearing"]["label"].endswith("— DIN 625-1")
     for fam in fams.values():
         assert set(fam["dims"]) == set(SP.SHAPES[fam["shape"]][0]) and fam["default"] in fam["sizes"]
         assert (fam["lengths"] is not None) == SP.has_length(fam["shape"]), fam["id"]
@@ -243,6 +244,44 @@ def test_the_insert_panel_offers_the_library_and_inserts_a_copy(own):
     p._insert_std()
     assert got == [(SP.spec("iso4014", "M8", 50), 3)] and got[0][0]["dims"]["s"] == 13
     assert p.msg.text() == "Inserted 3 × ISO 4014 M8 × 50"
+
+
+def test_the_insert_panel_shows_the_part_before_it_is_inserted(own):
+    p, _got = _panel()
+    ids = [p.std_family.itemData(i) for i in range(p.std_family.count())]
+    p.std_family.setCurrentIndex(ids.index("iso4762"))
+    p.std_size.setCurrentText("M5")
+    p.std_len.setCurrentIndex(p.std_len.findData(16.0))
+    assert p.std_name.text() == "ISO 4762 M5 × 16  ·  d 5, dk 8.5, k 5, s 4, t 2.5"
+    assert len(p.std_picture.tris) > 50 and p.std_picture.message == ""
+
+    def height():                                       # (the picture's height in mm: the screw stands up in it)
+        y = [s[:, 1] for s, _ in p.std_picture.tris]
+        return max(map(max, y)) - min(map(min, y))
+    short = height()
+    p.std_len.setCurrentIndex(p.std_len.findData(50.0))
+    assert p.std_name.text().startswith("ISO 4762 M5 × 50") and height() > short + 25
+    p.std_family.setCurrentIndex(ids.index("bearing"))  # (no length)
+    assert p.std_name.text() == "Bearing 608 (8×22×7)  ·  d 8, D 22, B 7" and len(p.std_picture.tris)
+
+
+def test_the_insert_panels_picture_and_name_never_overlap(own):
+    from PySide6.QtWidgets import QApplication
+    p, _got = _panel()
+    p.parentWidget().resize(900, 900)                   # (the viewport it floats on, shown: so it is laid out)
+    p.parentWidget().show()
+    p.show()
+    QApplication.processEvents()
+    height = p.height()
+    for i in range(p.std_family.count()):               # (long names wrap to two lines; the Length row comes and goes)
+        p.std_family.setCurrentIndex(i)
+        p.std_size.setCurrentIndex(p.std_size.count() - 1)
+        QApplication.processEvents()
+        pic, name = p.std_picture.geometry(), p.std_name.geometry()
+        assert pic.bottom() < name.top() and name.bottom() < p.std_name.parentWidget().height(), \
+            p.std_family.currentData()
+        assert p.height() == height                      # (the panel doesn't jump about)
+    p.parentWidget().close()
 
 
 def test_the_insert_panel_says_when_your_library_cant_be_used(own):
