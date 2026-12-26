@@ -1,0 +1,116 @@
+"""The material library: the built-in one, your own, and how properties are read and written back."""
+import json
+
+import pytest
+
+from freeshape import materials as M
+
+
+@pytest.fixture
+def own(tmp_path, monkeypatch):
+    path = tmp_path / "materials.json"
+    monkeypatch.setenv("FREESHAPE_MATERIALS", str(path))
+    M.save_user({})
+    yield path
+    M.save_user({})
+
+
+def test_every_built_in_material_has_a_density_and_says_where_its_values_come_from():
+    mats = M.builtin()
+    assert len(mats) >= 50
+    for mid, m in mats.items():
+        assert M.density(m) > 0, mid
+        assert m["group"] in M.GROUPS, mid
+        for key in M.KEYS:
+            p = m["properties"][key]
+            if p is not None:
+                assert p["kind"] in M.KINDS, (mid, key)
+                assert p.get("source") and p["source"]["url"].startswith("http"), (mid, key)
+
+
+def test_the_simulation_can_have_its_numbers_for_every_metal():
+    for mid, m in M.builtin().items():
+        if m["group"] in ("steel", "cast_iron", "stainless", "aluminium", "copper", "titanium"):
+            for key in ("E", "nu", "yield", "k"):
+                if (mid, key) not in (("dx51d_z", "yield"),  # (EN 10346 sets no yield strength for DX51D)
+                                      ("cusn12_c", "nu")):   # (no trustworthy source gives one for cast CuSn12)
+                    assert M.value(m, key) is not None, (mid, key)
+
+
+def test_a_few_values_as_their_standards_give_them():
+    s235 = M.get("s235jr")
+    assert (M.density(s235), M.value(s235, "E"), M.value(s235, "nu"), M.value(s235, "yield")) == (7.85, 210000,
+                                                                                                    0.3, 235)
+    assert s235["properties"]["yield"]["kind"] == "min"
+    assert s235["properties"]["tensile"]["value"] == [360, 510]
+    assert M.value(s235, "tensile") == 360                  # (a strength's range: its lowest, the safe side)
+    assert s235["properties"]["k"]["kind"] == "derived"     # (worked out from EN 1993-1-2's formula at 20 °C)
+    assert M.value(M.get("en_aw_6082_t6"), "E") == 70000
+    assert M.get("1.4404")["standard"].startswith("EN 10088")
+
+
+def test_poissons_ratio_comes_from_a_reference_where_the_producers_give_none():
+    pa6 = M.get("pa6")["properties"]["nu"]
+    assert pa6["value"] == 0.36 and pa6["kind"] == "typical" and "conditioned: 0.43" in pa6["condition"]
+    abs_ = M.get("abs")["properties"]["nu"]
+    assert abs_["value"] == 0.35 and "not measured on this material" in abs_["condition"]
+    c24 = M.get("timber_c24")
+    assert c24["properties"]["nu"]["kind"] == "derived" and c24["more"]["nu_LT"]["value"] == 0.467
+    assert M.get("print_tpu95a")["properties"]["nu"] is None   # (an elastomer: a rigid plastic's value won't do)
+
+
+def test_melting_has_its_place_even_where_no_value_is_known():
+    for m in M.builtin().values():
+        assert "melting" in m["properties"]
+    assert M.get("s235jr")["properties"]["melting"] is None
+    assert M.get("cu_etp")["properties"]["melting"] is not None
+
+
+def test_the_built_in_file_reads_back_as_it_is_written():
+    data = M.library_data(M.builtin())
+    assert M.read_library(json.loads(M.library_text(data))) == M.builtin()
+
+
+def test_your_own_material_is_added_and_one_of_the_same_id_takes_the_built_in_ones_place(own):
+    s235 = dict(M.get("s235jr"), name="My S235")
+    mine = M.read_material({"id": "oak", "name": "Oak", "group": "timber",
+                            "properties": {"density": {"value": 0.69, "kind": "typical",
+                                                       "condition": "air dry"}}})
+    M.save_user({"s235jr": s235, "oak": mine})
+    mats = M.materials()
+    assert mats["s235jr"]["name"] == "My S235"
+    assert list(mats)[-1] == "oak" and M.density(mats["oak"]) == 0.69
+    assert M.value(mats["oak"], "E") is None
+    saved = json.loads(own.read_text(encoding="utf-8"))
+    assert {s["url"] for s in saved["sources"]} >= {M.get("s235jr")["properties"]["E"]["source"]["url"]}
+    M.save_user({})
+    assert not own.exists() and M.get("s235jr")["name"] == "Structural steel S235JR"
+
+
+def test_an_unreadable_own_file_is_said_and_the_built_in_library_stays(own):
+    own.write_text('{"materials": [{"id": "x", "name": "X"}]}', encoding="utf-8")
+    assert "needs its density" in M.user_error()
+    assert M.materials() == M.builtin()
+
+
+@pytest.mark.parametrize("raw, says", [
+    ({"id": "a", "name": "A", "properties": {}}, "needs its density"),
+    ({"id": "a", "name": "A", "group": "glass", "properties": {"density": 2.5}}, "unknown group"),
+    ({"id": "a", "name": "A", "properties": {"density": 2.5, "hardness": 3}}, "under \"more\""),
+    ({"id": "a", "name": "A", "properties": {"density": -1}}, "more than 0"),
+    ({"id": "a", "name": "A", "properties": {"density": 2, "nu": 0.6}}, "less than 0.5"),
+    ({"id": "a", "name": "A", "properties": {"density": [3, 2]}}, "range"),
+    ({"id": "a", "name": "A", "properties": {"density": {"value": 2, "kind": "guess"}}}, "unknown kind"),
+    ({"id": "a", "name": "A", "properties": {"density": {"value": 2, "source": "s9"}}}, "isn't in the list"),
+    ({"id": "a", "name": "A", "color": [2, 0, 0], "properties": {"density": 2}}, "color"),
+])
+def test_a_material_that_cant_be_used_says_why(raw, says):
+    with pytest.raises(M.LibraryError, match=says):
+        M.read_library({"materials": [raw]})
+
+
+def test_a_material_with_plain_numbers_is_read():
+    m = M.read_material({"id": "a", "name": "A", "properties": {"density": 2.5, "E": 70000, "tensile": [200, 300]}})
+    assert m["properties"]["density"] == {"value": 2.5, "kind": "typical"}
+    assert m["properties"]["tensile"]["kind"] == "range" and M.value(m, "tensile") == 200
+    assert m["group"] == "other"

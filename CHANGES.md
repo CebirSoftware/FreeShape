@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+- **Material library** — 59 materials with their properties and where each comes from: structural, sheet and
+  engineering steels, cast irons, stainless steels, aluminium alloys, copper alloys, titanium, softwood timber,
+  engineering plastics and 3D-printing materials (assets/materials.json, read by freeshape/materials.py). Density,
+  Young's modulus, Poisson's ratio, yield and tensile strength, elongation, thermal conductivity and expansion,
+  specific heat and melting point; each value says whether it is a standard's nominal or minimum value, a
+  producer's typical one, a range or derived from published values, and carries its source and a quote from it.
+  Metals are from the standards (EN 1993-1-1, EN 10025-2, EN 10088, EN 485-2, EN 755-2 …) and producers' sheets;
+  plastics from producers' sheets, with typical Poisson's ratios from reference works where they give none. Your
+  own materials go in materials.json in FreeShape's data folder, as with the other libraries.
 - **See the standard part before you insert it** — the Insert panel's Standard parts box shows the part of the type,
   size and length chosen, drawn from above at an angle, with its name and sizes under it (ISO 4014 M8 × 55 · d 8,
   s 13, k 5.3), and follows each change of the choice.
