@@ -30,11 +30,33 @@ def test_every_built_in_material_has_a_density_and_says_where_its_values_come_fr
 
 def test_the_simulation_can_have_its_numbers_for_every_metal():
     for mid, m in M.builtin()["materials"].items():
-        if m["group"] in ("steel", "cast_iron", "stainless", "aluminium", "copper", "titanium"):
+        if m["group"] in ("steel", "cast_iron", "stainless", "aluminium", "magnesium", "copper", "zinc", "nickel",
+                          "titanium"):
             for key in ("E", "nu", "yield", "k"):
                 if (mid, key) not in (("dx51d_z", "yield"),  # (EN 10346 sets no yield strength for DX51D)
-                                      ("cusn12_c", "nu")):   # (no trustworthy source gives one for cast CuSn12)
-                    assert M.value(m, key) is not None, (mid, key)
+                                      ("cusn12_c", "nu"),    # (no trustworthy source gives one for cast CuSn12)
+                                      ("1.2379", "yield"), ("1.2842", "yield"),   # (hardened tool steels: their
+                                      ("16mncr5", "yield")):                      # producers give hardness, and
+                    assert M.value(m, key) is not None, (mid, key)                # annealed 16MnCr5 only Rm max
+
+
+def test_the_alloys_added_later():
+    groups = {g: [mid for mid, m in M.builtin()["materials"].items() if m["group"] == g]
+              for g in ("nickel", "zinc", "magnesium")}
+    assert groups == {"nickel": ["alloy_625", "alloy_718", "alloy_400", "alloy_c276", "alloy_600"],
+                      "zinc": ["zamak3", "zamak5"], "magnesium": ["az31b_h24", "az91d"]}
+    for mid in ("1.2379", "1.2842", "1.2344", "1.2312", "51crv4_qt", "16mncr5", "16mncr5_ch", "cual10ni5fe4",
+                "cual10fe5ni5_c"):
+        assert M.get(mid) is not None, mid
+    assert M.get("1.2379")["properties"]["nu"]["kind"] == "typical"          # (EN 1993-1-1's, for steel)
+    assert M.get("51crv4_qt")["properties"]["nu"]["kind"] == "typical"
+    assert M.get("zamak3")["properties"]["melting"]["value"] == [381, 387]
+    assert (M.value(M.get("alloy_625"), "nu"), M.value(M.get("az31b_h24"), "yield")) == (0.278, 200)
+    assert M.get("16mncr5_ch")["properties"]["yield"]["kind"] == "min"
+    assert "zinc" in M.get_coating("nickel_chromium")["substrates"]
+    assert "nickel_chromium" in M.coatings_for(M.get("zamak5"))
+    for gone in ("c75s", "dh"):                                               # (weak: left out for now)
+        assert not any(gone in mid for mid in M.builtin()["materials"])
 
 
 def test_a_few_values_as_their_standards_give_them():

@@ -3631,7 +3631,19 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Magnesium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Titanium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zinc alloys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel alloys</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5056,6 +5068,78 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Photopolymer resin (SLA)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel alloy 625, annealed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel alloy 718, aged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel-copper alloy 400, annealed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel alloy C-276</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel alloy 600, annealed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tool steel 1.2379, hardened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tool steel 1.2842, hardened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hot-work tool steel 1.2344, hardened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mould steel 1.2312, pre-hardened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spring steel 51CrV4, hardened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Case-hardening steel 16MnCr5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>16MnCr5, case hardened (core)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zamak 3 (ZP3), die cast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zamak 5 (ZP5), die cast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Magnesium AZ31B-H24 sheet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Magnesium AZ91D, die cast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel aluminium bronze CuAl10Ni5Fe4 (CW307G)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nickel aluminium bronze CuAl10Fe5Ni5-C (CC333G)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

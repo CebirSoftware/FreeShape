@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+- **More alloys in the material library** (77 materials): nickel alloys 625, 718, 400, C-276 and 600 (Special
+  Metals and VDM sheets); tool steels 1.2379, 1.2842, 1.2344 and 1.2312, spring steel 51CrV4 and case-hardening
+  steel 16MnCr5 as delivered and case hardened; zinc die-casting alloys Zamak 3 and 5; magnesium AZ31B-H24 and
+  AZ91D; nickel aluminium bronzes CuAl10Ni5Fe4 (CW307G) and CuAl10Fe5Ni5-C (CC333G). New groups: magnesium, zinc
+  alloys and nickel alloys; nickel + chromium plating is for zinc alloys too. Hardened tool steels have no tensile
+  or yield strength (their producers give hardness), and the tool steels take EN 1993-1-1's Poisson's ratio for
+  steel, marked typical.
 - **Material library window** (Part Studio toolbar, next to Simulation, or the command search): the materials by
   group and the coatings, each property in a table with its value (a range as 360 – 510), its kind (nominal,
   minimum, typical, range, derived), the condition it holds for and its source; the source's own words are in the

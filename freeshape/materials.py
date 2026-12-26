@@ -52,7 +52,8 @@ from .i18n import SOURCE, N_, language, tr
 BUILTIN = os.path.join(os.path.dirname(__file__), "assets", "materials.json")
 
 GROUPS = {"steel": N_("Steel"), "cast_iron": N_("Cast iron"), "stainless": N_("Stainless steel"),
-          "aluminium": N_("Aluminium"), "copper": N_("Copper alloys"), "titanium": N_("Titanium"),
+          "aluminium": N_("Aluminium"), "magnesium": N_("Magnesium"), "copper": N_("Copper alloys"),
+          "zinc": N_("Zinc alloys"), "nickel": N_("Nickel alloys"), "titanium": N_("Titanium"),
           "timber": N_("Timber"), "plastic": N_("Plastics"), "printing": N_("3D printing"),
           "other": N_("Other")}
 
