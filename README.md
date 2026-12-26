@@ -31,7 +31,7 @@ OpenCascade kernel FreeCAD uses, so you get real B-rep solids and proper STEP fi
   PNG pictures with a transparent background.
 - **Plugins and scripts** — Gridfinity bins, timing pulleys, gears, laser-cut boxes and more, or write your own in
   Python ([PLUGINS.md](PLUGINS.md)).
-- **In your language** — English, German, Spanish, French, Italian, Japanese, Russian or Simplified Chinese
+- **In your language** — English, German, Spanish, French, Italian, Japanese, Russian, Simplified Chinese or Turkish
   (View ▸ Language).
 
 | Part Studio | Assemblies | Drawings |

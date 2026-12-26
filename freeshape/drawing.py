@@ -32,6 +32,7 @@ import uuid
 import numpy as np
 
 from . import kernel as K
+from .i18n import N_
 
 FILE_FORMAT = "freeshape-drawing"
 FILE_VERSION = 1
@@ -40,14 +41,14 @@ SHEETS = {"A4": (297.0, 210.0), "A3": (420.0, 297.0), "A2": (594.0, 420.0), "A1"
           "A0": (1189.0, 841.0)}
 SCALES = [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01]
 DIRECTIONS = {
-    # name: (direction from the part towards the viewer, up)
-    "Front": ((0, -1, 0), (0, 0, 1)),
-    "Back": ((0, 1, 0), (0, 0, 1)),
-    "Top": ((0, 0, 1), (0, 1, 0)),
-    "Bottom": ((0, 0, -1), (0, -1, 0)),
-    "Right": ((1, 0, 0), (0, 0, 1)),
-    "Left": ((-1, 0, 0), (0, 0, 1)),
-    "Isometric": ((1, -1, 1), (0, 0, 1)),
+    # name (also its key, shown translated): (direction from the part towards the viewer, up)
+    N_("Front"): ((0, -1, 0), (0, 0, 1)),
+    N_("Back"): ((0, 1, 0), (0, 0, 1)),
+    N_("Top"): ((0, 0, 1), (0, 1, 0)),
+    N_("Bottom"): ((0, 0, -1), (0, -1, 0)),
+    N_("Right"): ((1, 0, 0), (0, 0, 1)),
+    N_("Left"): ((-1, 0, 0), (0, 0, 1)),
+    N_("Isometric"): ((1, -1, 1), (0, 0, 1)),
 }
 MARGIN = 10.0              # border inset from the sheet edge
 TB_W, TB_H = 180.0, 36.0   # title block
@@ -57,9 +58,10 @@ ARROW_L, ARROW_W = 3.0, 0.9
 GAP = 1.0                  # gap between a part and its extension line
 OVERSHOOT = 2.0            # extension lines run past the dimension line by this much
 
-TITLE_FIELDS = [("title", "Title"), ("number", "Drawing number"), ("rev", "Revision"), ("drawn", "Drawn by"),
-                ("date", "Date"), ("company", "Company"), ("material", "Material"),
-                ("tolerance", "General tolerances"), ("sheet", "Sheet")]
+# the Sheet dialog's form (the title block on the sheet has its own captions, which stay in English)
+TITLE_FIELDS = [("title", N_("Title")), ("number", N_("Drawing number")), ("rev", N_("Revision")),
+                ("drawn", N_("Drawn by")), ("date", N_("Date")), ("company", N_("Company")),
+                ("material", N_("Material")), ("tolerance", N_("General tolerances")), ("sheet", N_("Sheet"))]
 
 
 def _ray_hits(o, d, T):
@@ -498,17 +500,6 @@ class DrawingDoc:
             s = 0.7                                          # a dot where the leader touches the part
             out.append(("tri", "BALLOON", owner, (A[0] - s, A[1]), (A[0], A[1] + s), (A[0] + s, A[1])))
             out.append(("tri", "BALLOON", owner, (A[0] - s, A[1]), (A[0], A[1] - s), (A[0] + s, A[1])))
-
-    def source_label(self):
-        s = self.source or {}
-        if s.get("kind") == "assembly":
-            return f"Assembly “{s.get('name', '?')}”"
-        if s.get("kind") == "studio":
-            what = s.get("part_name") if s.get("part") not in (None, "*") else "all parts"
-            if s.get("flat"):
-                what += " (flat pattern)"
-            return f"{s.get('studio_name', 'Part Studio')} · {what}"
-        return "—"
 
     # ------------------------------------------------------------------ sheet geometry
     def sheet_size(self):

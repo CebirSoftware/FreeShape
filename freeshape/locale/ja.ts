@@ -1758,12 +1758,416 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>一致</translation>
     </message>
     <message>
+        <source>Working out the exact views…</source>
+        <translation>正確なビューを計算中…</translation>
+    </message>
+    <message>
+        <source>Shows: {what}</source>
+        <translation>表示内容: {what}</translation>
+    </message>
+    <message>
+        <source>Sheet  {size} · {scale} · first angle</source>
+        <translation>用紙  {size} · {scale} · 第一角法</translation>
+    </message>
+    <message>
+        <source>Sheet  {size} · {scale} · third angle</source>
+        <translation>用紙  {size} · {scale} · 第三角法</translation>
+    </message>
+    <message>
+        <source>Views ({n})</source>
+        <translation>ビュー ({n})</translation>
+    </message>
+    <message>
+        <source>Base view</source>
+        <translation>基本ビュー</translation>
+    </message>
+    <message>
+        <source>Projected view</source>
+        <translation>投影図</translation>
+    </message>
+    <message>
+        <source>{view} — {direction}</source>
+        <translation>{view} — {direction}</translation>
+    </message>
+    <message>
+        <source>Named view — {name}</source>
+        <translation>名前付きビュー — {name}</translation>
+    </message>
+    <message>
+        <source>Dimensions &amp; notes ({n})</source>
+        <translation>寸法と注記 ({n})</translation>
+    </message>
+    <message>
+        <source>Note: {text}</source>
+        <translation>注記: {text}</translation>
+    </message>
+    <message>
+        <source>Parts list ({n} rows)</source>
+        <translation>部品一覧 ({n} 行)</translation>
+    </message>
+    <message>
+        <source>Balloon {item}</source>
+        <translation>バルーン {item}</translation>
+    </message>
+    <message>
+        <source>{dimension}  (lost its edge)</source>
+        <translation>{dimension}  (エッジを失いました)</translation>
+    </message>
+    <message>
+        <source>Working out the exact views in the background — round edges look a little faceted until then.</source>
+        <translation>正確なビューをバックグラウンドで計算中 — それまでは丸いエッジが少し角張って見えます。</translation>
+    </message>
+    <message>
+        <source>Drag views to move them · right-click for options · D dimension · N note · F fit</source>
+        <translation>ビューをドラッグして移動 · 右クリックでオプション · D 寸法 · N 注記 · F フィット</translation>
+    </message>
+    <message>
+        <source>Assembly “{name}”</source>
+        <translation>アセンブリ「{name}」</translation>
+    </message>
+    <message>
+        <source>{studio} · all parts</source>
+        <translation>{studio} · すべてのパーツ</translation>
+    </message>
+    <message>
+        <source>{studio} · {part} (flat pattern)</source>
+        <translation>{studio} · {part} (展開図)</translation>
+    </message>
+    <message>
+        <source>Same as the sheet</source>
+        <translation>用紙と同じ</translation>
+    </message>
+    <message>
+        <source>New drawing</source>
+        <translation>新規図面</translation>
+    </message>
+    <message>
+        <source>What should the drawing show?</source>
+        <translation>図面に何を表示しますか？</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>横</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>縦</translation>
+    </message>
+    <message>
+        <source>First angle (ISO / BS 8888 — UK &amp; Europe)</source>
+        <translation>第一角法 (ISO / BS 8888 — 英国・欧州)</translation>
+    </message>
+    <message>
+        <source>Third angle (ANSI — USA)</source>
+        <translation>第三角法 (ANSI — 米国)</translation>
+    </message>
+    <message>
+        <source>Add the standard views (front, plan, side and isometric) at a scale that fits</source>
+        <translation>標準ビュー (正面、平面、側面、等角投影) を収まる尺度で追加</translation>
+    </message>
+    <message>
+        <source>Your name or initials</source>
+        <translation>名前またはイニシャル</translation>
+    </message>
+    <message>
+        <source>Projection</source>
+        <translation>投影法</translation>
+    </message>
+    <message>
+        <source>Create drawing</source>
+        <translation>図面を作成</translation>
+    </message>
+    <message>
+        <source>Sheet and title block</source>
+        <translation>用紙と表題欄</translation>
+    </message>
+    <message>
+        <source>First angle (ISO)</source>
+        <translation>第一角法 (ISO)</translation>
+    </message>
+    <message>
+        <source>Third angle (ANSI)</source>
+        <translation>第三角法 (ANSI)</translation>
+    </message>
+    <message>
+        <source>Title block</source>
+        <translation>表題欄</translation>
+    </message>
+    <message>
+        <source>Changing the projection re-points the projected views. Changing the scale resizes every view that uses the sheet scale.</source>
+        <translation>投影法を変更すると投影図の向きが変わります。尺度を変更すると、用紙の尺度を使うすべてのビューの大きさが変わります。</translation>
+    </message>
+    <message>
+        <source>Insert a view</source>
+        <translation>ビューを挿入</translation>
+    </message>
+    <message>
+        <source>View properties</source>
+        <translation>ビューのプロパティ</translation>
+    </message>
+    <message>
+        <source>(as it is)</source>
+        <translation>(そのまま)</translation>
+    </message>
+    <message>
+        <source>Show hidden edges (dashed)</source>
+        <translation>隠線を表示 (破線)</translation>
+    </message>
+    <message>
+        <source>Show tangent edges (where rounded faces meet)</source>
+        <translation>正接エッジを表示 (丸い面が接する所)</translation>
+    </message>
+    <message>
+        <source>Centre marks on holes and round edges</source>
+        <translation>穴と丸いエッジに中心マーク</translation>
+    </message>
+    <message>
+        <source>e.g. VIEW A  (optional)</source>
+        <translation>例: VIEW A  (省略可)</translation>
+    </message>
+    <message>
+        <source>Looking from</source>
+        <translation>見る方向</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ラベル</translation>
+    </message>
+    <message>
+        <source>Place on the sheet</source>
+        <translation>用紙に配置</translation>
+    </message>
+    <message>
+        <source>Dimension</source>
+        <translation>寸法</translation>
+    </message>
+    <message>
+        <source>Measured: {value} mm</source>
+        <translation>測定値: {value} mm</translation>
+    </message>
+    <message>
+        <source>e.g. 4×  </source>
+        <translation>例: 4×  </translation>
+    </message>
+    <message>
+        <source>e.g.  ±0.1  or  THRU</source>
+        <translation>例:  ±0.1  または  THRU</translation>
+    </message>
+    <message>
+        <source>Leave empty to show the measured value</source>
+        <translation>空欄にすると測定値を表示します</translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation>小数点以下の桁数</translation>
+    </message>
+    <message>
+        <source>Before the value</source>
+        <translation>値の前</translation>
+    </message>
+    <message>
+        <source>After the value</source>
+        <translation>値の後</translation>
+    </message>
+    <message>
+        <source>Replace the text</source>
+        <translation>テキストを置き換え</translation>
+    </message>
+    <message>
         <source>Horizontal</source>
         <translation>水平</translation>
     </message>
     <message>
+        <source>Aligned with the points</source>
+        <translation>点に沿って配置</translation>
+    </message>
+    <message>
         <source>Vertical</source>
         <translation>垂直</translation>
+    </message>
+    <message>
+        <source>Dimension: click an edge, a circle, or two points (corners / hole centres) — then click where it should go. Esc to stop.</source>
+        <translation>寸法: エッジ、円、または 2 点 (角 / 穴の中心) をクリック — 次に配置する位置をクリックします。Esc で終了します。</translation>
+    </message>
+    <message>
+        <source>Note: click where the note should go.</source>
+        <translation>注記: 注記を置く位置をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Projected view: click the view to project from.</source>
+        <translation>投影図: 投影元のビューをクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Click on the sheet to place the view. Esc to cancel.</source>
+        <translation>用紙をクリックしてビューを配置します。Esc でキャンセルします。</translation>
+    </message>
+    <message>
+        <source>Section view: click two points on a view for the cutting line (it snaps level / upright), then click beside it to place the section — you look from that side.</source>
+        <translation>断面図: ビュー上で 2 点をクリックして切断線を決め (水平 / 垂直にスナップします)、その横をクリックして断面図を配置します — その側から見た図になります。</translation>
+    </message>
+    <message>
+        <source>Detail view: click the middle of the area to enlarge, click again for the circle&apos;s size, then click where the enlarged view goes.</source>
+        <translation>詳細図: 拡大する範囲の中心をクリックし、もう一度クリックして円の大きさを決め、次に拡大図を置く位置をクリックします。</translation>
+    </message>
+    <message>
+        <source>Balloon: click a part in a view, then click where its numbered balloon goes.</source>
+        <translation>バルーン: ビュー内のパーツをクリックし、次に番号付きバルーンを置く位置をクリックします。</translation>
+    </message>
+    <message>
+        <source>Move to the side of the view and click to place the projected view (off a corner gives an isometric view). Esc to cancel.</source>
+        <translation>ビューの横へ移動してクリックすると投影図を配置します (斜め方向では等角投影図になります)。Esc でキャンセルします。</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>注記</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>テキスト:</translation>
+    </message>
+    <message>
+        <source>Move to the side of the view and click to place it (off a corner gives an isometric view). Esc to cancel.</source>
+        <translation>ビューの横へ移動してクリックすると配置します (斜め方向では等角投影図になります)。Esc でキャンセルします。</translation>
+    </message>
+    <message>
+        <source>View properties…</source>
+        <translation>ビューのプロパティ…</translation>
+    </message>
+    <message>
+        <source>Projected view from this…</source>
+        <translation>このビューから投影図…</translation>
+    </message>
+    <message>
+        <source>Detail view…</source>
+        <translation>詳細図…</translation>
+    </message>
+    <message>
+        <source>Auto balloon this view</source>
+        <translation>このビューに自動バルーン</translation>
+    </message>
+    <message>
+        <source>Centre marks</source>
+        <translation>中心マーク</translation>
+    </message>
+    <message>
+        <source>Delete view</source>
+        <translation>ビューを削除</translation>
+    </message>
+    <message>
+        <source>Insert view…</source>
+        <translation>ビューを挿入…</translation>
+    </message>
+    <message>
+        <source>Note here…</source>
+        <translation>ここに注記…</translation>
+    </message>
+    <message>
+        <source>Sheet and title block…</source>
+        <translation>用紙と表題欄…</translation>
+    </message>
+    <message>
+        <source>Both ends of a dimension have to be in the same view</source>
+        <translation>寸法の両端は同じビューにある必要があります</translation>
+    </message>
+    <message>
+        <source>Click where the dimension should go.</source>
+        <translation>寸法を置く位置をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>That curve isn&apos;t a circle facing this view — pick its centre or edges instead</source>
+        <translation>その曲線はこのビューに正対する円ではありません — 代わりに中心またはエッジを選んでください</translation>
+    </message>
+    <message>
+        <source>Click where the length should go — or click another edge (distance between them) or a point.</source>
+        <translation>長さを置く位置をクリックしてください — または別のエッジ (その間の距離) か点をクリックします。</translation>
+    </message>
+    <message>
+        <source>Those edges aren&apos;t parallel — pick parallel edges (angles aren&apos;t supported yet)</source>
+        <translation>それらのエッジは平行ではありません — 平行なエッジを選んでください (角度はまだサポートされていません)</translation>
+    </message>
+    <message>
+        <source>Now click a second point or an edge.</source>
+        <translation>次に 2 つ目の点またはエッジをクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Dimension added. Click the next edge or point — Esc to stop.</source>
+        <translation>寸法を追加しました。次のエッジまたは点をクリックします — Esc で終了します。</translation>
+    </message>
+    <message>
+        <source>Every part seen in that view already has a balloon there.</source>
+        <translation>そのビューに見えるすべてのパーツには、すでにバルーンがあります。</translation>
+    </message>
+    <message>
+        <source>Click on a part inside a view.</source>
+        <translation>ビュー内のパーツをクリックしてください。</translation>
+    </message>
+    <message>
+        <source>This drawing&apos;s model has no parts list (draw an assembly or all the parts of a studio).</source>
+        <translation>この図面のモデルには部品一覧がありません (アセンブリ、またはスタジオのすべてのパーツを図面にしてください)。</translation>
+    </message>
+    <message>
+        <source>Item {item}: {name} — click where the balloon goes.</source>
+        <translation>番号 {item}: {name} — バルーンを置く位置をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Balloon: click another part, or Esc to stop.</source>
+        <translation>バルーン: 別のパーツをクリックするか、Esc で終了します。</translation>
+    </message>
+    <message>
+        <source>Click in or just beside a view (not an isometric one).</source>
+        <translation>ビューの中か、そのすぐ横をクリックしてください (等角投影図以外)。</translation>
+    </message>
+    <message>
+        <source>Click the other end of the cutting line.</source>
+        <translation>切断線のもう一方の端をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Click to set the size of the circle.</source>
+        <translation>クリックして円の大きさを決めてください。</translation>
+    </message>
+    <message>
+        <source>Click where the view goes.</source>
+        <translation>ビューを置く位置をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>DXF (AutoCAD)…</source>
+        <translation>DXF (AutoCAD)…</translation>
+    </message>
+    <message>
+        <source>PDF…</source>
+        <translation>PDF…</translation>
+    </message>
+    <message>
+        <source>Exported {path}</source>
+        <translation>{path} をエクスポートしました</translation>
+    </message>
+    <message>
+        <source>Export failed:
+{error}</source>
+        <translation>エクスポートに失敗しました:
+{error}</translation>
+    </message>
+    <message>
+        <source>Export DXF</source>
+        <translation>DXF をエクスポート</translation>
+    </message>
+    <message>
+        <source>How should the drawing be sized in the DXF?</source>
+        <translation>DXF での図面のサイズをどうしますか？</translation>
+    </message>
+    <message>
+        <source>Views at true size (1:1) — everything scaled by {factor}×</source>
+        <translation>ビューを実寸 (1:1) で — すべてを {factor}× に拡大縮小</translation>
+    </message>
+    <message>
+        <source>Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.
+Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
+        <translation>AutoCAD で形状を扱うのに最適です: 50 mm のエッジは 50 mm と測定されます。
+オフにすると、印刷どおりの用紙 (用紙上のミリメートル) になります。</translation>
+    </message>
+    <message>
+        <source>AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial text, and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in AutoCAD / AutoCAD LT, DraftSight, LibreCAD and laser-cutter software.</source>
+        <translation>AutoCAD 2010 DXF: 本物の AutoCAD 寸法 (グリップ編集やスタイル変更が可能)、Arial の文字、画層 VISIBLE、HIDDEN (破線)、CENTER、DIM、NOTE、BORDER、TITLE… AutoCAD / AutoCAD LT、DraftSight、LibreCAD、レーザー加工機のソフトウェアで開けます。</translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -2886,8 +3290,98 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation>自動 (直径から)</translation>
     </message>
     <message>
+        <source>Set a quantity for at least one part</source>
+        <translation>少なくとも 1 つのパーツに数量を設定してください</translation>
+    </message>
+    <message>
+        <source>Sheet {n}</source>
+        <translation>板 {n}</translation>
+    </message>
+    <message>
+        <source>Nest for cutting</source>
+        <translation>切断用ネスティング</translation>
+    </message>
+    <message>
+        <source>Thickness:</source>
+        <translation>板厚:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Sheet:</source>
+        <translation>板:</translation>
+    </message>
+    <message>
+        <source>Gap between parts:</source>
+        <translation>パーツ間のすき間:</translation>
+    </message>
+    <message>
+        <source>Margin from edge:</source>
+        <translation>端からの余白:</translation>
+    </message>
+    <message>
+        <source>Grows each outline by half this (holes shrink), so the cut lands on the line. Leave at 0 if your cutting software already compensates.</source>
+        <translation>各輪郭をこの値の半分だけ大きくし (穴は小さくなります)、切断が線上に来るようにします。切断ソフトウェアがすでに補正する場合は 0 のままにしてください。</translation>
+    </message>
+    <message>
+        <source>Kerf compensation:</source>
+        <translation>カーフ補正:</translation>
+    </message>
+    <message>
+        <source>Allow turning parts 90°</source>
+        <translation>パーツの 90° 回転を許可</translation>
+    </message>
+    <message>
+        <source>For the weights: the parts&apos; own material (right-click ▸ Material…) when the parts of this thickness are all of one</source>
+        <translation>重量の計算用: この板厚のパーツがすべて同じ材料なら、パーツ自体の材料 (右クリック ▸ 材料…)</translation>
+    </message>
+    <message>
+        <source>Material:</source>
+        <translation>材料:</translation>
+    </message>
+    <message>
+        <source>Sheet price:</source>
+        <translation>板の価格:</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t unfold: {parts}</source>
+        <translation>展開できませんでした: {parts}</translation>
+    </message>
+    <message>
+        <source>Export DXF…</source>
+        <translation>DXF をエクスポート…</translation>
+    </message>
+    <message>
+        <source>{parts} part(s) on {sheets} sheet(s)</source>
+        <translation>{parts} 個のパーツを {sheets} 枚の板に配置</translation>
+    </message>
+    <message>
+        <source>of {w} × {h} × {t} mm · material used {use}% · parts {part_kg} kg · sheets {sheet_kg} kg</source>
+        <translation>(板 {w} × {h} × {t} mm) · 材料使用率 {use}% · パーツ {part_kg} kg · 板 {sheet_kg} kg</translation>
+    </message>
+    <message>
+        <source>sheet cost {cost}</source>
+        <translation>板のコスト {cost}</translation>
+    </message>
+    <message>
+        <source>The last sheet is used up to {x} mm along and {y} mm up (offcut about {w} × {h} mm).</source>
+        <translation>最後の板は長さ方向 {x} mm、高さ方向 {y} mm まで使用されています (端材は約 {w} × {h} mm)。</translation>
+    </message>
+    <message>
+        <source>Export nested sheets</source>
+        <translation>ネスティングした板をエクスポート</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t export:
+{error}</source>
+        <translation>エクスポートできませんでした:
+{error}</translation>
+    </message>
+    <message>
+        <source>Exported {parts} parts on {sheets} sheet(s): {file}</source>
+        <translation>{parts} 個のパーツを {sheets} 枚の板でエクスポートしました: {file}</translation>
     </message>
     <message>
         <source>Major diameter</source>
@@ -4616,6 +5110,38 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
         <translation>等角投影</translation>
     </message>
     <message>
+        <source>Title</source>
+        <translation>表題</translation>
+    </message>
+    <message>
+        <source>Drawing number</source>
+        <translation>図面番号</translation>
+    </message>
+    <message>
+        <source>Revision</source>
+        <translation>改訂</translation>
+    </message>
+    <message>
+        <source>Drawn by</source>
+        <translation>作成者</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>会社名</translation>
+    </message>
+    <message>
+        <source>General tolerances</source>
+        <translation>普通公差</translation>
+    </message>
+    <message>
+        <source>Sheet</source>
+        <translation>用紙</translation>
+    </message>
+    <message>
         <source>Dimetric</source>
         <translation>二等角投影</translation>
     </message>
@@ -4844,6 +5370,22 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
         <translation>前のビュー</translation>
     </message>
     <message>
+        <source>All parts</source>
+        <translation>すべてのパーツ</translation>
+    </message>
+    <message>
+        <source>{part} — flat pattern</source>
+        <translation>{part} — 展開図</translation>
+    </message>
+    <message>
+        <source>Whole assembly</source>
+        <translation>アセンブリ全体</translation>
+    </message>
+    <message>
+        <source>Make (or open) a part or an assembly first — a drawing shows one of your open Part Studios or Assemblies.</source>
+        <translation>先にパーツまたはアセンブリを作成してください (または開いてください) — 図面には開いているパーツスタジオまたはアセンブリの 1 つが表示されます。</translation>
+    </message>
+    <message>
         <source>Zoom to fit</source>
         <translation>全体表示</translation>
     </message>
@@ -5068,8 +5610,544 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
         <translation>分離表示</translation>
     </message>
     <message>
+        <source>Instances</source>
+        <translation>インスタンス</translation>
+    </message>
+    <message>
+        <source>Mates</source>
+        <translation>合致</translation>
+    </message>
+    <message>
+        <source>Fixed — it won&apos;t move (right-click → Unfix to let it move)</source>
+        <translation>固定 — 動きません (右クリック → 固定解除で動かせます)</translation>
+    </message>
+    <message>
+        <source>Part of the sub-assembly “{name}” — it moves as one; edit it in its own tab ({tab})</source>
+        <translation>サブアセンブリ「{name}」のパーツ — 一体で動きます。編集はそのタブ ({tab}) で行います</translation>
+    </message>
+    <message>
+        <source>From {file}</source>
+        <translation>{file} から</translation>
+    </message>
+    <message>
+        <source>From Part Studio “{name}”</source>
+        <translation>パーツスタジオ「{name}」から</translation>
+    </message>
+    <message>
+        <source>ratio {ratio}</source>
+        <translation>比 {ratio}</translation>
+    </message>
+    <message>
+        <source>pinion radius {radius} mm</source>
+        <translation>ピニオン半径 {radius} mm</translation>
+    </message>
+    <message>
+        <source>pitch {pitch} mm</source>
+        <translation>ピッチ {pitch} mm</translation>
+    </message>
+    <message>
+        <source>{n} copies of {parts}</source>
+        <translation>{parts} のコピー {n} 個</translation>
+    </message>
+    <message>
+        <source>Double-click to change the count or spacing</source>
+        <translation>ダブルクリックで個数または間隔を変更</translation>
+    </message>
+    <message>
+        <source>Instances ({n})</source>
+        <translation>インスタンス ({n})</translation>
+    </message>
+    <message>
+        <source>Mates ({n})</source>
+        <translation>合致 ({n})</translation>
+    </message>
+    <message>
+        <source>Insert parts from your Part Studios (or a STEP file) with the Insert button.</source>
+        <translation>挿入ボタンで、パーツスタジオ (または STEP ファイル) からパーツを挿入します。</translation>
+    </message>
+    <message>
+        <source>{free} free instance(s) · {dof} degree(s) of freedom left</source>
+        <translation>自由なインスタンス {free} 個 · 残りの自由度 {dof}</translation>
+    </message>
+    <message>
+        <source>{n} mate(s) failing</source>
+        <translation>{n} 個の合致が失敗しています</translation>
+    </message>
+    <message>
+        <source>Drag parts to move them through their mates.</source>
+        <translation>パーツをドラッグすると、合致に沿って動きます。</translation>
+    </message>
+    <message>
+        <source>Insert parts</source>
+        <translation>パーツを挿入</translation>
+    </message>
+    <message>
+        <source>Close (Esc)</source>
+        <translation>閉じる (Esc)</translation>
+    </message>
+    <message>
+        <source>Double-click a part to insert it. Pick a Part Studio to insert all its parts as they sit there. Inserted parts stay linked: edit them in their tab and the assembly updates.</source>
+        <translation>パーツをダブルクリックすると挿入します。パーツスタジオを選ぶと、そのすべてのパーツを今の配置のまま挿入します。挿入したパーツはリンクされたままです: そのタブで編集するとアセンブリも更新されます。</translation>
+    </message>
+    <message>
+        <source>Insert</source>
+        <translation>挿入</translation>
+    </message>
+    <message>
+        <source>From file…</source>
+        <translation>ファイルから…</translation>
+    </message>
+    <message>
+        <source>A FreeShape document (.fshape) or a STEP file</source>
+        <translation>FreeShape ドキュメント (.fshape) または STEP ファイル</translation>
+    </message>
+    <message>
+        <source>Standard parts</source>
+        <translation>標準部品</translation>
+    </message>
+    <message>
+        <source>Library…</source>
+        <translation>ライブラリ…</translation>
+    </message>
+    <message>
+        <source>The standard parts library: change the size tables, add families of your own, import and export them</source>
+        <translation>標準部品ライブラリ: サイズ表の変更、独自のファミリの追加、インポートとエクスポート</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>タイプ:</translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation>サイズ:</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>長さ:</translation>
+    </message>
+    <message>
+        <source>Insert standard part</source>
+        <translation>標準部品を挿入</translation>
+    </message>
+    <message>
+        <source>Your standard parts library isn&apos;t used: {error}</source>
+        <translation>標準部品ライブラリは使用されていません: {error}</translation>
+    </message>
+    <message>
+        <source>Inserted {n} × {part}</source>
+        <translation>{part} × {n} を挿入しました</translation>
+    </message>
+    <message>
+        <source>(no parts yet)</source>
+        <translation>(パーツはまだありません)</translation>
+    </message>
+    <message>
+        <source>{name}  (as a sub-assembly)</source>
+        <translation>{name}  (サブアセンブリとして)</translation>
+    </message>
+    <message>
+        <source>Insert this assembly as one rigid group. Mate to any of its parts; edits made to it in its own tab show up here.</source>
+        <translation>このアセンブリを 1 つの剛体グループとして挿入します。そのどのパーツにも合致を付けられます。元のタブで加えた編集はここにも反映されます。</translation>
+    </message>
+    <message>
+        <source>No Part Studios open — use “From file…”</source>
+        <translation>開いているパーツスタジオがありません — 「ファイルから…」を使ってください</translation>
+    </message>
+    <message>
+        <source>Inserted {what}</source>
+        <translation>{what} を挿入しました</translation>
+    </message>
+    <message>
+        <source>Insert from file</source>
+        <translation>ファイルから挿入</translation>
+    </message>
+    <message>
+        <source>Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp)</source>
+        <translation>パーツとアセンブリ (*.fshape *.fcad *.fasm *.step *.stp)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the assembly:
+{error}</source>
+        <translation>アセンブリを開けませんでした:
+{error}</translation>
+    </message>
+    <message>
+        <source>Inserted {name} as a sub-assembly</source>
+        <translation>{name} をサブアセンブリとして挿入しました</translation>
+    </message>
+    <message>
+        <source>Inserted {n} part(s) from {file}</source>
+        <translation>{file} から {n} 個のパーツを挿入しました</translation>
+    </message>
+    <message>
+        <source>Inserted the parts of {name}</source>
+        <translation>{name} のパーツを挿入しました</translation>
+    </message>
+    <message>
+        <source>Exploded view</source>
+        <translation>分解図</translation>
+    </message>
+    <message>
+        <source>Parts are only moved apart for showing (and drawings); their real positions and mates don&apos;t change.</source>
+        <translation>パーツは表示 (と図面) のために離されるだけです。実際の位置と合致は変わりません。</translation>
+    </message>
+    <message>
+        <source>Auto explode</source>
+        <translation>自動分解</translation>
+    </message>
+    <message>
+        <source>Move every part out from the fixed one along its nearest main axis</source>
+        <translation>固定パーツから、各パーツを最も近い主軸に沿って外側へ移動します</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Add a step&lt;/b&gt; — select parts, then:</source>
+        <translation>&lt;b&gt;ステップを追加&lt;/b&gt; — パーツを選択してから:</translation>
+    </message>
+    <message>
+        <source>Remove step</source>
+        <translation>ステップを削除</translation>
+    </message>
+    <message>
+        <source>Clear all</source>
+        <translation>すべてクリア</translation>
+    </message>
+    <message>
+        <source>Assembled ↔ exploded</source>
+        <translation>組立 ↔ 分解</translation>
+    </message>
+    <message>
+        <source>Drawing of this exploded view…</source>
+        <translation>この分解図の図面…</translation>
+    </message>
+    <message>
+        <source>along {direction}</source>
+        <translation>方向 {direction}</translation>
+    </message>
+    <message>
+        <source>{n} part(s) moved apart — adjust or add steps below</source>
+        <translation>{n} 個のパーツを離しました — 下で調整するか、ステップを追加してください</translation>
+    </message>
+    <message>
+        <source>Moved {n} part(s)</source>
+        <translation>{n} 個のパーツを移動しました</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <source>First mate connector</source>
+        <translation>1 つ目の合致コネクタ</translation>
+    </message>
+    <message>
+        <source>Second mate connector</source>
+        <translation>2 つ目の合致コネクタ</translation>
+    </message>
+    <message>
+        <source>Click a flat face, a round face (picks the end nearest the click), a circular edge or a straight edge on each part.</source>
+        <translation>各パーツで、平らな面、丸い面 (クリックに近い方の端を選びます)、円形エッジ、または直線エッジをクリックします。</translation>
+    </message>
+    <message>
+        <source>Flip the primary (Z) axis — e.g. put a pin in the other way round</source>
+        <translation>主軸 (Z) を反転 — 例: ピンを逆向きに差す</translation>
+    </message>
+    <message>
+        <source>Turn the second part 90° about the Z axis</source>
+        <translation>2 つ目のパーツを Z 軸の周りに 90° 回転</translation>
+    </message>
+    <message>
+        <source>Click to select</source>
+        <translation>クリックして選択</translation>
+    </message>
+    <message>
+        <source>Can&apos;t use that: {error}</source>
+        <translation>使用できません: {error}</translation>
+    </message>
+    <message>
+        <source>Pick the second connector on a different part.</source>
+        <translation>2 つ目のコネクタは別のパーツで選んでください。</translation>
+    </message>
+    <message>
+        <source>Pick a mate connector on each of the two parts first.</source>
+        <translation>先に 2 つのパーツそれぞれで合致コネクタを選んでください。</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>移動</translation>
+    </message>
+    <message>
+        <source>about {axis}</source>
+        <translation>{axis} 軸周り</translation>
+    </message>
+    <message>
+        <source>Rotation is about the part&apos;s centre. Mated parts follow their mates afterwards.</source>
+        <translation>回転はパーツの中心の周りです。合致したパーツはその後、合致に従って動きます。</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>番号</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>取り込み元</translation>
+    </message>
+    <message>
+        <source>Volume (mm³)</source>
+        <translation>体積 (mm³)</translation>
+    </message>
+    <message>
+        <source>Mass (g)</source>
+        <translation>質量 (g)</translation>
+    </message>
+    <message>
+        <source>Total mass (g)</source>
+        <translation>総質量 (g)</translation>
+    </message>
+    <message>
+        <source>Bill of materials — {name}</source>
+        <translation>部品表 — {name}</translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · total mass {mass} — without {parts}, which have no material</source>
+        <translation>{n} 種類のパーツ、合計 {total} 個 · 総質量 {mass} — 材料のない {parts} を除く</translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · total mass {mass}</source>
+        <translation>{n} 種類のパーツ、合計 {total} 個 · 総質量 {mass}</translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total · no material given yet (right-click a part in its Part Studio ▸ Material…)</source>
+        <translation>{n} 種類のパーツ、合計 {total} 個 · 材料はまだ指定されていません (パーツスタジオでパーツを右クリック ▸ 材料…)</translation>
+    </message>
+    <message>
+        <source>{n} different part(s), {total} in total</source>
+        <translation>{n} 種類のパーツ、合計 {total} 個</translation>
+    </message>
+    <message>
+        <source>Export bill of materials</source>
+        <translation>部品表をエクスポート</translation>
+    </message>
+    <message>
+        <source>Inserted {n} instance(s)</source>
+        <translation>{n} 個のインスタンスを挿入しました</translation>
+    </message>
+    <message>
+        <source>That assembly isn&apos;t open and its file wasn&apos;t found.</source>
+        <translation>そのアセンブリは開かれておらず、ファイルも見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Inserted {n} standard part(s)</source>
+        <translation>{n} 個の標準部品を挿入しました</translation>
+    </message>
+    <message>
+        <source>Inserting {file}</source>
+        <translation>{file} を挿入中</translation>
+    </message>
+    <message>
+        <source>Building the parts…</source>
+        <translation>パーツを構築中…</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read {file}:
+{error}</source>
+        <translation>{file} を読み込めませんでした:
+{error}</translation>
+    </message>
+    <message>
+        <source>Insert at least two parts before adding a mate</source>
+        <translation>合致を追加する前に、パーツを 2 つ以上挿入してください</translation>
+    </message>
+    <message>
+        <source>Edit relation</source>
+        <translation>関係を編集</translation>
+    </message>
+    <message>
+        <source>Relation</source>
+        <translation>関係</translation>
+    </message>
+    <message>
+        <source>Driving mate:</source>
+        <translation>駆動側の合致:</translation>
+    </message>
+    <message>
+        <source>Driven mate:</source>
+        <translation>従動側の合致:</translation>
+    </message>
+    <message>
+        <source>Teeth (driving):</source>
+        <translation>歯数 (駆動側):</translation>
+    </message>
+    <message>
+        <source>Teeth (driven):</source>
+        <translation>歯数 (従動側):</translation>
+    </message>
+    <message>
+        <source>Pinion radius:</source>
+        <translation>ピニオン半径:</translation>
+    </message>
+    <message>
+        <source>Pitch (per turn):</source>
+        <translation>ピッチ (1 回転あたり):</translation>
+    </message>
+    <message>
+        <source>Same direction (inside gear)</source>
+        <translation>同じ方向 (内歯車)</translation>
+    </message>
+    <message>
+        <source>{relation}. The parts keep the position they have now as the start.</source>
+        <translation>{relation}。パーツは現在の位置を開始位置として保ちます。</translation>
+    </message>
+    <message>
+        <source>Make the mates first: revolute mates for gears, a revolute and a slider for rack and pinion, a cylindrical mate for a screw.</source>
+        <translation>先に合致を作成してください: 歯車には回転合致、ラックとピニオンには回転合致とスライダー合致、ねじには円筒合致を使います。</translation>
+    </message>
+    <message>
+        <source>Select the parts to pattern first (in the list or the view).</source>
+        <translation>先にパターン化するパーツを選択してください (リストまたはビューで)。</translation>
+    </message>
+    <message>
+        <source>Axis of {mate}</source>
+        <translation>{mate} の軸</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>方向:</translation>
+    </message>
+    <message>
+        <source>Round:</source>
+        <translation>回転軸:</translation>
+    </message>
+    <message>
+        <source>Count (with the original):</source>
+        <translation>個数 (元を含む):</translation>
+    </message>
+    <message>
+        <source>Spacing:</source>
+        <translation>間隔:</translation>
+    </message>
+    <message>
+        <source>Angle (360 = all the way round):</source>
+        <translation>角度 (360 = 一周):</translation>
+    </message>
+    <message>
+        <source>{name} added</source>
+        <translation>{name} を追加しました</translation>
+    </message>
+    <message>
+        <source>{name} updated</source>
+        <translation>{name} を更新しました</translation>
+    </message>
+    <message>
+        <source>Select a part (in the list or the graphics area) to move it</source>
+        <translation>移動するパーツを選択してください (リストまたはグラフィック領域で)</translation>
+    </message>
+    <message>
+        <source>This part is fixed — right-click it and choose Unfix to move it</source>
+        <translation>このパーツは固定されています — 移動するには右クリックして「固定解除」を選んでください</translation>
+    </message>
+    <message>
+        <source>This part is fixed — right-click it and choose Unfix to drag it</source>
+        <translation>このパーツは固定されています — ドラッグするには右クリックして「固定解除」を選んでください</translation>
+    </message>
+    <message>
+        <source>Unfix</source>
+        <translation>固定解除</translation>
+    </message>
+    <message>
+        <source>Use the part&apos;s colour</source>
+        <translation>パーツの色を使用</translation>
+    </message>
+    <message>
+        <source>Move / rotate…</source>
+        <translation>移動 / 回転…</translation>
+    </message>
+    <message>
+        <source>Open Part Studio</source>
+        <translation>パーツスタジオを開く</translation>
+    </message>
+    <message>
         <source>Mass properties</source>
         <translation>質量特性</translation>
+    </message>
+    <message>
+        <source>Degrees of freedom: {dof} (fixed)</source>
+        <translation>自由度: {dof} (固定)</translation>
+    </message>
+    <message>
+        <source>Degrees of freedom: {dof}</source>
+        <translation>自由度: {dof}</translation>
+    </message>
+    <message>
+        <source>Gear / rack / screw relation…</source>
+        <translation>歯車 / ラック / ねじの関係…</translation>
+    </message>
+    <message>
+        <source>Insert parts…</source>
+        <translation>パーツを挿入…</translation>
+    </message>
+    <message>
+        <source>Show all</source>
+        <translation>すべて表示</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>名前を変更</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前:</translation>
+    </message>
+    <message>
+        <source>Instance colour</source>
+        <translation>インスタンスの色</translation>
+    </message>
+    <message>
+        <source>Delete {names}?</source>
+        <translation>{names} を削除しますか？</translation>
+    </message>
+    <message>
+        <source>{n} mate(s) on them will be deleted too.</source>
+        <translation>それらに付いている {n} 個の合致も削除されます。</translation>
+    </message>
+    <message>
+        <source>This part came from a STEP file — there&apos;s no Part Studio to open</source>
+        <translation>このパーツは STEP ファイルから取り込んだものです — 開くパーツスタジオはありません</translation>
+    </message>
+    <message>
+        <source>The Part Studio for this part isn&apos;t open and its file can&apos;t be found.</source>
+        <translation>このパーツのパーツスタジオは開かれておらず、ファイルも見つかりません。</translation>
+    </message>
+    <message>
+        <source>Checking for interference…</source>
+        <translation>干渉をチェック中…</translation>
+    </message>
+    <message>
+        <source>Interference</source>
+        <translation>干渉</translation>
+    </message>
+    <message>
+        <source>No interference — no parts overlap.</source>
+        <translation>干渉はありません — 重なっているパーツはありません。</translation>
+    </message>
+    <message>
+        <source>{n} interference(s) found — shown in red. Click the button again to clear.</source>
+        <translation>{n} 個の干渉が見つかりました — 赤で表示しています。もう一度ボタンをクリックするとクリアします。</translation>
+    </message>
+    <message>
+        <source>{n} pair(s) of parts overlap (shown in red):</source>
+        <translation>{n} 組のパーツが重なっています (赤で表示):</translation>
+    </message>
+    <message>
+        <source>Insert some parts first.</source>
+        <translation>先にパーツを挿入してください。</translation>
     </message>
     <message>
         <source>Shape info…</source>
@@ -5284,8 +6362,372 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
         <translation>この測定値から変数を作成します — 選択したものを測定するフィーチャーで、モデルが変わると更新されます</translation>
     </message>
     <message>
+        <source>Part&apos;s material</source>
+        <translation>パーツの材料</translation>
+    </message>
+    <message>
+        <source>Coarse</source>
+        <comment>a mesh</comment>
+        <translation>粗い</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <comment>a mesh</comment>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <source>Fine</source>
+        <comment>a mesh</comment>
+        <translation>細かい</translation>
+    </message>
+    <message>
+        <source>Still air</source>
+        <translation>静止空気</translation>
+    </message>
+    <message>
+        <source>Slow fan</source>
+        <translation>弱いファン</translation>
+    </message>
+    <message>
+        <source>Strong fan</source>
+        <translation>強いファン</translation>
+    </message>
+    <message>
+        <source>Water</source>
+        <translation>水</translation>
+    </message>
+    <message>
+        <source>Anodised or painted</source>
+        <translation>アルマイトまたは塗装</translation>
+    </message>
+    <message>
+        <source>Bare metal</source>
+        <translation>金属素地</translation>
+    </message>
+    <message>
+        <source>Polished metal</source>
+        <translation>研磨した金属</translation>
+    </message>
+    <message>
+        <source>Plastic</source>
+        <comment>a surface finish</comment>
+        <translation>プラスチック</translation>
+    </message>
+    <message>
+        <source>No radiation</source>
+        <translation>放射なし</translation>
+    </message>
+    <message>
+        <source>Down (−Z)</source>
+        <translation>下 (−Z)</translation>
+    </message>
+    <message>
+        <source>Up (+Z)</source>
+        <translation>上 (+Z)</translation>
+    </message>
+    <message>
+        <source>Into the faces</source>
+        <translation>面に向かって</translation>
+    </message>
+    <message>
+        <source>The simulation stopped without a result</source>
+        <translation>シミュレーションは結果なしで停止しました</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t read the results: {error}</source>
+        <translation>結果を読み込めませんでした: {error}</translation>
+    </message>
+    <message>
+        <source>Simulation</source>
+        <translation>シミュレーション</translation>
+    </message>
+    <message>
+        <source>Close (the setup is kept with the document)</source>
+        <translation>閉じる (設定はドキュメントに保存されます)</translation>
+    </message>
+    <message>
+        <source>Stress</source>
+        <translation>応力</translation>
+    </message>
+    <message>
+        <source>Stress and deflection under forces and pressures</source>
+        <translation>力と圧力による応力とたわみ</translation>
+    </message>
+    <message>
+        <source>Heat</source>
+        <translation>熱</translation>
+    </message>
+    <message>
+        <source>Temperatures with heat going in and the part cooled (a heatsink)</source>
+        <translation>熱が入り、パーツが冷却されるときの温度 (ヒートシンク)</translation>
+    </message>
+    <message>
+        <source>The part&apos;s material: its stiffness and yield strength (stress), its conductivity (heat). The part&apos;s own is the one given it with right-click ▸ Material…</source>
+        <translation>パーツの材料: 剛性と降伏強さ (応力)、熱伝導率 (熱)。パーツ自体の材料は、右クリック ▸ 材料… で指定したものです</translation>
+    </message>
+    <message>
+        <source>Fixed faces — held in place</source>
+        <translation>固定面 — その場に保持</translation>
+    </message>
+    <message>
+        <source>Force on faces</source>
+        <translation>面にかかる力</translation>
+    </message>
+    <message>
+        <source>newtons</source>
+        <translation>ニュートン</translation>
+    </message>
+    <message>
+        <source>The total force, newtons, shared over the faces</source>
+        <translation>面全体に分配される合計の力 (ニュートン)</translation>
+    </message>
+    <message>
+        <source>Which way the force pushes (Into the faces: square to each face)</source>
+        <translation>力が押す方向 (面に向かって: 各面に垂直)</translation>
+    </message>
+    <message>
+        <source>Pressure on faces</source>
+        <translation>面にかかる圧力</translation>
+    </message>
+    <message>
+        <source>Pressure pushing into the faces, MPa (1 MPa = 1 N/mm² = 10 bar)</source>
+        <translation>面を押す圧力、MPa (1 MPa = 1 N/mm² = 10 bar)</translation>
+    </message>
+    <message>
+        <source>Pressure</source>
+        <translation>圧力</translation>
+    </message>
+    <message>
+        <source>Heat in — faces the heat enters</source>
+        <translation>入熱 — 熱が入る面</translation>
+    </message>
+    <message>
+        <source>watts</source>
+        <translation>ワット</translation>
+    </message>
+    <message>
+        <source>The heat going in, watts, shared over the faces (a chip&apos;s power, say)</source>
+        <translation>入る熱量 (ワット)、面全体に分配 (チップの消費電力など)</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>電力</translation>
+    </message>
+    <message>
+        <source>Held at a temperature (a cold plate)</source>
+        <translation>一定温度に保持 (コールドプレート)</translation>
+    </message>
+    <message>
+        <source>At</source>
+        <comment>held at a temperature</comment>
+        <translation>温度</translation>
+    </message>
+    <message>
+        <source>Insulated faces — no heat crosses them</source>
+        <translation>断熱面 — 熱が通りません</translation>
+    </message>
+    <message>
+        <source>How the other faces are cooled: it sets the convection coefficient beside it</source>
+        <translation>他の面の冷却方法: 隣の対流熱伝達係数を設定します</translation>
+    </message>
+    <message>
+        <source>Convection coefficient, W/(m²·K): about 5–10 in still air, 20–100 with a fan, hundreds or more in water</source>
+        <translation>対流熱伝達係数、W/(m²·K): 静止空気で約 5–10、ファンありで 20–100、水中では数百以上</translation>
+    </message>
+    <message>
+        <source>Cooling</source>
+        <translation>冷却</translation>
+    </message>
+    <message>
+        <source>How well the surface radiates heat: anodised or painted well, bare shiny metal hardly at all</source>
+        <translation>表面の熱放射のしやすさ: アルマイトや塗装は放射しやすく、光沢のある金属素地はほとんど放射しません</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <comment>a surface finish</comment>
+        <translation>表面仕上げ</translation>
+    </message>
+    <message>
+        <source>The air and surroundings, °C</source>
+        <translation>空気と周囲の温度、°C</translation>
+    </message>
+    <message>
+        <source>Air</source>
+        <translation>空気</translation>
+    </message>
+    <message>
+        <source>Finer is more accurate (especially round small fillets and holes) and slower</source>
+        <translation>細かいほど正確になります (特に小さなフィレットや穴の周り) が、遅くなります</translation>
+    </message>
+    <message>
+        <source>Mesh</source>
+        <translation>メッシュ</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>実行</translation>
+    </message>
+    <message>
+        <source>Stress (von Mises)</source>
+        <translation>応力 (ミーゼス)</translation>
+    </message>
+    <message>
+        <source>Deflection</source>
+        <translation>たわみ</translation>
+    </message>
+    <message>
+        <source>Exaggerate the deformation</source>
+        <translation>変形を誇張</translation>
+    </message>
+    <message>
+        <source>Ready to run</source>
+        <translation>実行できます</translation>
+    </message>
+    <message>
+        <source>Pick the faces held fixed (where the part is bolted, glued or clamped)</source>
+        <translation>固定する面を選んでください (パーツをボルト留め、接着、クランプする場所)</translation>
+    </message>
+    <message>
+        <source>The force isn&apos;t a number</source>
+        <translation>力が数値ではありません</translation>
+    </message>
+    <message>
+        <source>The pressure isn&apos;t a number</source>
+        <translation>圧力が数値ではありません</translation>
+    </message>
+    <message>
+        <source>Pick faces for a force (and type how many newtons) or for a pressure</source>
+        <translation>力をかける面 (と何ニュートンかを入力) または圧力をかける面を選んでください</translation>
+    </message>
+    <message>
+        <source>The power isn&apos;t a number</source>
+        <translation>電力が数値ではありません</translation>
+    </message>
+    <message>
+        <source>Type the temperature the faces are held at</source>
+        <translation>面を保持する温度を入力してください</translation>
+    </message>
+    <message>
+        <source>Pick the faces the heat goes into (and type how many watts), or faces held at a temperature</source>
+        <translation>熱が入る面 (と何ワットかを入力)、または一定温度に保持する面を選んでください</translation>
+    </message>
+    <message>
+        <source>The cooling coefficient isn&apos;t a number</source>
+        <translation>冷却係数が数値ではありません</translation>
+    </message>
+    <message>
+        <source>The air temperature isn&apos;t a number</source>
+        <translation>気温が数値ではありません</translation>
+    </message>
+    <message>
+        <source>A picked face can&apos;t be found on the model any more (red): take it out and pick again</source>
+        <translation>選択した面がモデル上に見つかりません (赤): 外してから選び直してください</translation>
+    </message>
+    <message>
+        <source>Simulation works on one part at a time: pick faces of the same part</source>
+        <translation>シミュレーションは一度に 1 つのパーツが対象です: 同じパーツの面を選んでください</translation>
+    </message>
+    <message>
+        <source>The picked part&apos;s own material ({default} if it has none)</source>
+        <translation>選択したパーツ自体の材料 (ない場合は {default})</translation>
+    </message>
+    <message>
+        <source>The part has no material (right-click it ▸ Material…): {default} is used</source>
+        <translation>パーツに材料がありません (右クリック ▸ 材料…): {default} を使用します</translation>
+    </message>
+    <message>
+        <source>The part&apos;s material {material} isn&apos;t in your material library: {default} is used</source>
+        <translation>パーツの材料 {material} は材料ライブラリにありません: {default} を使用します</translation>
+    </message>
+    <message>
+        <source>{material}, the part&apos;s material</source>
+        <translation>{material} (パーツの材料)</translation>
+    </message>
+    <message>
+        <source>Pick faces of a part</source>
+        <translation>パーツの面を選んでください</translation>
+    </message>
+    <message>
+        <source>A picked face isn&apos;t on the part any more — pick it again</source>
+        <translation>選択した面がパーツ上にありません — 選び直してください</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>キャンセルしました</translation>
+    </message>
+    <message>
         <source>Starting…</source>
         <translation>起動中…</translation>
+    </message>
+    <message>
+        <source>{nodes} nodes, {elements} elements</source>
+        <translation>節点 {nodes} 個、要素 {elements} 個</translation>
+    </message>
+    <message>
+        <source>Hottest {value}</source>
+        <translation>最高 {value}</translation>
+    </message>
+    <message>
+        <source>(air {temperature} °C)</source>
+        <translation>(気温 {temperature} °C)</translation>
+    </message>
+    <message>
+        <source>Heated faces {value} on average</source>
+        <translation>加熱面の平均 {value}</translation>
+    </message>
+    <message>
+        <source>Coolest {value}</source>
+        <translation>最低 {value}</translation>
+    </message>
+    <message>
+        <source>Thermal resistance {value}</source>
+        <translation>熱抵抗 {value}</translation>
+    </message>
+    <message>
+        <source>(to the air)</source>
+        <translation>(空気まで)</translation>
+    </message>
+    <message>
+        <source>Heat given off {value}</source>
+        <translation>放熱量 {value}</translation>
+    </message>
+    <message>
+        <source>Exaggerate the deformation (×{scale})</source>
+        <translation>変形を誇張 (×{scale})</translation>
+    </message>
+    <message>
+        <source>Max stress {value}</source>
+        <translation>最大応力 {value}</translation>
+    </message>
+    <message>
+        <source>(yield {strength})</source>
+        <translation>(降伏 {strength})</translation>
+    </message>
+    <message>
+        <source>(tensile {strength})</source>
+        <translation>(引張 {strength})</translation>
+    </message>
+    <message>
+        <source>Max deflection {value}</source>
+        <translation>最大たわみ {value}</translation>
+    </message>
+    <message>
+        <source>yields — too weak</source>
+        <translation>降伏 — 強度不足</translation>
+    </message>
+    <message>
+        <source>low</source>
+        <comment>a safety factor</comment>
+        <translation>低い</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <comment>a safety factor</comment>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Safety factor {value}</source>
+        <translation>安全率 {value}</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -6323,6 +7765,174 @@ Outline: the section as it is now.</source>
     <message>
         <source>Sketched outlines</source>
         <translation>スケッチした輪郭</translation>
+    </message>
+    <message>
+        <source>Gear</source>
+        <translation>歯車</translation>
+    </message>
+    <message>
+        <source>Two turning mates turn together, by the ratio of their teeth</source>
+        <translation>2 つの回転する合致が、歯数の比で一緒に回転します</translation>
+    </message>
+    <message>
+        <source>Rack and pinion</source>
+        <translation>ラックとピニオン</translation>
+    </message>
+    <message>
+        <source>A turning mate drives a sliding one: one turn moves 2π × the pinion radius</source>
+        <translation>回転する合致がスライドする合致を駆動します: 1 回転で 2π × ピニオン半径だけ動きます</translation>
+    </message>
+    <message>
+        <source>Screw</source>
+        <translation>ねじ</translation>
+    </message>
+    <message>
+        <source>A cylindrical mate moves along by the pitch for each turn</source>
+        <translation>円筒合致が 1 回転ごとにピッチ分だけ移動します</translation>
+    </message>
+    <message>
+        <source>flat face</source>
+        <translation>平らな面</translation>
+    </message>
+    <message>
+        <source>round face (middle)</source>
+        <translation>丸い面 (中央)</translation>
+    </message>
+    <message>
+        <source>round face (end)</source>
+        <translation>丸い面 (端)</translation>
+    </message>
+    <message>
+        <source>sphere centre</source>
+        <translation>球の中心</translation>
+    </message>
+    <message>
+        <source>torus axis</source>
+        <translation>トーラスの軸</translation>
+    </message>
+    <message>
+        <source>face</source>
+        <translation>面</translation>
+    </message>
+    <message>
+        <source>circular edge</source>
+        <translation>円形エッジ</translation>
+    </message>
+    <message>
+        <source>straight edge</source>
+        <translation>直線エッジ</translation>
+    </message>
+    <message>
+        <source>edge</source>
+        <translation>エッジ</translation>
+    </message>
+    <message>
+        <source>Mild steel</source>
+        <translation>軟鋼</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>銅</translation>
+    </message>
+    <message>
+        <source>Brass</source>
+        <translation>黄銅</translation>
+    </message>
+    <message>
+        <source>Zinc-coated steel</source>
+        <translation>亜鉛めっき鋼</translation>
+    </message>
+    <message>
+        <source>Unknown material {name}</source>
+        <translation>不明な材料 {name}</translation>
+    </message>
+    <message>
+        <source>density</source>
+        <translation>密度</translation>
+    </message>
+    <message>
+        <source>yield or tensile strength</source>
+        <translation>降伏強さまたは引張強さ</translation>
+    </message>
+    <message>
+        <source>thermal conductivity</source>
+        <translation>熱伝導率</translation>
+    </message>
+    <message>
+        <source>{name} can&apos;t be simulated: the material library gives it no {values}</source>
+        <translation>{name} はシミュレーションできません: 材料ライブラリに {values} がありません</translation>
+    </message>
+    <message>
+        <source>Face {i} isn&apos;t on this part</source>
+        <translation>面 {i} はこのパーツ上にありません</translation>
+    </message>
+    <message>
+        <source>Solving ({n} elements)</source>
+        <translation>求解中 ({n} 要素)</translation>
+    </message>
+    <message>
+        <source>Radiation: pass {n}</source>
+        <translation>熱放射: パス {n}</translation>
+    </message>
+    <message>
+        <source>The simulation failed: {error}</source>
+        <translation>シミュレーションに失敗しました: {error}</translation>
+    </message>
+    <message>
+        <source>Reading the part</source>
+        <translation>パーツを読み込み中</translation>
+    </message>
+    <message>
+        <source>Saving the results</source>
+        <translation>結果を保存中</translation>
+    </message>
+    <message>
+        <source>Simulation needs a solid part (this one has no volume)</source>
+        <translation>シミュレーションにはソリッドのパーツが必要です (このパーツには体積がありません)</translation>
+    </message>
+    <message>
+        <source>The part couldn&apos;t be meshed</source>
+        <translation>パーツをメッシュ化できませんでした</translation>
+    </message>
+    <message>
+        <source>Fix at least one face, or the part would fly away</source>
+        <translation>少なくとも 1 つの面を固定してください。そうしないとパーツが飛んでいってしまいます</translation>
+    </message>
+    <message>
+        <source>Add a force or a pressure</source>
+        <translation>力または圧力を追加してください</translation>
+    </message>
+    <message>
+        <source>Meshing</source>
+        <translation>メッシュ作成中</translation>
+    </message>
+    <message>
+        <source>A loaded face has no mesh on it</source>
+        <translation>荷重をかけた面にメッシュがありません</translation>
+    </message>
+    <message>
+        <source>A fixed face has no mesh on it</source>
+        <translation>固定面にメッシュがありません</translation>
+    </message>
+    <message>
+        <source>A separate piece of this part is pushed but not held: fix a face on it too</source>
+        <translation>このパーツの離れた部分が押されていますが保持されていません: その部分の面も固定してください</translation>
+    </message>
+    <message>
+        <source>The solver didn&apos;t settle on an answer — try a coarser mesh</source>
+        <translation>ソルバーが解に収束しませんでした — より粗いメッシュを試してください</translation>
+    </message>
+    <message>
+        <source>Put heat into a face (and say how many watts), or hold a face at a temperature</source>
+        <translation>面に熱を入れる (と何ワットかを指定する) か、面を一定温度に保持してください</translation>
+    </message>
+    <message>
+        <source>The heat has nowhere to go: leave some faces cooled by the air (not insulated), or hold one at a temperature</source>
+        <translation>熱の逃げ場がありません: いくつかの面を空気で冷却されるままにする (断熱しない) か、1 つの面を一定温度に保持してください</translation>
+    </message>
+    <message>
+        <source>The temperatures didn&apos;t settle — check the power and cooling are sensible</source>
+        <translation>温度が収束しませんでした — 電力と冷却が妥当か確認してください</translation>
     </message>
 </context>
 </TS>

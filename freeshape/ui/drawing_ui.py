@@ -17,9 +17,11 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
 from .. import drawing as DW
 from .. import kernel as K
 from ..drawing import DIRECTIONS, LAYER_STYLE, SCALES, SHEETS, TITLE_FIELDS, scale_label
+from ..i18n import tr
 from . import filedlg
 from .icons import icon
 
+APP_NAME = "FreeShape"
 ROLE_ID = Qt.UserRole + 1
 ACCENT = QColor(31, 111, 209)
 HOVER = QColor(240, 138, 36)
@@ -353,7 +355,7 @@ class DrawingCanvas(QWidget):
             p.setPen(QColor(217, 48, 37) if warn else QColor(90, 96, 106))
             p.drawText(QRectF(12, self.height() - 26, self.width() - 24, 18), Qt.AlignLeft | Qt.AlignVCenter,
                        ctl.hint)
-        top = "⚠ " + doc.error if doc.error else ("Working out the exact views…" if ctl.busy() else "")
+        top = "⚠ " + doc.error if doc.error else (tr("Working out the exact views…") if ctl.busy() else "")
         if top:
             f = QFont()
             f.setPixelSize(12)
@@ -446,7 +448,7 @@ class DrawingPanel(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        h = QLabel("Drawing")
+        h = QLabel(tr("Drawing"))
         h.setObjectName("sectionHeader")
         lay.addWidget(h)
         self.source = QLabel("")
@@ -478,22 +480,26 @@ class DrawingPanel(QWidget):
     def populate(self, doc, selection=()):
         self.tree.blockSignals(True)
         self.tree.clear()
-        self.source.setText("Shows: " + doc.source_label())
-        sheet = QTreeWidgetItem([f"Sheet  {doc.sheet.get('size')} · {scale_label(doc.sheet.get('scale', 1))}"
-                                 f" · {'first' if doc.sheet.get('projection') == 'first' else 'third'} angle"])
+        self.source.setText(tr("Shows: {what}").format(what=_source_label(doc)))
+        sheet_text = (tr("Sheet  {size} · {scale} · first angle") if doc.sheet.get("projection") == "first"
+                      else tr("Sheet  {size} · {scale} · third angle"))
+        sheet = QTreeWidgetItem([sheet_text.format(size=doc.sheet.get("size"),
+                                                   scale=scale_label(doc.sheet.get("scale", 1)))])
         sheet.setIcon(0, icon("sheet", 16))
         sheet.setData(0, ROLE_ID, "__sheet")
         self.tree.addTopLevelItem(sheet)
-        vh = QTreeWidgetItem([f"Views ({len(doc.views)})"])
+        vh = QTreeWidgetItem([tr("Views ({n})").format(n=len(doc.views))])
         vh.setFlags(Qt.ItemIsEnabled)
         self.tree.addTopLevelItem(vh)
         names = {k: n for n, (d, _u) in DIRECTIONS.items() for k in [tuple(np.round(DW._unit(d), 6))]}
         for v in doc.views:
             nm = names.get(tuple(np.round(DW._unit(v["d"]), 6)))
-            kind = {"base": "Base view", "projected": "Projected view", "iso": "Isometric view"}.get(v["type"], "View")
-            label = f"{kind}" + (f" — {nm}" if nm and nm != "Isometric" else "")
+            kind = {"base": tr("Base view"), "projected": tr("Projected view"),
+                    "iso": tr("Isometric view")}.get(v["type"]) or tr("View")
+            label = tr("{view} — {direction}").format(view=kind, direction=tr(nm)) \
+                if nm and nm != "Isometric" else kind
             if v.get("named"):
-                label = f"Named view — {v['named']}"
+                label = tr("Named view — {name}").format(name=v["named"])
             if v.get("scale"):
                 label += f"  ({scale_label(v['scale'])})"
             it = QTreeWidgetItem([label])
@@ -502,22 +508,22 @@ class DrawingPanel(QWidget):
             it.setData(0, ROLE_ID, v["id"])
             vh.addChild(it)
             it.setSelected(v["id"] in selection)
-        ah = QTreeWidgetItem([f"Dimensions & notes ({len(doc.annots)})"])
+        ah = QTreeWidgetItem([tr("Dimensions & notes ({n})").format(n=len(doc.annots))])
         ah.setFlags(Qt.ItemIsEnabled)
         self.tree.addTopLevelItem(ah)
         for a in doc.annots:
             if a["type"] == "note":
-                label = "Note: " + str(a.get("text", "")).split("\n")[0][:30]
+                label = tr("Note: {text}").format(text=str(a.get("text", "")).split("\n")[0][:30])
                 ic = "note"
             elif a["type"] == "bom":
-                label, ic = f"Parts list ({len(doc.bom)} rows)", "bom"
+                label, ic = tr("Parts list ({n} rows)").format(n=len(doc.bom)), "bom"
             elif a["type"] == "balloon":
-                label, ic = f"Balloon {a.get('item')}", "balloon"
+                label, ic = tr("Balloon {item}").format(item=a.get("item")), "balloon"
             else:
                 g = doc.dim_geometry(a)
                 label = doc.dim_text(a, g[2]) if g else "?"
                 if any(isinstance(a.get(k), dict) and a[k].get("lost") for k in ("a", "b", "b2")):
-                    label += "  (lost its edge)"
+                    label = tr("{dimension}  (lost its edge)").format(dimension=label)
                 ic = "dim"
             it = QTreeWidgetItem([label])
             it.setIcon(0, icon(ic, 16))
@@ -531,10 +537,25 @@ class DrawingPanel(QWidget):
             st.append("⚠ " + doc.error)
         if not doc.exact_ready() and any(not K.hlr_is_quick(doc.view_shape(v)) for v in doc.views):
             # (a simple part's views are exact as soon as they're drawn)
-            st.append("Working out the exact views in the background — round edges look a little faceted "
-                      "until then.")
-        self.status.setText("\n".join(st) or "Drag views to move them · right-click for options · "
-                                             "D dimension · N note · F fit")
+            st.append(tr("Working out the exact views in the background — round edges look a little faceted "
+                         "until then."))
+        self.status.setText("\n".join(st) or tr("Drag views to move them · right-click for options · "
+                                                "D dimension · N note · F fit"))
+
+
+def _source_label(doc):
+    """What the drawing shows, for the panel: "Part Studio 1 · Bracket", "Assembly “Frame”"…"""
+    s = doc.source or {}
+    if s.get("kind") == "assembly":
+        return tr("Assembly “{name}”").format(name=s.get("name", "?"))
+    if s.get("kind") == "studio":
+        studio = s.get("studio_name") or tr("Part Studio")
+        if s.get("part") in (None, "*"):
+            return tr("{studio} · all parts").format(studio=studio)
+        if s.get("flat"):
+            return tr("{studio} · {part} (flat pattern)").format(studio=studio, part=s.get("part_name"))
+        return f"{studio} · {s.get('part_name')}"
+    return "—"
 
 
 # =========================================================================== dialogs
@@ -550,7 +571,7 @@ def _combo(items, current=None):
 
 
 def _scale_items(include_sheet=False):
-    out = [("Same as the sheet", None)] if include_sheet else []
+    out = [(tr("Same as the sheet"), None)] if include_sheet else []
     return out + [(scale_label(s), s) for s in SCALES]
 
 
@@ -559,10 +580,10 @@ class NewDrawingDialog(QDialog):
 
     def __init__(self, parent, sources, preselect=None, settings=None):
         super().__init__(parent)
-        self.setWindowTitle("New drawing")
+        self.setWindowTitle(tr("New drawing"))
         self.setMinimumWidth(460)
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>What should the drawing show?</b>"))
+        lay.addWidget(QLabel("<b>" + tr("What should the drawing show?") + "</b>"))
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
         self.tree.setMinimumHeight(220)
@@ -588,23 +609,24 @@ class NewDrawingDialog(QDialog):
         s = settings
         self.size = _combo([(f"{k}  ({int(w)} × {int(h)} mm)", k) for k, (w, h) in SHEETS.items()],
                            (s.value("dwg_size", "A3") if s else "A3"))
-        self.orient = _combo([("Landscape", False), ("Portrait", True)])
-        self.proj = _combo([("First angle (ISO / BS 8888 — UK & Europe)", "first"),
-                            ("Third angle (ANSI — USA)", "third")], (s.value("dwg_proj", "first") if s else "first"))
-        self.views = QCheckBox("Add the standard views (front, plan, side and isometric) at a scale that fits")
+        self.orient = _combo([(tr("Landscape"), False), (tr("Portrait"), True)])
+        self.proj = _combo([(tr("First angle (ISO / BS 8888 — UK & Europe)"), "first"),
+                            (tr("Third angle (ANSI — USA)"), "third")],
+                           (s.value("dwg_proj", "first") if s else "first"))
+        self.views = QCheckBox(tr("Add the standard views (front, plan, side and isometric) at a scale that fits"))
         self.views.setChecked(True)
         self.drawn = QLineEdit(s.value("dwg_drawn", "") if s else "")
-        self.drawn.setPlaceholderText("Your name or initials")
+        self.drawn.setPlaceholderText(tr("Your name or initials"))
         self.company = QLineEdit(s.value("dwg_company", "") if s else "")
-        f.addRow("Sheet", self.size)
+        f.addRow(tr("Sheet"), self.size)
         f.addRow("", self.orient)
-        f.addRow("Projection", self.proj)
-        f.addRow("Drawn by", self.drawn)
-        f.addRow("Company", self.company)
+        f.addRow(tr("Projection"), self.proj)
+        f.addRow(tr("Drawn by"), self.drawn)
+        f.addRow(tr("Company"), self.company)
         lay.addLayout(f)
         lay.addWidget(self.views)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        bb.button(QDialogButtonBox.Ok).setText("Create drawing")
+        bb.button(QDialogButtonBox.Ok).setText(tr("Create drawing"))
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
@@ -629,23 +651,23 @@ def _same_source(a, b):
 class SheetDialog(QDialog):
     def __init__(self, parent, doc):
         super().__init__(parent)
-        self.setWindowTitle("Sheet and title block")
+        self.setWindowTitle(tr("Sheet and title block"))
         lay = QVBoxLayout(self)
         g = QGridLayout()
         self.size = _combo([(k, k) for k in SHEETS], doc.sheet.get("size"))
-        self.orient = _combo([("Landscape", False), ("Portrait", True)], bool(doc.sheet.get("portrait")))
+        self.orient = _combo([(tr("Landscape"), False), (tr("Portrait"), True)], bool(doc.sheet.get("portrait")))
         self.scale = _combo(_scale_items(), float(doc.sheet.get("scale", 1.0)))
-        self.proj = _combo([("First angle (ISO)", "first"), ("Third angle (ANSI)", "third")],
+        self.proj = _combo([(tr("First angle (ISO)"), "first"), (tr("Third angle (ANSI)"), "third")],
                            doc.sheet.get("projection", "first"))
-        g.addWidget(QLabel("Size"), 0, 0)
+        g.addWidget(QLabel(tr("Size")), 0, 0)
         g.addWidget(self.size, 0, 1)
         g.addWidget(self.orient, 0, 2)
-        g.addWidget(QLabel("Scale"), 1, 0)
+        g.addWidget(QLabel(tr("Scale")), 1, 0)
         g.addWidget(self.scale, 1, 1)
-        g.addWidget(QLabel("Projection"), 2, 0)
+        g.addWidget(QLabel(tr("Projection")), 2, 0)
         g.addWidget(self.proj, 2, 1, 1, 2)
         lay.addLayout(g)
-        lay.addWidget(QLabel("<b>Title block</b>"))
+        lay.addWidget(QLabel("<b>" + tr("Title block") + "</b>"))
         f = QFormLayout()
         self.fields = {}
         for key, label in TITLE_FIELDS:
@@ -655,10 +677,10 @@ class SheetDialog(QDialog):
             elif key == "material" and doc.model_material():
                 e.setPlaceholderText(doc.model_material())        # (the parts' own, shown until one is typed)
             self.fields[key] = e
-            f.addRow(label, e)
+            f.addRow(tr(label), e)
         lay.addLayout(f)
-        note = QLabel("Changing the projection re-points the projected views. Changing the scale resizes every view "
-                      "that uses the sheet scale.")
+        note = QLabel(tr("Changing the projection re-points the projected views. Changing the scale resizes every "
+                         "view that uses the sheet scale."))
         note.setWordWrap(True)
         note.setObjectName("muted")
         lay.addWidget(note)
@@ -681,7 +703,7 @@ class ViewDialog(QDialog):
         named = parent.drawing_views(doc.source) if hasattr(parent, "drawing_views") else {}
         for n, (d, up) in named.items():
             self.dirs["named:" + n] = (d, up, n)
-        self.setWindowTitle("Insert a view" if new else "View properties")
+        self.setWindowTitle(tr("Insert a view") if new else tr("View properties"))
         lay = QVBoxLayout(self)
         f = QFormLayout()
         cur = None
@@ -691,31 +713,32 @@ class ViewDialog(QDialog):
         if v is not None and (v.get("named") or cur is None):
             cur = next((key for key, (d, up, nm) in self.dirs.items() if nm and nm == v.get("named")
                         and np.allclose(K.view_axes(d, up), K.view_axes(v["d"], v["up"]), atol=1e-5)), None)
-        self.dir = _combo([(nm or key, key) for key, (_d, _up, nm) in self.dirs.items()], cur or "Front")
+        # (a named view's own name as it is; the standard ones translated)
+        self.dir = _combo([(nm or tr(key), key) for key, (_d, _up, nm) in self.dirs.items()], cur or "Front")
         if named:
             self.dir.insertSeparator(len(DIRECTIONS))
         self.dir.setEnabled(new or (v is not None and v["type"] != "projected"))
         if v is not None and cur is None:
-            self.dir.insertItem(0, "(as it is)", None)
+            self.dir.insertItem(0, tr("(as it is)"), None)
             self.dir.setCurrentIndex(0)
         self.scale = _combo(_scale_items(True), v.get("scale") if v else None)
-        self.hidden = QCheckBox("Show hidden edges (dashed)")
+        self.hidden = QCheckBox(tr("Show hidden edges (dashed)"))
         self.hidden.setChecked(bool(v.get("hidden", True)) if v else True)
-        self.tangent = QCheckBox("Show tangent edges (where rounded faces meet)")
+        self.tangent = QCheckBox(tr("Show tangent edges (where rounded faces meet)"))
         self.tangent.setChecked(bool(v.get("tangent", False)) if v else False)
-        self.marks = QCheckBox("Centre marks on holes and round edges")
+        self.marks = QCheckBox(tr("Centre marks on holes and round edges"))
         self.marks.setChecked(bool(v.get("centre_marks", True)) if v else True)
         self.label = QLineEdit(v.get("label", "") if v else "")
-        self.label.setPlaceholderText("e.g. VIEW A  (optional)")
-        f.addRow("Looking from", self.dir)
-        f.addRow("Scale", self.scale)
-        f.addRow("Label", self.label)
+        self.label.setPlaceholderText(tr("e.g. VIEW A  (optional)"))
+        f.addRow(tr("Looking from"), self.dir)
+        f.addRow(tr("Scale"), self.scale)
+        f.addRow(tr("Label"), self.label)
         lay.addLayout(f)
         for w in (self.hidden, self.tangent, self.marks):
             lay.addWidget(w)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         if new:
-            bb.button(QDialogButtonBox.Ok).setText("Place on the sheet")
+            bb.button(QDialogButtonBox.Ok).setText(tr("Place on the sheet"))
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
@@ -724,26 +747,28 @@ class ViewDialog(QDialog):
 class DimDialog(QDialog):
     def __init__(self, parent, doc, a):
         super().__init__(parent)
-        self.setWindowTitle("Dimension")
+        self.setWindowTitle(tr("Dimension"))
         g = doc.dim_geometry(a)
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(f"Measured: <b>{DW.fmt_value(g[2], 4) if g else '?'}</b> mm"))
+        measured = f"<b>{DW.fmt_value(g[2], 4) if g else '?'}</b>"
+        lay.addWidget(QLabel(tr("Measured: {value} mm").format(value=measured)))
         f = QFormLayout()
-        self.dp = _combo([("Automatic", None)] + [(str(i), i) for i in range(0, 5)], a.get("dp"))
+        self.dp = _combo([(tr("Automatic"), None)] + [(str(i), i) for i in range(0, 5)], a.get("dp"))
         self.prefix = QLineEdit(a.get("prefix", ""))
-        self.prefix.setPlaceholderText("e.g. 4×  ")
+        self.prefix.setPlaceholderText(tr("e.g. 4×  "))
         self.suffix = QLineEdit(a.get("suffix", ""))
-        self.suffix.setPlaceholderText("e.g.  ±0.1  or  THRU")
+        self.suffix.setPlaceholderText(tr("e.g.  ±0.1  or  THRU"))
         self.text = QLineEdit(a.get("text", ""))
-        self.text.setPlaceholderText("Leave empty to show the measured value")
-        f.addRow("Decimal places", self.dp)
-        f.addRow("Before the value", self.prefix)
-        f.addRow("After the value", self.suffix)
-        f.addRow("Replace the text", self.text)
+        self.text.setPlaceholderText(tr("Leave empty to show the measured value"))
+        f.addRow(tr("Decimal places"), self.dp)
+        f.addRow(tr("Before the value"), self.prefix)
+        f.addRow(tr("After the value"), self.suffix)
+        f.addRow(tr("Replace the text"), self.text)
         if a["type"] == "lin":
-            self.orient = _combo([("Aligned with the points", "a"), ("Horizontal", "h"), ("Vertical", "v")],
+            self.orient = _combo([(tr("Aligned with the points"), "a"), (tr("Horizontal"), "h"),
+                                  (tr("Vertical"), "v")],
                                  a.get("orient", "a"))
-            f.addRow("Direction", self.orient)
+            f.addRow(tr("Direction"), self.orient)
         lay.addLayout(f)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         bb.accepted.connect(self.accept)
@@ -884,8 +909,8 @@ class DrawingController:
             return True
         from PySide6.QtWidgets import QApplication, QProgressDialog
         import time
-        dlg = QProgressDialog("Working out the exact views…", "Cancel", 0, 0, self.w)
-        dlg.setWindowTitle("FreeShape")
+        dlg = QProgressDialog(tr("Working out the exact views…"), tr("Cancel"), 0, 0, self.w)
+        dlg.setWindowTitle(APP_NAME)
         dlg.setMinimumDuration(0)
         dlg.show()
         while not doc.exact_ready():
@@ -927,21 +952,21 @@ class DrawingController:
         self._place = kw.get("place")
         self.hint = {
             "select": "",
-            "dim": "Dimension: click an edge, a circle, or two points (corners / hole centres) — then click "
-                   "where it should go. Esc to stop.",
-            "note": "Note: click where the note should go.",
-            "projected": "Projected view: click the view to project from.",
-            "place": "Click on the sheet to place the view. Esc to cancel.",
-            "section": "Section view: click two points on a view for the cutting line (it snaps level / upright), "
-                       "then click beside it to place the section — you look from that side.",
-            "detail": "Detail view: click the middle of the area to enlarge, click again for the circle's size, "
-                      "then click where the enlarged view goes.",
-            "balloon": "Balloon: click a part in a view, then click where its numbered balloon goes.",
+            "dim": tr("Dimension: click an edge, a circle, or two points (corners / hole centres) — then click "
+                      "where it should go. Esc to stop."),
+            "note": tr("Note: click where the note should go."),
+            "projected": tr("Projected view: click the view to project from."),
+            "place": tr("Click on the sheet to place the view. Esc to cancel."),
+            "section": tr("Section view: click two points on a view for the cutting line (it snaps level / "
+                          "upright), then click beside it to place the section — you look from that side."),
+            "detail": tr("Detail view: click the middle of the area to enlarge, click again for the circle's size, "
+                         "then click where the enlarged view goes."),
+            "balloon": tr("Balloon: click a part in a view, then click where its numbered balloon goes."),
         }.get(tool, "")
         if tool == "projected" and self.selection and self.doc and self.doc.view(self.selection[0]):
             self._place = {"kind": "projected", "parent": self.selection[0]}
-            self.hint = "Move to the side of the view and click to place the projected view (off a corner gives " \
-                        "an isometric view). Esc to cancel."
+            self.hint = tr("Move to the side of the view and click to place the projected view (off a corner "
+                           "gives an isometric view). Esc to cancel.")
         self.canvas.setCursor(Qt.CrossCursor if tool != "select" else Qt.ArrowCursor)
         self.canvas.update()
         self.w.dwg_tool_changed(tool)
@@ -1024,7 +1049,7 @@ class DrawingController:
         if at is None:
             self.set_tool("note")
             return
-        txt, ok = QInputDialog.getMultiLineText(self.w, "Note", "Text:")
+        txt, ok = QInputDialog.getMultiLineText(self.w, tr("Note"), tr("Text:"))
         if ok and txt.strip():
             doc.add_annot({"type": "note", "text": txt.strip(), "pos": [float(at[0]), float(at[1])], "height": DW.TEXT_H})
 
@@ -1186,8 +1211,8 @@ class DrawingController:
             if v is not None:
                 self.selection = [v["id"]]
                 self._place = {"kind": "projected", "parent": v["id"]}
-                self.hint = "Move to the side of the view and click to place it (off a corner gives an isometric " \
-                            "view). Esc to cancel."
+                self.hint = tr("Move to the side of the view and click to place it (off a corner gives an "
+                               "isometric view). Esc to cancel.")
                 self.on_changed()
             return
         if self.tool == "note":
@@ -1334,34 +1359,34 @@ class DrawingController:
         m = QMenu(self.w)
         v, a = doc.view(oid), doc.annot(oid)
         if v is not None:
-            m.addAction("View properties…", lambda: self.edit(oid))
-            m.addAction("Projected view from this…", lambda: (setattr(self, "selection", [oid]),
-                                                                self.set_tool("projected")))
-            m.addAction(icon("section_view", 16), "Section view…", lambda: self.set_tool("section"))
-            m.addAction(icon("detail_view", 16), "Detail view…", lambda: self.set_tool("detail"))
+            m.addAction(tr("View properties…"), lambda: self.edit(oid))
+            m.addAction(tr("Projected view from this…"), lambda: (setattr(self, "selection", [oid]),
+                                                                    self.set_tool("projected")))
+            m.addAction(icon("section_view", 16), tr("Section view…"), lambda: self.set_tool("section"))
+            m.addAction(icon("detail_view", 16), tr("Detail view…"), lambda: self.set_tool("detail"))
             if doc.bom:
-                m.addAction(icon("balloon", 16), "Auto balloon this view", lambda: self.auto_balloon(oid))
-            act = m.addAction("Hidden edges")
+                m.addAction(icon("balloon", 16), tr("Auto balloon this view"), lambda: self.auto_balloon(oid))
+            act = m.addAction(tr("Hidden edges"))
             act.setCheckable(True)
             act.setChecked(bool(v.get("hidden")))
             act.triggered.connect(lambda on: self._set_view(v, "hidden", on))
-            act = m.addAction("Centre marks")
+            act = m.addAction(tr("Centre marks"))
             act.setCheckable(True)
             act.setChecked(bool(v.get("centre_marks", True)))
             act.triggered.connect(lambda on: self._set_view(v, "centre_marks", on))
             m.addSeparator()
-            m.addAction("Delete view", lambda: doc.delete([oid]))
+            m.addAction(tr("Delete view"), lambda: doc.delete([oid]))
         elif a is not None:
-            m.addAction("Edit…", lambda: self.edit(oid))
-            m.addAction("Delete", lambda: doc.delete([oid]))
+            m.addAction(tr("Edit…"), lambda: self.edit(oid))
+            m.addAction(tr("Delete"), lambda: doc.delete([oid]))
         else:
-            m.addAction(icon("base_view", 16), "Insert view…", self.insert_view)
-            m.addAction(icon("dim", 16), "Dimension (D)", lambda: self.set_tool("dim"))
+            m.addAction(icon("base_view", 16), tr("Insert view…"), self.insert_view)
+            m.addAction(icon("dim", 16), tr("Dimension (D)"), lambda: self.set_tool("dim"))
             if at is not None:
-                m.addAction(icon("note", 16), "Note here…", lambda: self.add_note(at))
+                m.addAction(icon("note", 16), tr("Note here…"), lambda: self.add_note(at))
             m.addSeparator()
-            m.addAction(icon("sheet", 16), "Sheet and title block…", self.sheet_setup)
-            m.addAction("Zoom to fit (F)", self.canvas.fit)
+            m.addAction(icon("sheet", 16), tr("Sheet and title block…"), self.sheet_setup)
+            m.addAction(tr("Zoom to fit (F)"), self.canvas.fit)
         m.exec(gpos)
 
     def _set_view(self, v, key, value):
@@ -1410,7 +1435,7 @@ class DrawingController:
         if a["type"] in ("bom", "balloon"):
             return
         if a["type"] == "note":
-            txt, ok = QInputDialog.getMultiLineText(self.w, "Note", "Text:", a.get("text", ""))
+            txt, ok = QInputDialog.getMultiLineText(self.w, tr("Note"), tr("Text:"), a.get("text", ""))
             if ok:
                 doc.checkpoint()
                 a["text"] = txt.strip()
@@ -1520,12 +1545,12 @@ class DrawingController:
                 self._create_dim(P)             # one edge, then empty space: its length
             return
         if picks and s.get("view") != picks[0].get("view"):
-            self.flash("Both ends of a dimension have to be in the same view")
+            self.flash(tr("Both ends of a dimension have to be in the same view"))
             return
-        place = "Click where the dimension should go."
+        place = tr("Click where the dimension should go.")
         if s["type"] == "circle":
             if s["p"] is None:
-                self.flash("That curve isn't a circle facing this view — pick its centre or edges instead")
+                self.flash(tr("That curve isn't a circle facing this view — pick its centre or edges instead"))
                 return
             if not picks:
                 picks.append({**s, "ready": True})
@@ -1536,21 +1561,22 @@ class DrawingController:
         elif s["type"] == "line":
             if not picks:
                 picks.append(s)
-                self.hint = "Click where the length should go — or click another edge (distance between them) " \
-                            "or a point."
+                self.hint = tr("Click where the length should go — or click another edge (distance between them) "
+                               "or a point.")
             else:
                 if picks[0]["type"] == "line":
                     d1 = DW._unit(np.asarray(picks[0]["b"]) - picks[0]["a"])
                     d2 = DW._unit(np.asarray(s["b"]) - s["a"])
                     if abs(d1[0] * d2[1] - d1[1] * d2[0]) > 1e-3:
-                        self.flash("Those edges aren't parallel — pick parallel edges (angles aren't supported yet)")
+                        self.flash(tr("Those edges aren't parallel — pick parallel edges (angles aren't supported "
+                                      "yet)"))
                         return
                 picks.append({**s, "ready": True})
                 self.hint = place
         else:   # a point
             if not picks:
                 picks.append(s)
-                self.hint = "Now click a second point or an edge."
+                self.hint = tr("Now click a second point or an edge.")
             else:
                 if picks[0]["type"] == "point" and np.linalg.norm(np.asarray(s["p"]) - np.asarray(picks[0]["p"])) < 1e-9:
                     return
@@ -1634,7 +1660,7 @@ class DrawingController:
         if a is None:
             return
         self.doc.add_annot(a)
-        self.hint = "Dimension added. Click the next edge or point — Esc to stop."
+        self.hint = tr("Dimension added. Click the next edge or point — Esc to stop.")
         self.canvas.update()
 
     # ------------------------------------------------------------------ parts list and balloons
@@ -1661,7 +1687,7 @@ class DrawingController:
             self.flash(str(e))
             return
         if not n:
-            self.flash("Every part seen in that view already has a balloon there.")
+            self.flash(tr("Every part seen in that view already has a balloon there."))
 
     def _balloon_click(self, P):
         doc = self.doc
@@ -1669,18 +1695,20 @@ class DrawingController:
             v = self._view_at(P, pad=1)
             hit = doc.part_at(v, P) if v is not None else None
             if hit is None:
-                self.flash("Click on a part inside a view." if doc.bom else
-                           "This drawing's model has no parts list (draw an assembly or all the parts of a studio).")
+                self.flash(tr("Click on a part inside a view.") if doc.bom else
+                           tr("This drawing's model has no parts list (draw an assembly or all the parts of a "
+                              "studio)."))
                 return
             ri, q = hit
             self._picks = [{"view": v["id"], "item": doc.bom[ri]["item"], "anchor": q, "xy": P}]
-            self.hint = f"Item {doc.bom[ri]['item']}: {doc.bom[ri]['name']} — click where the balloon goes."
+            self.hint = tr("Item {item}: {name} — click where the balloon goes.").format(item=doc.bom[ri]["item"],
+                                                                                         name=doc.bom[ri]["name"])
             self.canvas.update()
             return
         pk = self._picks[0]
         doc.add_balloon(doc.view(pk["view"]), pk["item"], pk["anchor"], P)
         self._picks = []
-        self.hint = "Balloon: click another part, or Esc to stop."
+        self.hint = tr("Balloon: click another part, or Esc to stop.")
         self.canvas.update()
 
     # ------------------------------------------------------------------ section / detail tools
@@ -1703,17 +1731,17 @@ class DrawingController:
             # a cutting line usually starts just outside the part, so a click near a view counts
             v = self._view_at(P, pad=2) or (self._view_at(P, pad=30) if self.tool == "section" else None)
             if v is None or v.get("type") == "iso":
-                self.flash("Click in or just beside a view (not an isometric one).")
+                self.flash(tr("Click in or just beside a view (not an isometric one)."))
                 return
             self._picks = [{"view": v["id"], "xy": P}]
-            self.hint = ("Click the other end of the cutting line." if self.tool == "section"
-                         else "Click to set the size of the circle.")
+            self.hint = (tr("Click the other end of the cutting line.") if self.tool == "section"
+                         else tr("Click to set the size of the circle."))
         elif len(self._picks) == 1:
             q = self._section_end(P) if self.tool == "section" else P
             if np.linalg.norm(q - self._picks[0]["xy"]) < 0.5:
                 return
             self._picks.append({"xy": q})
-            self.hint = "Click where the view goes."
+            self.hint = tr("Click where the view goes.")
         else:
             parent = doc.view(self._picks[0]["view"])
             a, b = self._picks[0]["xy"], self._picks[1]["xy"]
@@ -1792,9 +1820,9 @@ class DrawingController:
                 p.setBrush(QColor(31, 111, 209, 22))
                 p.drawRect(QRectF(x0, y0, x1 - x0, y1 - y0))
                 if name:
-                    draw_text(p, ((x0 + x1) / 2, y1 + 2.5), name, 3.0, 0.0, "center", "bottom", ACCENT)
+                    draw_text(p, ((x0 + x1) / 2, y1 + 2.5), tr(name), 3.0, 0.0, "center", "bottom", ACCENT)
         if self.tool == "note" and P is not None:
-            draw_text(p, (P[0] + 2, P[1] - 2), "Note", 3.5, 0.0, "left", "top", QColor(31, 111, 209, 140))
+            draw_text(p, (P[0] + 2, P[1] - 2), tr("Note"), 3.5, 0.0, "left", "top", QColor(31, 111, 209, 140))
 
     def _draw_pick(self, p, pk, z, col):
         r = 4.5 / z
@@ -1836,39 +1864,40 @@ class DrawingController:
         base = (doc.title.get("number") or doc.name).replace(" ", "_")
         if fmt_ is None:
             m = QMenu(self.w)
-            m.addAction(icon("dxf", 16), "DXF (AutoCAD)…", lambda: self.export("dxf"))
-            m.addAction(icon("pdf", 16), "PDF…", lambda: self.export("pdf"))
+            m.addAction(icon("dxf", 16), tr("DXF (AutoCAD)…"), lambda: self.export("dxf"))
+            m.addAction(icon("pdf", 16), tr("PDF…"), lambda: self.export("pdf"))
             from PySide6.QtGui import QCursor
             m.exec(QCursor.pos())
             return
         if not self.wait_exact():
             return
         if fmt_ == "pdf":
-            path, _ = filedlg.getSaveFileName(self.w, "Export PDF", base + ".pdf", "PDF (*.pdf)")
+            path, _ = filedlg.getSaveFileName(self.w, tr("Export PDF"), base + ".pdf", "PDF (*.pdf)")
             if not path:
                 return
             if not path.lower().endswith(".pdf"):
                 path += ".pdf"
             try:
                 export_pdf(doc, path, self.canvas.groups())
-                self.w.status.showMessage(f"Exported {path}", 5000)
+                self.w.status.showMessage(tr("Exported {path}").format(path=path), 5000)
             except Exception as e:
-                QMessageBox.critical(self.w, "FreeShape", f"Export failed:\n{e}")
+                QMessageBox.critical(self.w, APP_NAME, tr("Export failed:\n{error}").format(error=e))
             return
         dlg = QDialog(self.w)
-        dlg.setWindowTitle("Export DXF")
+        dlg.setWindowTitle(tr("Export DXF"))
         lay = QVBoxLayout(dlg)
-        lay.addWidget(QLabel("How should the drawing be sized in the DXF?"))
-        c1 = QCheckBox(f"Views at true size (1:1) — everything scaled by {DW.fmt_value(1 / doc.sheet.get('scale', 1))}×")
-        c1.setToolTip("Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.\n"
-                      "Leave it off to get the sheet exactly as it prints (paper millimetres).")
+        lay.addWidget(QLabel(tr("How should the drawing be sized in the DXF?")))
+        c1 = QCheckBox(tr("Views at true size (1:1) — everything scaled by {factor}×").format(
+            factor=DW.fmt_value(1 / doc.sheet.get("scale", 1))))
+        c1.setToolTip(tr("Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.\n"
+                         "Leave it off to get the sheet exactly as it prints (paper millimetres)."))
         sc = float(doc.sheet.get("scale", 1.0))
         c1.setChecked(False)
         c1.setEnabled(abs(sc - 1.0) > 1e-12)
         lay.addWidget(c1)
-        info = QLabel("AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial text, "
-                      "and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in AutoCAD / "
-                      "AutoCAD LT, DraftSight, LibreCAD and laser-cutter software.")
+        info = QLabel(tr("AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial "
+                         "text, and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in "
+                         "AutoCAD / AutoCAD LT, DraftSight, LibreCAD and laser-cutter software."))
         info.setWordWrap(True)
         info.setObjectName("muted")
         lay.addWidget(info)
@@ -1878,16 +1907,16 @@ class DrawingController:
         lay.addWidget(bb)
         if abs(sc - 1.0) > 1e-12 and dlg.exec() != QDialog.Accepted:
             return
-        path, _ = filedlg.getSaveFileName(self.w, "Export DXF", base + ".dxf", "DXF (*.dxf)")
+        path, _ = filedlg.getSaveFileName(self.w, tr("Export DXF"), base + ".dxf", "DXF (*.dxf)")
         if not path:
             return
         if not path.lower().endswith(".dxf"):
             path += ".dxf"
         try:
             DW.export_dxf(doc, path, full_size=c1.isChecked())
-            self.w.status.showMessage(f"Exported {path}", 5000)
+            self.w.status.showMessage(tr("Exported {path}").format(path=path), 5000)
         except Exception as e:
-            QMessageBox.critical(self.w, "FreeShape", f"Export failed:\n{e}")
+            QMessageBox.critical(self.w, APP_NAME, tr("Export failed:\n{error}").format(error=e))
 
     def thumbnail(self):
         doc = self.doc

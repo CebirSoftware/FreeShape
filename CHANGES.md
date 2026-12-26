@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+- **Turkish**: the interface is translated into Turkish (Türkçe in the language menu), all 1975 texts, with the
+  terms Turkish CAD users know (Montaj, Çizim, Teknik resim, Unsur, Radyus, Pah, Açınım, Antet, Pafta…).
+- **Translatable panels**: the Assembly panel (with its dialogs and the bill of materials), the Drawing panel, the
+  Simulation panel and Nest for cutting show their text in the chosen language. What is drawn on a sheet and what
+  is written to a file (the title block's captions, the parts list, CSV, DXF) stays English. The Simulation
+  panel's lists (mesh, direction, cooling, finish) keep their choice by key, so a setup saved in one language
+  opens in another.
 - **Translations**: the library windows (profiles, standard parts, materials), the Material dialog and the
   material, coating, standard part and profile names are translated into German, Spanish, French, Italian,
   Japanese, Russian and Chinese; every language now has all 1577 texts (still unchecked by a native speaker).

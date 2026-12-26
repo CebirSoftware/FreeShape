@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from .. import kernel as K
 from .. import assembly as A
+from ..i18n import N_, tr
 from . import filedlg
 from .icons import icon, dialog_button
 from .menus import submenu
@@ -38,7 +39,8 @@ def _floating(frame: QFrame):
     frame.setGraphicsEffect(sh)
 
 
-def _head(frame, title, ic, on_ok, on_cancel, ok_tip="Accept (Enter)", cancel_tip="Cancel (Esc)"):
+def _head(frame, title, ic, on_ok, on_cancel, ok_tip=None, cancel_tip=None):
+    """The title row: `title` and the tips as they are shown (already translated)."""
     head = QHBoxLayout()
     lab = QLabel()
     lab.setPixmap(icon(ic).pixmap(20, 20))
@@ -49,11 +51,11 @@ def _head(frame, title, ic, on_ok, on_cancel, ok_tip="Accept (Enter)", cancel_ti
     head.addWidget(t, 1)
     if on_ok is not None:
         ok = dialog_button(QToolButton(), "ok")
-        ok.setToolTip(ok_tip)
+        ok.setToolTip(ok_tip or tr("Accept (Enter)"))
         ok.clicked.connect(on_ok)
         head.addWidget(ok)
     cancel = dialog_button(QToolButton(), "cancel")
-    cancel.setToolTip(cancel_tip)
+    cancel.setToolTip(cancel_tip or tr("Cancel (Esc)"))
     cancel.clicked.connect(on_cancel)
     head.addWidget(cancel)
     return head, t
@@ -82,7 +84,7 @@ class AssemblyPanel(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        self.inst_header = QLabel("Instances")
+        self.inst_header = QLabel(tr("Instances"))
         self.inst_header.setObjectName("sectionHeader")
         lay.addWidget(self.inst_header)
         self.instances = QListWidget()
@@ -98,7 +100,7 @@ class AssemblyPanel(QWidget):
         sep.setFixedHeight(1)
         sep.setStyleSheet("background:#d5d9de;")
         lay.addWidget(sep)
-        self.mate_header = QLabel("Mates")
+        self.mate_header = QLabel(tr("Mates"))
         self.mate_header.setObjectName("sectionHeader")
         lay.addWidget(self.mate_header)
         self.mates = QListWidget()
@@ -133,22 +135,22 @@ class AssemblyPanel(QWidget):
             it.setData(ROLE_ID, inst["id"])
             tips = []
             if inst.get("fixed"):
-                tips.append("Fixed — it won't move (right-click → Unfix to let it move)")
+                tips.append(tr("Fixed — it won't move (right-click → Unfix to let it move)"))
             err = doc.errors.get(inst["id"])
             if err:
                 it.setForeground(QColor("#d93025") if inst["id"] not in doc.parts else QColor("#b26a00"))
                 tips.append(err)
             elif inst.get("hidden"):
                 it.setForeground(QColor("#9aa3ae"))
-                tips.append("Hidden")
+                tips.append(tr("Hidden"))
             src = inst["source"]
             if inst.get("sub"):
                 sub = doc.sub(inst["sub"]) or {}
-                tips.append(f"Part of the sub-assembly “{sub.get('name', '?')}” — it moves as one; edit it in its "
-                            f"own tab ({sub.get('source', {}).get('name', '?')})")
+                tips.append(tr("Part of the sub-assembly “{name}” — it moves as one; edit it in its own tab "
+                               "({tab})").format(name=sub.get("name", "?"), tab=sub.get("source", {}).get("name", "?")))
                 it.setIcon(icon("assembly", 16))
-            tips.append("From " + (src.get("filename") or "STEP") if src.get("kind") == "step" else
-                        "From Part Studio “%s”" % (src.get("studio_name") or "?"))
+            tips.append(tr("From {file}").format(file=src.get("filename") or "STEP") if src.get("kind") == "step" else
+                        tr("From Part Studio “{name}”").format(name=src.get("studio_name") or "?"))
             it.setToolTip("\n".join(tips))
             self.instances.addItem(it)
             if inst["id"] in sel_i:
@@ -162,14 +164,14 @@ class AssemblyPanel(QWidget):
                 c = m.get(side)
                 inst = doc.instance(c["inst"]) if c else None
                 names.append(inst["name"] if inst else "?")
-            tip = f"{A.MATE_TYPES[m['type']][0]}: {names[0]}  ↔  {names[1]}"
+            tip = f"{tr(A.MATE_TYPES[m['type']][0])}: {names[0]}  ↔  {names[1]}"
             err = doc.errors.get(m["id"])
             if m.get("suppressed"):
                 it.setForeground(QColor("#9aa3ae"))
                 f = QFont()
                 f.setStrikeOut(True)
                 it.setFont(f)
-                tip += "\nSuppressed"
+                tip += "\n" + tr("Suppressed")
             elif err:
                 it.setForeground(QColor("#d93025"))
                 it.setIcon(icon("error"))
@@ -184,9 +186,10 @@ class AssemblyPanel(QWidget):
         for r in getattr(doc, "relations", []):
             it = QListWidgetItem(icon("relation"), r["name"])
             it.setData(ROLE_ID, r["id"])
-            what = {"gear": f"ratio {r.get('ratio', 1):g}", "rack": f"pinion radius {r.get('radius', 0):g} mm",
-                    "screw": f"pitch {r.get('pitch', 0):g} mm"}[r["type"]]
-            it.setToolTip(f"{A.RELATION_TYPES[r['type']][0]}: {mname.get(r['a'], '?')}"
+            what = {"gear": tr("ratio {ratio}").format(ratio=f"{r.get('ratio', 1):g}"),
+                    "rack": tr("pinion radius {radius} mm").format(radius=f"{r.get('radius', 0):g}"),
+                    "screw": tr("pitch {pitch} mm").format(pitch=f"{r.get('pitch', 0):g}")}[r["type"]]
+            it.setToolTip(f"{tr(A.RELATION_TYPES[r['type']][0])}: {mname.get(r['a'], '?')}"
                           + (f" ↔ {mname.get(r['b'], '?')}" if r.get("b") else "") + f" ({what})")
             self.mates.addItem(it)
             if r["id"] in sel_m:
@@ -197,23 +200,23 @@ class AssemblyPanel(QWidget):
                                  f"{pt['name']} (×{pt['count']})")
             it.setData(ROLE_ID, pt["id"])
             err = doc.errors.get(pt["id"])
-            it.setToolTip((f"⚠ {err}\n" if err else "") + f"{n} copies of "
-                          + ", ".join((doc.instance(sd) or {}).get("name", "?") for sd in pt["seeds"])
-                          + "\nDouble-click to change the count or spacing")
+            seeds = ", ".join((doc.instance(sd) or {}).get("name", "?") for sd in pt["seeds"])
+            it.setToolTip((f"⚠ {err}\n" if err else "") + tr("{n} copies of {parts}").format(n=n, parts=seeds)
+                          + "\n" + tr("Double-click to change the count or spacing"))
             self.mates.addItem(it)
             if pt["id"] in sel_m:
                 it.setSelected(True)
-        self.inst_header.setText(f"Instances ({len(doc.instances)})")
-        self.mate_header.setText(f"Mates ({len(doc.mates)})")
+        self.inst_header.setText(tr("Instances ({n})").format(n=len(doc.instances)))
+        self.mate_header.setText(tr("Mates ({n})").format(n=len(doc.mates)))
         if not doc.instances:
-            self.status.setText("Insert parts from your Part Studios (or a STEP file) with the Insert button.")
+            self.status.setText(tr("Insert parts from your Part Studios (or a STEP file) with the Insert button."))
         else:
             free = sum(1 for i in doc.instances if not i.get("fixed"))
             bad = sum(1 for m in doc.mates if m["id"] in doc.errors and not m.get("suppressed"))
-            txt = f"{free} free instance(s) · {doc.dof} degree(s) of freedom left"
+            txt = tr("{free} free instance(s) · {dof} degree(s) of freedom left").format(free=free, dof=doc.dof)
             if bad:
-                txt += f" · {bad} mate(s) failing"
-            self.status.setText(txt + "\nDrag parts to move them through their mates.")
+                txt += " · " + tr("{n} mate(s) failing").format(n=bad)
+            self.status.setText(txt + "\n" + tr("Drag parts to move them through their mates."))
         for lst in (self.instances, self.mates):
             lst.blockSignals(False)
 
@@ -245,12 +248,13 @@ class InsertPanel(QFrame):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(10, 8, 10, 10)
         lay.setSpacing(6)
-        head, self.title = _head(self, "Insert parts", "insert", None, self.close_panel, cancel_tip="Close (Esc)")
+        head, self.title = _head(self, tr("Insert parts"), "insert", None, self.close_panel,
+                                  cancel_tip=tr("Close (Esc)"))
         self.title.setReadOnly(True)
         lay.addLayout(head)
         lay.addWidget(_hline())
-        hint = QLabel("Double-click a part to insert it. Pick a Part Studio to insert all its parts as they "
-                      "sit there. Inserted parts stay linked: edit them in their tab and the assembly updates.")
+        hint = QLabel(tr("Double-click a part to insert it. Pick a Part Studio to insert all its parts as they "
+                         "sit there. Inserted parts stay linked: edit them in their tab and the assembly updates."))
         hint.setWordWrap(True)
         hint.setObjectName("muted")
         lay.addWidget(hint)
@@ -261,12 +265,12 @@ class InsertPanel(QFrame):
         self.tree.itemDoubleClicked.connect(lambda it, _c: self._insert_item(it))
         lay.addWidget(self.tree)
         row = QHBoxLayout()
-        b = QPushButton("Insert")
+        b = QPushButton(tr("Insert"))
         b.setDefault(True)
         b.clicked.connect(lambda: self._insert_item(self.tree.currentItem()))
         row.addWidget(b)
-        f = QPushButton("From file…")
-        f.setToolTip("A FreeShape document (.fshape) or a STEP file")
+        f = QPushButton(tr("From file…"))
+        f.setToolTip(tr("A FreeShape document (.fshape) or a STEP file"))
         f.clicked.connect(self._from_file)
         row.addWidget(f)
         lay.addLayout(row)
@@ -289,10 +293,10 @@ class InsertPanel(QFrame):
         form = QFormLayout(box)
         form.setContentsMargins(0, 0, 0, 0)
         head = QHBoxLayout()
-        head.addWidget(QLabel("<b>Standard parts</b>"), 1)
-        lib = QPushButton("Library…")
-        lib.setToolTip("The standard parts library: change the size tables, add families of your own, import and "
-                       "export them")
+        head.addWidget(QLabel("<b>%s</b>" % tr("Standard parts")), 1)
+        lib = QPushButton(tr("Library…"))
+        lib.setToolTip(tr("The standard parts library: change the size tables, add families of your own, import "
+                          "and export them"))
         lib.clicked.connect(lambda: self.ctl.w.show_stdparts_library())
         head.addWidget(lib)
         form.addRow(head)
@@ -306,16 +310,16 @@ class InsertPanel(QFrame):
         for c in (self.std_family, self.std_size, self.std_len):   # (a long name mustn't widen the panel)
             c.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
             c.setMinimumContentsLength(8)
-        form.addRow("Type:", self.std_family)
-        form.addRow("Size:", self.std_size)
-        self.std_len_label = QLabel("Length:")
+        form.addRow(tr("Type:"), self.std_family)
+        form.addRow(tr("Size:"), self.std_size)
+        self.std_len_label = QLabel(tr("Length:"))
         form.addRow(self.std_len_label, self.std_len)
         row = QHBoxLayout()
         self.std_qty = select_on_click(QSpinBox())
         self.std_qty.setRange(1, 200)
         self.std_qty.setPrefix("× ")
         row.addWidget(self.std_qty)
-        b = QPushButton("Insert standard part")
+        b = QPushButton(tr("Insert standard part"))
         b.clicked.connect(self._insert_std)
         row.addWidget(b, 1)
         form.addRow(row)
@@ -341,7 +345,7 @@ class InsertPanel(QFrame):
         from .. import stdparts as SP
         fams = SP.families()
         bad = SP.user_error()
-        self.std_bad.setText(f"Your standard parts library isn't used: {bad}" if bad else "")
+        self.std_bad.setText(tr("Your standard parts library isn't used: {error}").format(error=bad) if bad else "")
         self.std_bad.setVisible(bool(bad))
         was = (self.std_family.currentData(), self.std_size.currentText(), self.std_len.currentData())
         self.std_family.blockSignals(True)
@@ -400,7 +404,7 @@ class InsertPanel(QFrame):
             return
         n = self.ctl.insert_std(spec, self.std_qty.value())
         if n:
-            self.msg.setText(f"Inserted {n} × {SP.name(spec)}")
+            self.msg.setText(tr("Inserted {n} × {part}").format(n=n, part=SP.name(spec)))
 
     def fill(self):
         self.tree.clear()
@@ -420,7 +424,7 @@ class InsertPanel(QFrame):
                     it.setData(0, ROLE_ID, (doc.uid, p.id, cfg))
                     top.addChild(it)
                 if not st.parts:
-                    it = QTreeWidgetItem(["(no parts yet)"])
+                    it = QTreeWidgetItem([tr("(no parts yet)")])
                     it.setDisabled(True)
                     top.addChild(it)
                 self.tree.addTopLevelItem(top)
@@ -428,15 +432,15 @@ class InsertPanel(QFrame):
         for asm in self.ctl.w.assembly_docs():
             if asm is self.ctl.doc or not asm.instances:
                 continue
-            top = QTreeWidgetItem([asm.name + "  (as a sub-assembly)"])
+            top = QTreeWidgetItem([tr("{name}  (as a sub-assembly)").format(name=asm.name)])
             top.setIcon(0, icon("assembly", 16))
             top.setData(0, ROLE_KIND, "assembly")
             top.setData(0, ROLE_ID, asm.uid)
-            top.setToolTip(0, "Insert this assembly as one rigid group. Mate to any of its parts; edits made to it "
-                              "in its own tab show up here.")
+            top.setToolTip(0, tr("Insert this assembly as one rigid group. Mate to any of its parts; edits made to "
+                                 "it in its own tab show up here."))
             self.tree.addTopLevelItem(top)
         if self.tree.topLevelItemCount() == 0:
-            it = QTreeWidgetItem(["No Part Studios open — use “From file…”"])
+            it = QTreeWidgetItem([tr("No Part Studios open — use “From file…”")])
             it.setDisabled(True)
             self.tree.addTopLevelItem(it)
 
@@ -453,32 +457,32 @@ class InsertPanel(QFrame):
         elif kind == "assembly":
             if not self.ctl.insert_subassembly(self.ctl.w._resolve_assembly({"uid": it.data(0, ROLE_ID)})):
                 return
-        self.msg.setText(f"Inserted {it.text(0)}")
+        self.msg.setText(tr("Inserted {what}").format(what=it.text(0)))
 
     def _from_file(self):
-        path, _ = filedlg.getOpenFileName(self, "Insert from file", "",
-                                              "Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp);;"
-                                              "All files (*)")
+        path, _ = filedlg.getOpenFileName(self, tr("Insert from file"), "",
+                                          tr("Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp)") + ";;"
+                                          + tr("All files (*)"))
         if not path:
             return
         if path.lower().endswith(".fasm"):
             try:
                 asm = self.ctl.w._resolve_assembly({"path": path})
             except Exception as e:
-                QMessageBox.warning(self, "Insert", f"Couldn't open the assembly:\n{e}")
+                QMessageBox.warning(self, tr("Insert"), tr("Couldn't open the assembly:\n{error}").format(error=e))
                 return
             if asm is not None and self.ctl.insert_subassembly(asm):
-                self.msg.setText(f"Inserted {asm.name} as a sub-assembly")
+                self.msg.setText(tr("Inserted {name} as a sub-assembly").format(name=asm.name))
             return
         if path.lower().endswith((".step", ".stp")):
             n = self.ctl.insert_step(path)
-            self.msg.setText(f"Inserted {n} part(s) from {os.path.basename(path)}")
+            self.msg.setText(tr("Inserted {n} part(s) from {file}").format(n=n, file=os.path.basename(path)))
         else:
             doc = self.ctl.w.open_studio_for_link(path)
             if doc is not None:
                 self.fill()
                 self.ctl.insert_studio_parts(doc.uid, None)
-                self.msg.setText(f"Inserted the parts of {doc.name}")
+                self.msg.setText(tr("Inserted the parts of {name}").format(name=doc.name))
 
     def keyPressEvent(self, e):
         if e.key() == Qt.Key_Escape:
@@ -505,20 +509,21 @@ class ExplodePanel(QFrame):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(10, 8, 10, 10)
         lay.setSpacing(6)
-        head, self.title = _head(self, "Exploded view", "explode", None, self.close_panel, cancel_tip="Close (Esc)")
+        head, self.title = _head(self, tr("Exploded view"), "explode", None, self.close_panel,
+                                  cancel_tip=tr("Close (Esc)"))
         self.title.setReadOnly(True)
         lay.addLayout(head)
         lay.addWidget(_hline())
-        hint = QLabel("Parts are only moved apart for showing (and drawings); their real positions and mates "
-                      "don't change.")
+        hint = QLabel(tr("Parts are only moved apart for showing (and drawings); their real positions and mates "
+                         "don't change."))
         hint.setWordWrap(True)
         hint.setObjectName("muted")
         lay.addWidget(hint)
-        auto = QPushButton("Auto explode")
-        auto.setToolTip("Move every part out from the fixed one along its nearest main axis")
+        auto = QPushButton(tr("Auto explode"))
+        auto.setToolTip(tr("Move every part out from the fixed one along its nearest main axis"))
         auto.clicked.connect(self._auto)
         lay.addWidget(auto)
-        lay.addWidget(QLabel("<b>Add a step</b> — select parts, then:"))
+        lay.addWidget(QLabel(tr("<b>Add a step</b> — select parts, then:")))
         row = QHBoxLayout()
         self.dir = QComboBox()
         for lab, v in (("+Z", (0, 0, 1)), ("−Z", (0, 0, -1)), ("+X", (1, 0, 0)), ("−X", (-1, 0, 0)),
@@ -530,7 +535,7 @@ class ExplodePanel(QFrame):
         self.dist.setValue(30)
         self.dist.setSuffix(" mm")
         row.addWidget(self.dist, 1)
-        add = QPushButton("Add")
+        add = QPushButton(tr("Add"))
         add.clicked.connect(self._add)
         row.addWidget(add)
         lay.addLayout(row)
@@ -538,20 +543,20 @@ class ExplodePanel(QFrame):
         self.steps.setMinimumHeight(110)
         lay.addWidget(self.steps)
         row = QHBoxLayout()
-        rm = QPushButton("Remove step")
+        rm = QPushButton(tr("Remove step"))
         rm.clicked.connect(self._remove)
         row.addWidget(rm)
-        clr = QPushButton("Clear all")
+        clr = QPushButton(tr("Clear all"))
         clr.clicked.connect(lambda: (self.ctl.doc.clear_explode(), self.fill()))
         row.addWidget(clr)
         lay.addLayout(row)
-        lay.addWidget(QLabel("Assembled ↔ exploded"))
+        lay.addWidget(QLabel(tr("Assembled ↔ exploded")))
         self.slider = QSlider(Qt.Horizontal)
         self.slider.setRange(0, 100)
         self.slider.setValue(int(round(100 * float(self.ctl.doc.explode.get("amount", 1.0)))))
         self.slider.valueChanged.connect(self._amount)
         lay.addWidget(self.slider)
-        dwg = QPushButton("Drawing of this exploded view…")
+        dwg = QPushButton(tr("Drawing of this exploded view…"))
         dwg.clicked.connect(lambda: self.ctl.w.new_drawing({"kind": "assembly", "uid": self.ctl.doc.uid,
                                                             "part": "*", "exploded": True}))
         lay.addWidget(dwg)
@@ -573,7 +578,8 @@ class ExplodePanel(QFrame):
             d = st["dir"]
             ax = next((lab for lab, v in (("+X", (1, 0, 0)), ("−X", (-1, 0, 0)), ("+Y", (0, 1, 0)),
                                           ("−Y", (0, -1, 0)), ("+Z", (0, 0, 1)), ("−Z", (0, 0, -1)))
-                       if np.allclose(d, v, atol=1e-6)), "along " + ", ".join(f"{x:.2f}" for x in d))
+                       if np.allclose(d, v, atol=1e-6)),
+                      tr("along {direction}").format(direction=", ".join(f"{x:.2f}" for x in d)))
             self.steps.addItem(f"{names}: {ax} {st['dist']:.1f} mm")
         self.ctl.show_scene()
 
@@ -581,7 +587,7 @@ class ExplodePanel(QFrame):
         try:
             n = self.ctl.doc.auto_explode()
             self.slider.setValue(100)
-            self.msg.setText(f"{n} part(s) moved apart — adjust or add steps below")
+            self.msg.setText(tr("{n} part(s) moved apart — adjust or add steps below").format(n=n))
         except K.KernelError as e:
             self.msg.setText(str(e))
         self.fill()
@@ -591,7 +597,7 @@ class ExplodePanel(QFrame):
                                                            if pk.kind in ("face", "edge", "part")})
         try:
             self.ctl.doc.add_explode_step(ids, self.dir.currentData(), self.dist.value())
-            self.msg.setText(f"Moved {len(ids)} part(s)")
+            self.msg.setText(tr("Moved {n} part(s)").format(n=len(ids)))
         except K.KernelError as e:
             self.msg.setText(str(e))
         self.fill()
@@ -637,7 +643,7 @@ class ConnectorField(QFrame):
         top.addWidget(t, 1)
         self.clear_btn = QToolButton()
         self.clear_btn.setText("✕")
-        self.clear_btn.setToolTip("Clear")
+        self.clear_btn.setToolTip(tr("Clear"))
         top.addWidget(self.clear_btn)
         lay.addLayout(top)
         self.text = QLabel("—")
@@ -686,7 +692,7 @@ class MateDialog(QFrame):
             b.setIcon(icon("m_" + t))
             b.setIconSize(QSize(22, 22))
             b.setCheckable(True)
-            b.setToolTip(f"{label} — {tip}")
+            b.setToolTip(f"{tr(label)} — {tr(tip)}")
             b.clicked.connect(lambda _=False, tt=t: self.set_type(tt))
             trow.addWidget(b)
             self.type_buttons[t] = b
@@ -696,35 +702,35 @@ class MateDialog(QFrame):
         self.type_label.setObjectName("muted")
         self.type_label.setWordWrap(True)
         lay.addWidget(self.type_label)
-        self.fa = ConnectorField("First mate connector")
-        self.fb = ConnectorField("Second mate connector")
+        self.fa = ConnectorField(tr("First mate connector"))
+        self.fb = ConnectorField(tr("Second mate connector"))
         for f, side in ((self.fa, "a"), (self.fb, "b")):
             f.activated.connect(self.activate)
             f.clear_btn.clicked.connect(lambda _=False, s=side: self._clear(s))
             lay.addWidget(f)
-        hint = QLabel("Click a flat face, a round face (picks the end nearest the click), a circular edge "
-                      "or a straight edge on each part.")
+        hint = QLabel(tr("Click a flat face, a round face (picks the end nearest the click), a circular edge "
+                         "or a straight edge on each part."))
         hint.setWordWrap(True)
         hint.setObjectName("muted")
         lay.addWidget(hint)
         # options
         orow = QHBoxLayout()
         self.flip = QToolButton()
-        self.flip.setText("⇅ Flip")
+        self.flip.setText("⇅ " + tr("Flip"))
         self.flip.setCheckable(True)
-        self.flip.setToolTip("Flip the primary (Z) axis — e.g. put a pin in the other way round")
+        self.flip.setToolTip(tr("Flip the primary (Z) axis — e.g. put a pin in the other way round"))
         self.flip.clicked.connect(lambda c: self._set("flip", bool(c)))
         orow.addWidget(self.flip)
         self.rot = QToolButton()
         self.rot.setText("⟳ 90°")
-        self.rot.setToolTip("Turn the second part 90° about the Z axis")
+        self.rot.setToolTip(tr("Turn the second part 90° about the Z axis"))
         self.rot.clicked.connect(self._rotate90)
         orow.addWidget(self.rot)
         orow.addStretch(1)
         lay.addLayout(orow)
-        self.offset_row, self.offset = self._num_row("Offset", self.mate.get("offset", 0.0), "offset", "mm")
+        self.offset_row, self.offset = self._num_row(tr("Offset"), self.mate.get("offset", 0.0), "offset", "mm")
         lay.addWidget(self.offset_row)
-        self.angle_row, self.angle = self._num_row("Angle", self.mate.get("angle", 0.0), "angle", "°")
+        self.angle_row, self.angle = self._num_row(tr("Angle"), self.mate.get("angle", 0.0), "angle", "°")
         lay.addWidget(self.angle_row)
         self.err = QLabel("")
         self.err.setObjectName("dialogError")
@@ -785,7 +791,7 @@ class MateDialog(QFrame):
         for k, b in self.type_buttons.items():
             b.setChecked(k == t)
         label, tip = A.MATE_TYPES[t]
-        self.type_label.setText(f"<b>{label}</b> — {tip}")
+        self.type_label.setText(f"<b>{tr(label)}</b> — {tr(tip)}")
         self.head_icon.setPixmap(icon("m_" + t).pixmap(20, 20))
         base = self.title.text().rsplit(" ", 1)
         if self.is_new and len(base) == 2 and base[0] in [v[0] for v in A.MATE_TYPES.values()]:
@@ -826,11 +832,12 @@ class MateDialog(QFrame):
         for f, side in ((self.fa, "a"), (self.fb, "b")):
             c = self.mate.get(side)
             if not c:
-                f.text.setText("Click to select" if f is self.active else "—")
+                f.text.setText(tr("Click to select") if f is self.active else "—")
                 f.text.setStyleSheet("color:#8a94a3;")
             else:
                 inst = self.doc.instance(c["inst"])
-                f.text.setText(f"{inst['name'] if inst else '?'} — {c['frame'].get('what', c['kind'])}")
+                # (the connector's kind is kept in English in the document: shown in the interface's language)
+                f.text.setText(f"{inst['name'] if inst else '?'} — {tr(c['frame'].get('what') or c['kind'])}")
                 f.text.setStyleSheet("")
         self.ctl.update_triads()
 
@@ -845,12 +852,12 @@ class MateDialog(QFrame):
         try:
             c = self.doc.connector(iid, pick.kind, idx, click)
         except Exception as e:
-            self._error(f"Can't use that: {e}")
+            self._error(tr("Can't use that: {error}").format(error=e))
             return
         side = "a" if self.active is self.fa else "b"
         other = self.mate.get("b" if side == "a" else "a")
         if other and other["inst"] == iid:
-            self._error("Pick the second connector on a different part.")
+            self._error(tr("Pick the second connector on a different part."))
             return
         self.mate[side] = c
         if side == "a" and not self.mate.get("b"):
@@ -910,7 +917,7 @@ class MateDialog(QFrame):
         self._timer.stop()
         self.mate["name"] = self.title.text().strip() or self.mate["name"]
         if not (self.mate.get("a") and self.mate.get("b")):
-            self._error("Pick a mate connector on each of the two parts first.")
+            self._error(tr("Pick a mate connector on each of the two parts first."))
             return
         self._restore()
         self.accepted.emit()
@@ -948,7 +955,7 @@ class MoveDialog(QFrame):
         lay.setContentsMargins(10, 8, 10, 10)
         lay.setSpacing(6)
         names = ", ".join(self.doc.instance(i)["name"] for i in self.ids)
-        head, self.title = _head(self, "Move", "move", self.accept, self.reject)
+        head, self.title = _head(self, tr("Move"), "move", self.accept, self.reject)
         self.title.setReadOnly(True)
         lay.addLayout(head)
         lay.addWidget(_hline())
@@ -957,8 +964,8 @@ class MoveDialog(QFrame):
         lab.setObjectName("muted")
         lay.addWidget(lab)
         self.eds = {}
-        for key, label, unit in (("dx", "Move X", "mm"), ("dy", "Move Y", "mm"), ("dz", "Move Z", "mm"),
-                                 ("angle", "Rotate", "°")):
+        for key, label, unit in (("dx", tr("Move X"), "mm"), ("dy", tr("Move Y"), "mm"), ("dz", tr("Move Z"), "mm"),
+                                 ("angle", tr("Rotate"), "°")):
             w = QWidget()
             h = QHBoxLayout(w)
             h.setContentsMargins(0, 0, 0, 0)
@@ -972,13 +979,15 @@ class MoveDialog(QFrame):
             h.addWidget(QLabel(unit))
             if key == "angle":
                 cb = QComboBox()
-                cb.addItems(["about X", "about Y", "about Z"])
+                for ax in "XYZ":
+                    cb.addItem(tr("about {axis}").format(axis=ax), ax)
                 cb.setCurrentIndex(2)
-                cb.currentIndexChanged.connect(lambda i: (setattr(self, "axis", "XYZ"[i]), self._preview()))
+                cb.currentIndexChanged.connect(lambda _i, cb=cb: (setattr(self, "axis", cb.currentData()),
+                                                                  self._preview()))
                 h.addWidget(cb)
             self.eds[key] = ed
             lay.addWidget(w)
-        note = QLabel("Rotation is about the part's centre. Mated parts follow their mates afterwards.")
+        note = QLabel(tr("Rotation is about the part's centre. Mated parts follow their mates afterwards."))
         note.setWordWrap(True)
         note.setObjectName("muted")
         lay.addWidget(note)
@@ -1045,7 +1054,8 @@ class MoveDialog(QFrame):
 
 # =========================================================================== bill of materials
 
-BOM_COLUMNS = ["Item", "Part", "Quantity", "From", "Material", "Volume (mm³)", "Mass (g)", "Total mass (g)"]
+BOM_COLUMNS = [N_("Item"), N_("Part"), N_("Quantity"), N_("From"), N_("Material"), N_("Volume (mm³)"), N_("Mass (g)"),
+               N_("Total mass (g)")]        # the table's headers (the CSV's are in English: see BomDialog.csv)
 
 
 def _mass_g(row, total=False):
@@ -1059,12 +1069,12 @@ class BomDialog(QDialog):
 
     def __init__(self, parent, doc):
         super().__init__(parent)
-        self.setWindowTitle(f"Bill of materials — {doc.name}")
+        self.setWindowTitle(tr("Bill of materials — {name}").format(name=doc.name))
         self.resize(900, 380)
         self.rows = doc.bom()
         lay = QVBoxLayout(self)
         t = self.table = QTableWidget(len(self.rows), len(BOM_COLUMNS))
-        t.setHorizontalHeaderLabels(BOM_COLUMNS)
+        t.setHorizontalHeaderLabels([tr(c) for c in BOM_COLUMNS])
         t.verticalHeader().setVisible(False)
         t.setEditTriggers(QAbstractItemView.NoEditTriggers)
         for r, row in enumerate(self.rows):
@@ -1087,14 +1097,14 @@ class BomDialog(QDialog):
         lay.addWidget(self.summary)
         row = QHBoxLayout()
         row.addStretch(1)
-        cp = QPushButton("Copy")
-        cp.setToolTip("Copy as a table you can paste into a spreadsheet")
+        cp = QPushButton(tr("Copy"))
+        cp.setToolTip(tr("Copy as a table you can paste into a spreadsheet"))
         cp.clicked.connect(lambda: QGuiApplication.clipboard().setText(self.csv("\t")))
         row.addWidget(cp)
-        ex = QPushButton("Export CSV…")
+        ex = QPushButton(tr("Export CSV…"))
         ex.clicked.connect(self._export)
         row.addWidget(ex)
-        close = QPushButton("Close")
+        close = QPushButton(tr("Close"))
         close.clicked.connect(self.accept)
         row.addWidget(close)
         lay.addLayout(row)
@@ -1102,19 +1112,24 @@ class BomDialog(QDialog):
     def summary_text(self):
         """"3 different part(s), 7 in total · total mass 1.23 kg", and which parts have no material yet."""
         total = sum(r["qty"] for r in self.rows)
-        out = f"{len(self.rows)} different part(s), {total} in total"
+        n = len(self.rows)
         known = [r for r in self.rows if r.get("mass") is not None]
+        missing = [r["name"] for r in self.rows if r.get("mass") is None]
         if known:
             g = sum(_mass_g(r, total=True) for r in known)
-            out += " · total mass " + (f"{fmt(g / 1000, 3)} kg" if g >= 1000 else f"{fmt(g, 2)} g")
-        missing = [r["name"] for r in self.rows if r.get("mass") is None]
-        if missing and known:
-            out += f" — without {', '.join(missing)}, which have no material"
-        elif missing:
-            out += " · no material given yet (right-click a part in its Part Studio ▸ Material…)"
-        return out
+            mass = f"{fmt(g / 1000, 3)} kg" if g >= 1000 else f"{fmt(g, 2)} g"
+            if missing:
+                return tr("{n} different part(s), {total} in total · total mass {mass} — without {parts}, which "
+                          "have no material").format(n=n, total=total, mass=mass, parts=", ".join(missing))
+            return tr("{n} different part(s), {total} in total · total mass {mass}").format(
+                n=n, total=total, mass=mass)
+        if missing:
+            return tr("{n} different part(s), {total} in total · no material given yet (right-click a part in its "
+                      "Part Studio ▸ Material…)").format(n=n, total=total)
+        return tr("{n} different part(s), {total} in total").format(n=n, total=total)
 
     def csv(self, sep=","):
+        """The table as text (the headers in English, whatever the interface's language: it's data)."""
         out = [sep.join(["Item", "Part", "Quantity", "From", "Material", "Volume (mm3)", "Mass (g)",
                          "Total mass (g)"])]
         for r, row in enumerate(self.rows):
@@ -1128,7 +1143,7 @@ class BomDialog(QDialog):
         return "\n".join(out) + "\n"
 
     def _export(self):
-        path, _ = filedlg.getSaveFileName(self, "Export bill of materials", "bom.csv", "CSV (*.csv)")
+        path, _ = filedlg.getSaveFileName(self, tr("Export bill of materials"), "bom.csv", "CSV (*.csv)")
         if path:
             if not path.lower().endswith(".csv"):
                 path += ".csv"
@@ -1285,24 +1300,24 @@ class AssemblyController:
                 iid = doc.insert(src, T=T, checkpoint=False)
                 first_new.append(iid)
             except K.KernelError as e:
-                QMessageBox.warning(self.w, "Insert", str(e))
+                QMessageBox.warning(self.w, tr("Insert"), str(e))
         if part_ids is None and len(first_new) > 1 and not any(
                 doc.instance(i).get("fixed") for i in first_new[1:]):
             pass
-        self.w.status.showMessage(f"Inserted {len(first_new)} instance(s)", 4000)
+        self.w.status.showMessage(tr("Inserted {n} instance(s)").format(n=len(first_new)), 4000)
         QTimer.singleShot(0, lambda: self.vp.fit())
 
     def insert_subassembly(self, other):
         """Insert another assembly as a rigid sub-assembly. True if it went in."""
         if other is None:
-            QMessageBox.warning(self.w, "Insert", "That assembly isn't open and its file wasn't found.")
+            QMessageBox.warning(self.w, tr("Insert"), tr("That assembly isn't open and its file wasn't found."))
             return False
         try:
             self.doc.insert_assembly(other)
         except K.KernelError as e:
-            QMessageBox.warning(self.w, "Insert", str(e))
+            QMessageBox.warning(self.w, tr("Insert"), str(e))
             return False
-        self.w.status.showMessage(f"Inserted {other.name} as a sub-assembly", 4000)
+        self.w.status.showMessage(tr("Inserted {name} as a sub-assembly").format(name=other.name), 4000)
         QTimer.singleShot(0, lambda: self.vp.fit())
         return True
 
@@ -1315,9 +1330,9 @@ class AssemblyController:
             try:
                 made.append(doc.insert(dict(spec), checkpoint=False))
             except K.KernelError as e:
-                QMessageBox.warning(self.w, "Insert", str(e))
+                QMessageBox.warning(self.w, tr("Insert"), str(e))
                 break
-        self.w.status.showMessage(f"Inserted {len(made)} standard part(s)", 4000)
+        self.w.status.showMessage(tr("Inserted {n} standard part(s)").format(n=len(made)), 4000)
         QTimer.singleShot(0, lambda: self.vp.fit())
         return len(made)
 
@@ -1329,16 +1344,17 @@ class AssemblyController:
         data = base64.b64encode(raw).decode()
         doc = self.doc
         key = doc.add_step_blob(data)
-        prog = ImportProgress(self.w, f"Inserting {os.path.basename(path)}")
+        prog = ImportProgress(self.w, tr("Inserting {file}").format(file=os.path.basename(path)))
         try:
             if not read_step_in_background(raw, prog, self.w):
                 return 0
-            prog.stage("Building the parts…")
+            prog.stage(tr("Building the parts…"))
             sols = doc._step_parts({"blob": key})
         except Exception as e:
             prog.close()
             prog = None
-            QMessageBox.warning(self.w, "Insert", f"Couldn't read {os.path.basename(path)}:\n{e}")
+            QMessageBox.warning(self.w, tr("Insert"), tr("Couldn't read {file}:\n{error}").format(
+                file=os.path.basename(path), error=e))
             return 0
         finally:
             if prog is not None:
@@ -1370,7 +1386,7 @@ class AssemblyController:
                 self.mate_dialog.set_type(mtype)
             return
         if len([i for i in self.doc.instances if i["id"] in self.doc.parts]) < 2:
-            w.status.showMessage("Insert at least two parts before adding a mate", 5000)
+            w.status.showMessage(tr("Insert at least two parts before adding a mate"), 5000)
             return
         self.close_insert()
         if edit_mid:
@@ -1405,15 +1421,15 @@ class AssemblyController:
         doc = self.doc
         rel = doc.relation(edit) if edit else None
         dlg = QDialog(self.w)
-        dlg.setWindowTitle("Edit relation" if rel else "Relation")
+        dlg.setWindowTitle(tr("Edit relation") if rel else tr("Relation"))
         form = QFormLayout(dlg)
         typ = QComboBox()
         for k, (lab, _tip) in A.RELATION_TYPES.items():
-            typ.addItem(lab, k)
-        form.addRow("Type:", typ)
+            typ.addItem(tr(lab), k)
+        form.addRow(tr("Type:"), typ)
         ma, mb = QComboBox(), QComboBox()
-        form.addRow("Driving mate:", ma)
-        mb_label = QLabel("Driven mate:")
+        form.addRow(tr("Driving mate:"), ma)
+        mb_label = QLabel(tr("Driven mate:"))
         form.addRow(mb_label, mb)
         t1, t2 = QDoubleSpinBox(), QDoubleSpinBox()
         for t in (t1, t2):
@@ -1422,7 +1438,7 @@ class AssemblyController:
             t.setDecimals(0)
         t1.setValue(20)
         t2.setValue(20)
-        t1_label, t2_label = QLabel("Teeth (driving):"), QLabel("Teeth (driven):")
+        t1_label, t2_label = QLabel(tr("Teeth (driving):")), QLabel(tr("Teeth (driven):"))
         form.addRow(t1_label, t1)
         form.addRow(t2_label, t2)
         num = select_on_click(QDoubleSpinBox())
@@ -1431,7 +1447,7 @@ class AssemblyController:
         num.setSuffix(" mm")
         num_label = QLabel("")
         form.addRow(num_label, num)
-        rev = QCheckBox("Opposite direction")
+        rev = QCheckBox(tr("Opposite direction"))
         form.addRow("", rev)
         tip = QLabel("")
         tip.setWordWrap(True)
@@ -1451,7 +1467,7 @@ class AssemblyController:
                 box.clear()
                 for m in doc.mates:
                     if m["type"] in want:
-                        box.addItem(f"{m['name']} ({A.MATE_TYPES[m['type']][0]})", m["id"])
+                        box.addItem(f"{m['name']} ({tr(A.MATE_TYPES[m['type']][0])})", m["id"])
                 if cur is not None and box.findData(cur) >= 0:
                     box.setCurrentIndex(box.findData(cur))
             mb.setVisible(k != "screw")
@@ -1460,9 +1476,10 @@ class AssemblyController:
                 w_.setVisible(k == "gear")
             num.setVisible(k != "gear")
             num_label.setVisible(k != "gear")
-            num_label.setText("Pinion radius:" if k == "rack" else "Pitch (per turn):")
-            rev.setText("Same direction (inside gear)" if k == "gear" else "Opposite direction")
-            tip.setText(A.RELATION_TYPES[k][1] + ". The parts keep the position they have now as the start.")
+            num_label.setText(tr("Pinion radius:") if k == "rack" else tr("Pitch (per turn):"))
+            rev.setText(tr("Same direction (inside gear)") if k == "gear" else tr("Opposite direction"))
+            tip.setText(tr("{relation}. The parts keep the position they have now as the start.").format(
+                relation=tr(A.RELATION_TYPES[k][1])))
             if k == "gear" and mb.count() > 1 and mb.currentData() == ma.currentData():
                 mb.setCurrentIndex(1)
         typ.currentIndexChanged.connect(refill)
@@ -1481,8 +1498,8 @@ class AssemblyController:
         else:
             num.setValue(10.0)
         if ma.count() == 0:
-            QMessageBox.information(self.w, "Relation", "Make the mates first: revolute mates for gears, a revolute and "
-                                    "a slider for rack and pinion, a cylindrical mate for a screw.")
+            QMessageBox.information(self.w, tr("Relation"), tr("Make the mates first: revolute mates for gears, a "
+                                    "revolute and a slider for rack and pinion, a cylindrical mate for a screw."))
             return
         if dlg.exec() != QDialog.Accepted:
             return
@@ -1498,7 +1515,7 @@ class AssemblyController:
             else:
                 doc.add_relation(k, ma.currentData(), mb.currentData() if k != "screw" else None, **kw)
         except K.KernelError as e:
-            QMessageBox.warning(self.w, "Relation", str(e))
+            QMessageBox.warning(self.w, tr("Relation"), str(e))
 
     def pattern_dialog(self, ptype="linear", edit=None):
         from PySide6.QtWidgets import QDialog, QFormLayout, QDialogButtonBox, QDoubleSpinBox, QSpinBox
@@ -1507,38 +1524,39 @@ class AssemblyController:
         seeds = pat["seeds"] if pat else self.selected_instance_ids()
         seeds = [s_ for s_ in seeds if doc.instance(s_) is not None and not doc.instance(s_).get("pattern")]
         if not seeds:
-            QMessageBox.information(self.w, "Pattern", "Select the parts to pattern first (in the list or the view).")
+            QMessageBox.information(self.w, tr("Pattern"),
+                                    tr("Select the parts to pattern first (in the list or the view)."))
             return
         ptype = pat["type"] if pat else ptype
         dlg = QDialog(self.w)
-        dlg.setWindowTitle(("Linear" if ptype == "linear" else "Circular") + " pattern")
+        dlg.setWindowTitle(tr("Linear pattern") if ptype == "linear" else tr("Circular pattern"))
         form = QFormLayout(dlg)
         form.addRow(QLabel(", ".join(doc.instance(s_)["name"] for s_ in seeds)))
         axis = QComboBox()
-        for lab, ax in (("X axis", {"kind": "world", "name": "X"}), ("Y axis", {"kind": "world", "name": "Y"}),
-                        ("Z axis", {"kind": "world", "name": "Z"})):
+        for lab, ax in ((tr("X axis"), {"kind": "world", "name": "X"}), (tr("Y axis"), {"kind": "world", "name": "Y"}),
+                        (tr("Z axis"), {"kind": "world", "name": "Z"})):
             axis.addItem(lab, ax)
         for m in doc.mates:
             if m["type"] in ("revolute", "cylindrical", "slider"):
-                axis.addItem(f"Axis of {m['name']}", {"kind": "mate", "mate": m["id"]})
-        form.addRow("Direction:" if ptype == "linear" else "Round:", axis)
-        flip = QCheckBox("Opposite direction")
+                axis.addItem(tr("Axis of {mate}").format(mate=m["name"]), {"kind": "mate", "mate": m["id"]})
+        form.addRow(tr("Direction:") if ptype == "linear" else tr("Round:"), axis)
+        flip = QCheckBox(tr("Opposite direction"))
         form.addRow("", flip)
         count = select_on_click(QSpinBox())
         count.setRange(2, 1000)
         count.setValue(pat["count"] if pat else (3 if ptype == "linear" else 6))
-        form.addRow("Count (with the original):", count)
+        form.addRow(tr("Count (with the original):"), count)
         amt = select_on_click(QDoubleSpinBox())
         amt.setRange(-100000, 100000)
         amt.setDecimals(3)
         if ptype == "linear":
             amt.setSuffix(" mm")
             amt.setValue(pat["spacing"] if pat else 20.0)
-            form.addRow("Spacing:", amt)
+            form.addRow(tr("Spacing:"), amt)
         else:
             amt.setSuffix("°")
             amt.setValue(pat["angle"] if pat else 360.0)
-            form.addRow("Angle (360 = all the way round):", amt)
+            form.addRow(tr("Angle (360 = all the way round):"), amt)
         if pat:
             for i in range(axis.count()):
                 if axis.itemData(i) == {k_: v for k_, v in pat["axis"].items() if k_ != "flip"}:
@@ -1563,7 +1581,7 @@ class AssemblyController:
             else:
                 doc.add_pattern(ptype, seeds, **kw)
         except K.KernelError as e:
-            QMessageBox.warning(self.w, "Pattern", str(e))
+            QMessageBox.warning(self.w, tr("Pattern"), str(e))
 
     def _close_mate(self):
         d = self.mate_dialog
@@ -1586,8 +1604,8 @@ class AssemblyController:
         else:
             self.doc.replace_mate(m)
         err = self.doc.errors.get(m["id"])
-        self.w.status.showMessage(f"{m['name']}: {err}" if err else f"{m['name']} added" if d.is_new
-                                  else f"{m['name']} updated", 6000)
+        self.w.status.showMessage(f"{m['name']}: {err}" if err else tr("{name} added").format(name=m["name"])
+                                  if d.is_new else tr("{name} updated").format(name=m["name"]), 6000)
 
     def _mate_rejected(self):
         self._close_mate()
@@ -1597,7 +1615,7 @@ class AssemblyController:
     def start_move(self, ids=None):
         ids = ids or self.selected_instance_ids()
         if not ids:
-            self.w.status.showMessage("Select a part (in the list or the graphics area) to move it", 5000)
+            self.w.status.showMessage(tr("Select a part (in the list or the graphics area) to move it"), 5000)
             return
         if self.w.mode != "idle":
             return
@@ -1631,7 +1649,7 @@ class AssemblyController:
         if h is not None:
             inst = self.doc.instance(gz.inst)
             if h[0] != "label" and inst.get("fixed"):
-                self.w.status.showMessage("This part is fixed — right-click it and choose Unfix to move it", 4000)
+                self.w.status.showMessage(tr("This part is fixed — right-click it and choose Unfix to move it"), 4000)
                 self._drag = {"gizmo": "blocked", "moved": False}
                 return True
             if h[0] == "label":
@@ -1717,7 +1735,7 @@ class AssemblyController:
                 self.gizmo.move(x, y)
             return
         if d["fixed"]:
-            self.w.status.showMessage("This part is fixed — right-click it and choose Unfix to drag it", 4000)
+            self.w.status.showMessage(tr("This part is fixed — right-click it and choose Unfix to drag it"), 4000)
             return
         o, dr = self.vp.cam.ray(x, y)
         denom = dr @ d["n"]
@@ -1789,25 +1807,27 @@ class AssemblyController:
         if iid not in ids:
             ids = [iid]
         m = QMenu(self.w)
-        m.addAction("Rename…", lambda: self.rename(iid))
-        m.addAction("Unfix" if inst.get("fixed") else "Fix", lambda: doc.set_fixed(iid, not inst.get("fixed")))
-        m.addAction("Show" if inst.get("hidden") else "Hide", lambda: doc.set_hidden(iid, not inst.get("hidden")))
-        m.addAction("Isolate", lambda: self.isolate(iid))
-        m.addAction("Change colour…", lambda: self.recolor(iid))
+        m.addAction(tr("Rename…"), lambda: self.rename(iid))
+        m.addAction(tr("Unfix") if inst.get("fixed") else tr("Fix"), lambda: doc.set_fixed(iid, not inst.get("fixed")))
+        m.addAction(tr("Show") if inst.get("hidden") else tr("Hide"),
+                    lambda: doc.set_hidden(iid, not inst.get("hidden")))
+        m.addAction(tr("Isolate"), lambda: self.isolate(iid))
+        m.addAction(tr("Change colour…"), lambda: self.recolor(iid))
         if inst.get("color"):
-            m.addAction("Use the part's colour", lambda: doc.set_color(iid, None))
+            m.addAction(tr("Use the part's colour"), lambda: doc.set_color(iid, None))
         m.addSeparator()
-        m.addAction("Move / rotate…", lambda: self.start_move(ids))
-        m.addAction("Duplicate", lambda: self.duplicate(ids))
+        m.addAction(tr("Move / rotate…"), lambda: self.start_move(ids))
+        m.addAction(tr("Duplicate"), lambda: self.duplicate(ids))
         if inst["source"].get("kind") == "studio":
-            m.addAction("Open Part Studio", lambda: self.open_source(iid))
-        m.addAction("Mass properties", lambda: self.w._mass_props_shape(inst["name"], doc.world_shape(iid),
+            m.addAction(tr("Open Part Studio"), lambda: self.open_source(iid))
+        m.addAction(tr("Mass properties"), lambda: self.w._mass_props_shape(inst["name"], doc.world_shape(iid),
                                                                         doc.instance_material(inst)))
         dof = doc.instance_dof(iid)
-        a = m.addAction(f"Degrees of freedom: {dof}" + (" (fixed)" if inst.get("fixed") else ""))
+        a = m.addAction(tr("Degrees of freedom: {dof} (fixed)").format(dof=dof) if inst.get("fixed")
+                        else tr("Degrees of freedom: {dof}").format(dof=dof))
         a.setEnabled(False)
         m.addSeparator()
-        m.addAction("Delete", lambda: self.delete_instances(ids))
+        m.addAction(tr("Delete"), lambda: self.delete_instances(ids))
         m.exec(gpos)
 
     def mate_menu(self, mid, gpos):
@@ -1816,10 +1836,10 @@ class AssemblyController:
         mt = doc.mate(mid)
         if mt is None and self.w.mode == "idle" and (doc.relation(mid) or any(p_["id"] == mid for p_ in doc.patterns)):
             m = QMenu(self.w)
-            m.addAction("Edit…", lambda: self.edit_mate(mid))
-            m.addAction("Rename…", lambda: self.rename(mid))
+            m.addAction(tr("Edit…"), lambda: self.edit_mate(mid))
+            m.addAction(tr("Rename…"), lambda: self.rename(mid))
             m.addSeparator()
-            m.addAction("Delete", lambda: doc.delete_mates([mid]))
+            m.addAction(tr("Delete"), lambda: doc.delete_mates([mid]))
             m.exec(gpos)
             return
         if mt is None or self.w.mode != "idle":
@@ -1828,14 +1848,14 @@ class AssemblyController:
         if mid not in ids:
             ids = [mid]
         m = QMenu(self.w)
-        m.addAction("Edit…", lambda: self.edit_mate(mid))
-        m.addAction("Rename…", lambda: self.rename(mid))
+        m.addAction(tr("Edit…"), lambda: self.edit_mate(mid))
+        m.addAction(tr("Rename…"), lambda: self.rename(mid))
         if mt.get("type") in A.TURNING + A.SLIDING:
-            m.addAction(icon("relation", 16), "Gear / rack / screw relation…", lambda: self.relation_dialog())
-        m.addAction("Unsuppress" if mt.get("suppressed") else "Suppress",
+            m.addAction(icon("relation", 16), tr("Gear / rack / screw relation…"), lambda: self.relation_dialog())
+        m.addAction(tr("Unsuppress") if mt.get("suppressed") else tr("Suppress"),
                     lambda: doc.set_suppressed(mid, not mt.get("suppressed")))
         m.addSeparator()
-        m.addAction("Delete", lambda: doc.delete_mates(ids))
+        m.addAction(tr("Delete"), lambda: doc.delete_mates(ids))
         err = doc.errors.get(mid)
         if err:
             m.addSeparator()
@@ -1850,26 +1870,26 @@ class AssemblyController:
             self.instance_menu(pk.key[0], gpos)
             return
         m = QMenu(self.w)
-        m.addAction("Insert parts…", self.toggle_insert)
-        m.addAction("Zoom to fit", lambda: self.vp.fit())
-        vm = submenu(m, "Views")
-        for name in ("Front", "Back", "Left", "Right", "Top", "Bottom", "Isometric"):
-            vm.addAction(name, lambda _=False, n=name: self.vp.set_standard_view(n))
+        m.addAction(tr("Insert parts…"), self.toggle_insert)
+        m.addAction(tr("Zoom to fit"), lambda: self.vp.fit())
+        vm = submenu(m, "Views")                        # (submenu() translates its title)
+        for name in (N_("Front"), N_("Back"), N_("Left"), N_("Right"), N_("Top"), N_("Bottom"), N_("Isometric")):
+            vm.addAction(tr(name), lambda _=False, n=name: self.vp.set_standard_view(n))
         if any(i.get("hidden") for i in self.doc.instances):
-            m.addAction("Show all", self.show_all)
+            m.addAction(tr("Show all"), self.show_all)
         m.exec(gpos)
 
     def rename(self, obj_id):
         from PySide6.QtWidgets import QInputDialog
         o = self.doc.instance(obj_id) or self.doc.mate(obj_id)
-        name, ok = QInputDialog.getText(self.w, "Rename", "Name:", text=o["name"])
+        name, ok = QInputDialog.getText(self.w, tr("Rename"), tr("Name:"), text=o["name"])
         if ok and name.strip():
             self.doc.rename(obj_id, name.strip())
 
     def recolor(self, iid):
         from PySide6.QtWidgets import QColorDialog
         inst = self.doc.instance(iid)
-        c = QColorDialog.getColor(QColor.fromRgbF(*self.doc.instance_color(inst)), self.w, "Instance colour")
+        c = QColorDialog.getColor(QColor.fromRgbF(*self.doc.instance_color(inst)), self.w, tr("Instance colour"))
         if c.isValid():
             self.doc.set_color(iid, [c.redF(), c.greenF(), c.blueF()])
 
@@ -1897,8 +1917,10 @@ class AssemblyController:
     def delete_instances(self, ids):
         names = ", ".join(self.doc.instance(i)["name"] for i in ids)
         nm = sum(1 for m in self.doc.mates if m["a"]["inst"] in ids or m["b"]["inst"] in ids)
-        extra = f"\n\n{nm} mate(s) on them will be deleted too." if nm else ""
-        if QMessageBox.question(self.w, "Delete", f"Delete {names}?{extra}") == QMessageBox.Yes:
+        ask = tr("Delete {names}?").format(names=names)
+        if nm:
+            ask += "\n\n" + tr("{n} mate(s) on them will be deleted too.").format(n=nm)
+        if QMessageBox.question(self.w, tr("Delete"), ask) == QMessageBox.Yes:
             self.doc.delete_instances(ids)
 
     def delete_selected(self):
@@ -1916,12 +1938,12 @@ class AssemblyController:
             return
         src = inst["source"]
         if src.get("kind") != "studio":
-            self.w.status.showMessage("This part came from a STEP file — there's no Part Studio to open", 5000)
+            self.w.status.showMessage(tr("This part came from a STEP file — there's no Part Studio to open"), 5000)
             return
         studio = self.w.studio_by_uid(src.get("uid"), src.get("path"), load=True, show=True)
         if studio is None:
-            QMessageBox.information(self.w, "Open Part Studio", "The Part Studio for this part isn't open and its "
-                                    "file can't be found.")
+            QMessageBox.information(self.w, tr("Open Part Studio"), tr("The Part Studio for this part isn't open "
+                                                                        "and its file can't be found."))
 
     # ------------------------------------------------------------------ analysis
     def toggle_interference(self, on=None):
@@ -1935,7 +1957,7 @@ class AssemblyController:
             btn.setChecked(False)
             return
         from PySide6.QtWidgets import QProgressDialog, QApplication
-        prog = QProgressDialog("Checking for interference…", None, 0, 0, self.w)
+        prog = QProgressDialog(tr("Checking for interference…"), None, 0, 0, self.w)
         prog.setWindowModality(Qt.WindowModal)
         prog.setMinimumDuration(400)
 
@@ -1953,7 +1975,7 @@ class AssemblyController:
             btn.setChecked(False)
             self.vp.ghosts = []
             self.vp.update()
-            QMessageBox.information(self.w, "Interference", "No interference — no parts overlap.")
+            QMessageBox.information(self.w, tr("Interference"), tr("No interference — no parts overlap."))
             return
         ghosts = []
         lines = []
@@ -1967,14 +1989,14 @@ class AssemblyController:
         btn.setChecked(True)
         self.vp.ghosts = ghosts
         self.vp.update()
-        self.w.status.showMessage(f"{len(res)} interference(s) found — shown in red. Click the button again "
-                                  "to clear.", 8000)
-        QMessageBox.information(self.w, "Interference", f"{len(res)} pair(s) of parts overlap "
-                                "(shown in red):\n\n" + "\n".join(lines[:30]))
+        self.w.status.showMessage(tr("{n} interference(s) found — shown in red. Click the button again to "
+                                     "clear.").format(n=len(res)), 8000)
+        QMessageBox.information(self.w, tr("Interference"), tr("{n} pair(s) of parts overlap (shown in red):")
+                                .format(n=len(res)) + "\n\n" + "\n".join(lines[:30]))
 
     def show_bom(self):
         if not self.doc.instances:
-            QMessageBox.information(self.w, "Bill of materials", "Insert some parts first.")
+            QMessageBox.information(self.w, tr("Bill of materials"), tr("Insert some parts first."))
             return
         d = BomDialog(self.w, self.doc)
         self.w._adapt_tree(d)

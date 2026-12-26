@@ -53,6 +53,6 @@ never work out what something is from the words on it: give a button a `command_
 Names in a document, such as "Extrude 1" and the Top, Front and Right planes, stay as they are too.
 
 Translated so far: the menus, home screen, side panels, tool search, all the toolbars, the feature dialogs, the S menu
-and Customize toolbar. Still in English: status bar messages, warnings and errors, the Help window, and the Assembly,
-Drawing and Simulation panels. Still to change before its text is translated: the Simulation window's lists (material, mesh, direction, cooling,
-finish), which are saved by the words shown.
+and Customize toolbar, the library windows, and the Assembly, Drawing, Simulation and Nest for cutting windows. Still
+in English: many status bar messages, warnings and errors from the modelling code, and the Help window. What is drawn
+on a drawing sheet and what is written to a file (title block captions, the parts list, CSV and DXF) stays English.

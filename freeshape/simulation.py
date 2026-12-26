@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from .i18n import N_, filled, tr
+
 
 @dataclass(frozen=True)
 class Material:
@@ -79,17 +81,17 @@ def material(name, kind=None) -> Material:
         return MATERIALS[name]
     mat = next((m for m in M.materials().values() if name in (m["name"], m["id"])), None)
     if mat is None:
-        raise SimulationError(f"Unknown material {name!r}")
-    lack = [what for key, what in (("E", "Young's modulus"), ("nu", "Poisson's ratio"), ("density", "density"))
-            if M.value(mat, key) is None]
+        raise SimulationError(tr("Unknown material {name}").format(name=repr(name)))
+    lack = [what for key, what in (("E", N_("Young's modulus")), ("nu", N_("Poisson's ratio")),
+                                   ("density", N_("density"))) if M.value(mat, key) is None]
     out = from_library(mat)
     if kind == "stress" and not out.yield_strength:
-        lack.append("yield or tensile strength")
+        lack.append(N_("yield or tensile strength"))
     if kind == "heat" and not out.k:
-        lack.append("thermal conductivity")
+        lack.append(N_("thermal conductivity"))
     if lack:
-        raise SimulationError(f"{mat['name']} has no {' and no '.join(lack)} in the material library, so it can't "
-                              "be simulated")
+        raise SimulationError(tr("{name} can't be simulated: the material library gives it no {values}").format(
+            name=M.shown_name(mat), values=", ".join(tr(w) for w in lack)))
     return out
 
 
@@ -144,6 +146,28 @@ class SimulationError(Exception):
     pass
 
 
+# a run's messages with values in them. The run is in another process (sim_worker), which writes its progress and
+# errors in English; the window translates them with shown().
+FACE_GONE = N_("Face {i} isn't on this part")
+SOLVING = N_("Solving ({n} elements)")
+RADIATION_PASS = N_("Radiation: pass {n}")
+FAILED = N_("The simulation failed: {error}")          # (sim_worker's, for anything else that goes wrong)
+_WITH_VALUES = (FACE_GONE, SOLVING, RADIATION_PASS, FAILED)
+WORKER_STEPS = (N_("Reading the part"), N_("Saving the results"))     # (sim_worker's own, marked here)
+
+
+def shown(text: str) -> str:
+    """A progress step or an error from a run, as the worker wrote it (in English), in the interface's language."""
+    import re
+    for t in _WITH_VALUES:
+        parts = re.split(r"\{(\w+)\}", t)          # [text, name, text, name, …]
+        pattern = "".join(re.escape(x) if i % 2 == 0 else f"(?P<{x}>.+?)" for i, x in enumerate(parts))
+        m = re.fullmatch(pattern, text, re.S)
+        if m:
+            return tr(t).format(**m.groupdict())
+    return tr(text)
+
+
 # ---------------------------------------------------------------------- meshing
 def _face_props(face):
     from OCP.BRepGProp import BRepGProp
@@ -180,7 +204,7 @@ def _mesh(shape, mesh_size):
         gmsh.model.occ.importShapes(path)
         gmsh.model.occ.synchronize()
         if not gmsh.model.getEntities(3):
-            raise SimulationError("Simulation needs a solid part (this one has no volume)")
+            raise SimulationError(N_("Simulation needs a solid part (this one has no volume)"))
         gmsh.option.setNumber("Mesh.MeshSizeMax", size)
         gmsh.option.setNumber("Mesh.MeshSizeMin", size / 20.0)
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 16)      # elements round a full circle: fillets, holes
@@ -199,7 +223,7 @@ def _mesh(shape, mesh_size):
                 if t == 4:                                         # 4-node tetrahedron
                     tets.append(index[c.astype(np.int64)].reshape(-1, 4))
         if not tets:
-            raise SimulationError("The part couldn't be meshed")
+            raise SimulationError(N_("The part couldn't be meshed"))
         tets = np.vstack(tets)
 
         tris_by_face = [[] for _ in faces]
@@ -254,24 +278,24 @@ def run(shape, setup: Setup, progress=None) -> Result:
     say = progress or (lambda text: None)
     mat = material(setup.material, "stress")
     if not setup.supports:
-        raise SimulationError("Fix at least one face, or the part would fly away")
+        raise SimulationError(N_("Fix at least one face, or the part would fly away"))
     if not setup.loads or not any(any(ld.force) or ld.pressure or ld.normal_force for ld in setup.loads):
-        raise SimulationError("Add a force or a pressure")
+        raise SimulationError(N_("Add a force or a pressure"))
 
-    say("Meshing")
+    say(N_("Meshing"))
     nodes, tets, tris_by_face = _mesh(shape, setup.mesh_size)
     nf = len(tris_by_face)
     for i in list(setup.supports) + [f for ld in setup.loads for f in ld.faces]:
         if not 0 <= i < nf:
-            raise SimulationError(f"Face {i} isn't on this part")
+            raise SimulationError(filled(FACE_GONE, i=i))
 
-    say(f"Solving ({len(tets)} elements)")
+    say(filled(SOLVING, n=len(tets)))
     mesh = elasticity.Quadratic(nodes, tets)
     force = np.zeros((mesh.n, 3))
     for ld in setup.loads:
         tris, middles = mesh.triangles(np.vstack([tris_by_face[i] for i in ld.faces]))
         if len(tris) == 0:
-            raise SimulationError("A loaded face has no mesh on it")
+            raise SimulationError(N_("A loaded face has no mesh on it"))
         a, b, c = (nodes[t] for t in _orient_outward(nodes, tets, tris).T)
         out = 0.5 * np.cross(b - a, c - a)                 # each triangle's area, pointing out of the part
         areas = np.linalg.norm(out, axis=1)
@@ -282,15 +306,16 @@ def run(shape, setup: Setup, progress=None) -> Result:
 
     tris, middles = mesh.triangles(np.vstack([tris_by_face[i] for i in setup.supports]))
     if len(tris) == 0:
-        raise SimulationError("A fixed face has no mesh on it")
+        raise SimulationError(N_("A fixed face has no mesh on it"))
     fixed = np.zeros(mesh.n, bool)
     fixed[tris] = fixed[middles] = True
     try:
         disp, vm_nodes = elasticity.solve(mesh, fixed, force, mat.E, mat.nu)
     except elasticity.NotHeld:
-        raise SimulationError("A separate piece of this part is pushed but not held: fix a face on it too") from None
+        raise SimulationError(N_("A separate piece of this part is pushed but not held: fix a face on it "
+                                 "too")) from None
     except elasticity.NoAnswer:
-        raise SimulationError("The solver didn't settle on an answer — try a coarser mesh") from None
+        raise SimulationError(N_("The solver didn't settle on an answer — try a coarser mesh")) from None
 
     surface = np.vstack([t for t in tris_by_face if len(t)]) if any(len(t) for t in tris_by_face) \
         else np.zeros((0, 3), np.int64)
@@ -315,7 +340,7 @@ def _spd_solver(A, b, **_):
     x, info = sla.cg(A, b, M=sla.LinearOperator(A.shape, lambda r: r / d, dtype=float), rtol=1e-9,
                      maxiter=50 * A.shape[0])
     if info != 0:
-        raise SimulationError("The solver didn't settle on an answer — try a coarser mesh")
+        raise SimulationError(N_("The solver didn't settle on an answer — try a coarser mesh"))
     return x
 
 
@@ -432,22 +457,22 @@ def run_heat(shape, setup: HeatSetup, progress=None) -> HeatResult:
     say = progress or (lambda text: None)
     mat = material(setup.material, "heat")
     if not (setup.heat_faces and setup.power) and not setup.fixed_faces:
-        raise SimulationError("Put heat into a face (and say how many watts), or hold a face at a temperature")
+        raise SimulationError(N_("Put heat into a face (and say how many watts), or hold a face at a temperature"))
 
-    say("Meshing")
+    say(N_("Meshing"))
     nodes, tets, tris_by_face = _mesh(shape, setup.mesh_size)
     nf = len(tris_by_face)
     for i in list(setup.heat_faces) + list(setup.fixed_faces) + list(setup.insulated):
         if not 0 <= i < nf:
-            raise SimulationError(f"Face {i} isn't on this part")
+            raise SimulationError(filled(FACE_GONE, i=i))
     special = set(setup.heat_faces) | set(setup.fixed_faces) | set(setup.insulated)
     cooled_faces = [i for i in range(nf) if i not in special and len(tris_by_face[i])]
     cooling = setup.h > 0 or setup.emissivity > 0
     if not setup.fixed_faces and not (cooled_faces and cooling):
-        raise SimulationError("The heat has nowhere to go: leave some faces cooled by the air (not insulated), or "
-                              "hold one at a temperature")
+        raise SimulationError(N_("The heat has nowhere to go: leave some faces cooled by the air (not insulated), "
+                                 "or hold one at a temperature"))
 
-    say(f"Solving ({len(tets)} elements)")
+    say(filled(SOLVING, n=len(tets)))
     mesh = MeshTet(nodes.T.copy(), tets.T.copy())
     elem = ElementTetP2()
     basis = Basis(mesh, elem, intorder=2)
@@ -509,9 +534,9 @@ def run_heat(shape, setup: HeatSetup, progress=None) -> HeatResult:
         T = new
         if eps_sigma == 0 or fb is None or change < 0.01:
             break
-        say(f"Radiation: pass {it + 2}")
+        say(filled(RADIATION_PASS, n=it + 2))
     else:
-        raise SimulationError("The temperatures didn't settle — check the power and cooling are sensible")
+        raise SimulationError(N_("The temperatures didn't settle — check the power and cooling are sensible"))
 
     temps = T[basis.nodal_dofs[0]]
     cooled = 0.0

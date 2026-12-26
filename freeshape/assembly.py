@@ -20,6 +20,7 @@ import uuid
 import numpy as np
 
 from . import kernel as K
+from .i18n import N_
 
 MATE_TYPES = {
     "fastened": ("Fastened", "No motion — the parts are locked together"),
@@ -31,9 +32,9 @@ MATE_TYPES = {
 }
 MATE_DOF = {"fastened": 0, "revolute": 1, "slider": 1, "cylindrical": 2, "planar": 3, "ball": 3}
 RELATION_TYPES = {
-    "gear": ("Gear", "Two turning mates turn together, by the ratio of their teeth"),
-    "rack": ("Rack and pinion", "A turning mate drives a sliding one: one turn moves 2π × the pinion radius"),
-    "screw": ("Screw", "A cylindrical mate moves along by the pitch for each turn"),
+    "gear": (N_("Gear"), N_("Two turning mates turn together, by the ratio of their teeth")),
+    "rack": (N_("Rack and pinion"), N_("A turning mate drives a sliding one: one turn moves 2π × the pinion radius")),
+    "screw": (N_("Screw"), N_("A cylindrical mate moves along by the pitch for each turn")),
 }
 TURNING = ("revolute", "cylindrical")
 SLIDING = ("slider", "cylindrical")
@@ -158,7 +159,7 @@ def connector_frame(shape, kind, index, click=None):
                 if "d" in ei and ei["len"] > best:
                     best, x = ei["len"], np.array(ei["d"], float)
             x = unit(x - (x @ z) * z) if x is not None else perp(z)
-            return {"o": o, "z": z, "x": x, "what": "flat face"}
+            return {"o": o, "z": z, "x": x, "what": N_("flat face")}
         if st in (GeomAbs_Cylinder, GeomAbs_Cone):
             if st == GeomAbs_Cylinder:
                 p0, d, _r, zmin, zmax, _hole = K.cylinder_face_frame(f)
@@ -179,15 +180,16 @@ def connector_frame(shape, kind, index, click=None):
                 zz, end = zc, 0
             o = p0 + zz * d
             z = -d if end < 0 else d
-            where = {-1: "end", 0: "middle", 1: "end"}[end]
-            return {"o": o, "z": z, "x": perp(z), "what": f"round face ({where})"}
+            # (what the connector is: kept in English in the document, shown translated)
+            what = N_("round face (middle)") if end == 0 else N_("round face (end)")
+            return {"o": o, "z": z, "x": perp(z), "what": what}
         if st == GeomAbs_Sphere:
             o = K._np(ad.Sphere().Location())
-            return {"o": o, "z": np.array([0, 0, 1.0]), "x": np.array([1.0, 0, 0]), "what": "sphere centre"}
+            return {"o": o, "z": np.array([0, 0, 1.0]), "x": np.array([1.0, 0, 0]), "what": N_("sphere centre")}
         if st == GeomAbs_Torus:
             ax = ad.Torus().Axis()
             z = unit(K._np(ax.Direction()))
-            return {"o": K._np(ax.Location()), "z": z, "x": perp(z), "what": "torus axis"}
+            return {"o": K._np(ax.Location()), "z": z, "x": perp(z), "what": N_("torus axis")}
         # anything else: its centroid, normal at the middle
         from OCP.BRepLProp import BRepLProp_SLProps
         u = (ad.FirstUParameter() + ad.LastUParameter()) / 2
@@ -197,7 +199,7 @@ def connector_frame(shape, kind, index, click=None):
         from OCP.TopAbs import TopAbs_REVERSED
         if f.Orientation() == TopAbs_REVERSED:
             z = -z
-        return {"o": np.array(info["c"], float), "z": z, "x": perp(z), "what": "face"}
+        return {"o": np.array(info["c"], float), "z": z, "x": perp(z), "what": N_("face")}
 
     e = K.edges(shape)[index]
     info = K.edge_info(e)
@@ -216,17 +218,17 @@ def connector_frame(shape, kind, index, click=None):
         if sign is None:
             sign = 1.0 if float((o - centre) @ z) >= 0 else -1.0
         z = sign * z
-        return {"o": o, "z": z, "x": perp(z), "what": "circular edge"}
+        return {"o": o, "z": z, "x": perp(z), "what": N_("circular edge")}
     if ct == GeomAbs_Line:
         p0, p1 = np.array(info["p0"], float), np.array(info["p1"], float)
         z = unit(p1 - p0)
-        return {"o": (p0 + p1) / 2, "z": z, "x": perp(z), "what": "straight edge"}
+        return {"o": (p0 + p1) / 2, "z": z, "x": perp(z), "what": N_("straight edge")}
     t = (ad.FirstParameter() + ad.LastParameter()) / 2
     from OCP.gp import gp_Pnt, gp_Vec
     p, v = gp_Pnt(), gp_Vec()
     ad.D1(t, p, v)
     z = unit(np.array([v.X(), v.Y(), v.Z()]))
-    return {"o": K._np(p), "z": z, "x": perp(z), "what": "edge"}
+    return {"o": K._np(p), "z": z, "x": perp(z), "what": N_("edge")}
 
 
 def frame_to_json(fr):
