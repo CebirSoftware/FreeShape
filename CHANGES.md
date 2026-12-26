@@ -3,6 +3,9 @@
 
 ## Unreleased
 
+- **See the standard part before you insert it** — the Insert panel's Standard parts box shows the part of the type,
+  size and length chosen, drawn from above at an angle, with its name and sizes under it (ISO 4014 M8 × 55 · d 8,
+  s 13, k 5.3), and follows each change of the choice.
 - **Ball bearings name their standard** — the deep groove ball bearings (623 to 6205) are listed as DIN 625-1, the
   standard their sizes are from; the sizes were checked against two published tables and are unchanged.
 - **The library windows can be translated** — the Profile library and Standard parts library windows' text, and

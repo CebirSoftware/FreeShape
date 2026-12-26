@@ -164,7 +164,8 @@ def unbuilt(fam) -> str:
 
 
 class PartPicture(QWidget):
-    """The part of the size being looked at, drawn from above at an angle; or why it can't be made."""
+    """The part of the size being looked at, drawn from above at an angle; or why it can't be made. (The Insert
+    panel shows the part about to be inserted with one too.)"""
     MARGIN = 12
     # looking from the front right, above: the screen's x and y, and the way to the eye
     EX = np.array([1.0, 1.0, 0.0]) / math.sqrt(2)
@@ -172,11 +173,11 @@ class PartPicture(QWidget):
     EYE = np.array([1.0, -1.0, 1.0]) / math.sqrt(3)
     LIGHT = np.array([0.4, -0.7, 1.0]) / np.linalg.norm([0.4, -0.7, 1.0])
 
-    def __init__(self):
+    def __init__(self, width=170, height=170):
         super().__init__()
         self.tris, self.message = [], ""                # [(screen points (3, 2), shade 0..1)], far ones first
         self.color = QColor(theme.ACCENT)
-        self.setFixedSize(170, 170)
+        self.setFixedSize(width, height)
 
     def show_part(self, spec):
         """spec: the part as stdparts.family_spec() gives it, or None when the row isn't a size yet."""
