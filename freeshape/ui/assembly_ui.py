@@ -1045,24 +1045,36 @@ class MoveDialog(QFrame):
 
 # =========================================================================== bill of materials
 
+BOM_COLUMNS = ["Item", "Part", "Quantity", "From", "Material", "Volume (mm³)", "Mass (g)", "Total mass (g)"]
+
+
+def _mass_g(row, total=False):
+    m = row.get("mass")
+    return None if m is None else m * row["qty"] if total else m
+
+
 class BomDialog(QDialog):
+    """The assembly's bill of materials: each part's material (right-click a part in its Part Studio ▸ Material…)
+    and its mass in it."""
+
     def __init__(self, parent, doc):
         super().__init__(parent)
         self.setWindowTitle(f"Bill of materials — {doc.name}")
-        self.resize(720, 380)
+        self.resize(900, 380)
         self.rows = doc.bom()
         lay = QVBoxLayout(self)
-        t = QTableWidget(len(self.rows), 6)
-        t.setHorizontalHeaderLabels(["Item", "Part", "Quantity", "From", "Volume (mm³)", "Mass PLA (g)"])
+        t = self.table = QTableWidget(len(self.rows), len(BOM_COLUMNS))
+        t.setHorizontalHeaderLabels(BOM_COLUMNS)
         t.verticalHeader().setVisible(False)
         t.setEditTriggers(QAbstractItemView.NoEditTriggers)
         for r, row in enumerate(self.rows):
-            vals = [str(r + 1), row["name"], str(row["qty"]), row["source"],
+            m, mt = _mass_g(row), _mass_g(row, total=True)
+            vals = [str(r + 1), row["name"], str(row["qty"]), row["source"], row.get("material") or "—",
                     fmt(row["volume"], 1) if row["volume"] is not None else "—",
-                    fmt(row["volume"] * 1.24e-3, 2) if row["volume"] is not None else "—"]
+                    fmt(m, 2) if m is not None else "—", fmt(mt, 2) if mt is not None else "—"]
             for c, v in enumerate(vals):
                 it = QTableWidgetItem(v)
-                if c in (0, 2, 4, 5):
+                if c in (0, 2, 5, 6, 7):
                     it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
                 it.setToolTip(", ".join(row["instances"]))
                 t.setItem(r, c, it)
@@ -1070,8 +1082,9 @@ class BomDialog(QDialog):
         t.resizeColumnsToContents()
         t.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
         lay.addWidget(t)
-        total = sum(r["qty"] for r in self.rows)
-        lay.addWidget(QLabel(f"{len(self.rows)} different part(s), {total} in total"))
+        self.summary = QLabel(self.summary_text())
+        self.summary.setWordWrap(True)
+        lay.addWidget(self.summary)
         row = QHBoxLayout()
         row.addStretch(1)
         cp = QPushButton("Copy")
@@ -1086,12 +1099,29 @@ class BomDialog(QDialog):
         row.addWidget(close)
         lay.addLayout(row)
 
+    def summary_text(self):
+        """"3 different part(s), 7 in total · total mass 1.23 kg", and which parts have no material yet."""
+        total = sum(r["qty"] for r in self.rows)
+        out = f"{len(self.rows)} different part(s), {total} in total"
+        known = [r for r in self.rows if r.get("mass") is not None]
+        if known:
+            g = sum(_mass_g(r, total=True) for r in known)
+            out += " · total mass " + (f"{fmt(g / 1000, 3)} kg" if g >= 1000 else f"{fmt(g, 2)} g")
+        missing = [r["name"] for r in self.rows if r.get("mass") is None]
+        if missing and known:
+            out += f" — without {', '.join(missing)}, which have no material"
+        elif missing:
+            out += " · no material given yet (right-click a part in its Part Studio ▸ Material…)"
+        return out
+
     def csv(self, sep=","):
-        out = [sep.join(["Item", "Part", "Quantity", "From", "Volume (mm3)", "Mass PLA (g)"])]
+        out = [sep.join(["Item", "Part", "Quantity", "From", "Material", "Volume (mm3)", "Mass (g)",
+                         "Total mass (g)"])]
         for r, row in enumerate(self.rows):
-            v = row["volume"]
-            cells = [str(r + 1), row["name"], str(row["qty"]), row["source"],
-                     f"{v:.1f}" if v is not None else "", f"{v * 1.24e-3:.2f}" if v is not None else ""]
+            v, m, mt = row["volume"], _mass_g(row), _mass_g(row, total=True)
+            cells = [str(r + 1), row["name"], str(row["qty"]), row["source"], row.get("material") or "",
+                     f"{v:.1f}" if v is not None else "", f"{m:.2f}" if m is not None else "",
+                     f"{mt:.2f}" if mt is not None else ""]
             if sep == ",":
                 cells = ['"%s"' % c.replace('"', '""') if ("," in c or '"' in c) else c for c in cells]
             out.append(sep.join(cells))
@@ -1771,7 +1801,8 @@ class AssemblyController:
         m.addAction("Duplicate", lambda: self.duplicate(ids))
         if inst["source"].get("kind") == "studio":
             m.addAction("Open Part Studio", lambda: self.open_source(iid))
-        m.addAction("Mass properties", lambda: self.w._mass_props_shape(inst["name"], doc.world_shape(iid)))
+        m.addAction("Mass properties", lambda: self.w._mass_props_shape(inst["name"], doc.world_shape(iid),
+                                                                        doc.instance_material(inst)))
         dof = doc.instance_dof(iid)
         a = m.addAction(f"Degrees of freedom: {dof}" + (" (fixed)" if inst.get("fixed") else ""))
         a.setEnabled(False)

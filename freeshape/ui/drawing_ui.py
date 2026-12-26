@@ -652,6 +652,8 @@ class SheetDialog(QDialog):
             e = QLineEdit(str(doc.title.get(key, "")))
             if key == "title":
                 e.setPlaceholderText(doc.name)
+            elif key == "material" and doc.model_material():
+                e.setPlaceholderText(doc.model_material())        # (the parts' own, shown until one is typed)
             self.fields[key] = e
             f.addRow(label, e)
         lay.addLayout(f)

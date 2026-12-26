@@ -31,6 +31,7 @@ class Material:
     density: float      # g/cm³
     yield_strength: float   # MPa (tensile yield, or tensile strength for plastics that don't yield clearly)
     k: float = 0.0          # thermal conductivity, W/(m·K)
+    strength: str = "yield"     # what yield_strength is: "yield", or "tensile" when that's all that's known
 
 
 MATERIALS = {m.name: m for m in (
@@ -48,6 +49,48 @@ MATERIALS = {m.name: m for m in (
     Material("Nylon PA12", 1700, 0.39, 1.01, 48, 0.25),
     Material("Polycarbonate", 2400, 0.37, 1.20, 62, 0.20),
 )}
+
+
+def from_library(mat) -> Material:
+    """A material of the material library (materials.py) as the simulation takes it: its yield strength, or its
+    tensile strength when it gives none (as for plastics above); a value it doesn't give is 0 (see material())."""
+    from . import materials as M
+
+    def v(key):
+        x = M.value(mat, key)
+        return float(x) if x is not None else 0.0
+    strength = "yield" if v("yield") else "tensile"
+    return Material(mat["name"], v("E"), v("nu"), v("density"), v("yield") or v("tensile"), v("k"), strength)
+
+
+def library_materials() -> dict:
+    """{name: material library entry}: the library's materials a simulation can use (stiffness and density
+    known), under their (untranslated) names."""
+    from . import materials as M
+    return {m["name"]: m for m in M.materials().values()
+            if all(M.value(m, k) is not None for k in ("E", "nu", "density"))}
+
+
+def material(name, kind=None) -> Material:
+    """The material of that name: one of MATERIALS, or of the material library (by name or id). kind "stress" or
+    "heat" also checks it has what that needs. Raises SimulationError."""
+    from . import materials as M
+    if name in MATERIALS:
+        return MATERIALS[name]
+    mat = next((m for m in M.materials().values() if name in (m["name"], m["id"])), None)
+    if mat is None:
+        raise SimulationError(f"Unknown material {name!r}")
+    lack = [what for key, what in (("E", "Young's modulus"), ("nu", "Poisson's ratio"), ("density", "density"))
+            if M.value(mat, key) is None]
+    out = from_library(mat)
+    if kind == "stress" and not out.yield_strength:
+        lack.append("yield or tensile strength")
+    if kind == "heat" and not out.k:
+        lack.append("thermal conductivity")
+    if lack:
+        raise SimulationError(f"{mat['name']} has no {' and no '.join(lack)} in the material library, so it can't "
+                              "be simulated")
+    return out
 
 
 @dataclass
@@ -209,10 +252,7 @@ def run(shape, setup: Setup, progress=None) -> Result:
     from . import elasticity
 
     say = progress or (lambda text: None)
-    try:
-        mat = MATERIALS[setup.material]
-    except KeyError:
-        raise SimulationError(f"Unknown material {setup.material!r}") from None
+    mat = material(setup.material, "stress")
     if not setup.supports:
         raise SimulationError("Fix at least one face, or the part would fly away")
     if not setup.loads or not any(any(ld.force) or ld.pressure or ld.normal_force for ld in setup.loads):
@@ -314,7 +354,7 @@ def save_result(res: Result, path):
 def load_result(path) -> Result:
     d = np.load(path, allow_pickle=False)
     return Result(nodes=d["nodes"], tets=d["tets"], surface=d["surface"], surface_face=d["surface_face"],
-                  displacement=d["displacement"], von_mises=d["von_mises"], material=MATERIALS[str(d["material"])])
+                  displacement=d["displacement"], von_mises=d["von_mises"], material=material(str(d["material"])))
 
 
 def setup_to_dict(setup: Setup) -> dict:
@@ -390,10 +430,7 @@ def run_heat(shape, setup: HeatSetup, progress=None) -> HeatResult:
     from skfem.helpers import dot, grad
 
     say = progress or (lambda text: None)
-    try:
-        mat = MATERIALS[setup.material]
-    except KeyError:
-        raise SimulationError(f"Unknown material {setup.material!r}") from None
+    mat = material(setup.material, "heat")
     if not (setup.heat_faces and setup.power) and not setup.fixed_faces:
         raise SimulationError("Put heat into a face (and say how many watts), or hold a face at a temperature")
 
@@ -510,7 +547,7 @@ def load_any_result(path):
     if "kind" in d.files and str(d["kind"]) == "heat":
         p, a, ht, c = (float(x) for x in d["numbers"])
         return HeatResult(nodes=d["nodes"], tets=d["tets"], surface=d["surface"], surface_face=d["surface_face"],
-                          temperature=d["temperature"], material=MATERIALS[str(d["material"])], power=p, ambient=a,
+                          temperature=d["temperature"], material=material(str(d["material"])), power=p, ambient=a,
                           heat_face_temp=ht, cooled=c)
     return load_result(path)
 

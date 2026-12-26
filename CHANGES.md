@@ -3,6 +3,28 @@
 
 ## Unreleased
 
+- **Nesting and Part weights with the material library**: Nest for cutting lists the material library's materials
+  (3D printing filaments left out) and starts with the one the parts of that thickness are all made of, else
+  S235JR. The Part weights example plugin gives each part's weight in its own material and the total, and what
+  they would weigh in common library materials.
+- **Simulation with the material library**: the Simulation panel's Material is the part's own by default (right-click
+  ▸ Material…; Steel S235 while it has none, as the note under it says), and lists the material library's materials
+  after its own. A material the library gives no yield strength is judged against its tensile strength, and the
+  result says so; one that lacks what the simulation needs (stiffness, strength for stress, conductivity for heat)
+  is refused before running, naming what it lacks.
+- **Materials in assemblies and drawings**: the bill of materials has Material, Mass and Total mass columns (in
+  place of Mass PLA), and the total mass of the assembly, naming the parts without a material; the CSV and copy
+  have them too. An assembly keeps each part's material with its link, so it knows it while the Part Studio is
+  closed. Mass properties of a part in an assembly use its material. A drawing's parts list has MATERIAL and
+  MASS columns when its parts have a material, and the title block's Material shows the parts' material when
+  they're all made of the same, until you type one.
+- **A part's material and coating** (right-click a part ▸ Material…, for one part or several): a material from
+  the material library, a coating meant for it and the coating's class. They are kept with the part in the Part
+  Studio and its file, in one undo step; the part can take the material's (or the coating's) colour. The dialog
+  shows the material's density, Young's modulus and yield strength, and the part's mass. Mass properties now give
+  the part's mass in its material, the coating's share included (volume × density + surface × the coating's mass
+  per area); a part without a material still shows its mass in PLA and in aluminium. A material your library
+  doesn't have is kept and said.
 - **More alloys in the material library** (77 materials): nickel alloys 625, 718, 400, C-276 and 600 (Special
   Metals and VDM sheets); tool steels 1.2379, 1.2842, 1.2344 and 1.2312, spring steel 51CrV4 and case-hardening
   steel 16MnCr5 as delivered and case hardened; zinc die-casting alloys Zamak 3 and 5; magnesium AZ31B-H24 and
