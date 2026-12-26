@@ -163,7 +163,7 @@ class DrawingDoc:
         self.listeners = []
         self.resolver = None                 # callable(source) -> TopoDS shape (set by the main window)
         self.bom_resolver = None             # callable(source) -> [{"name", "qty", "mass", "shapes"}] (parts list)
-        self.bom: list[dict] = []            # parts list rows: {"item", "name", "qty", "mass"} (saved in the file)
+        self.bom: list[dict] = []            # parts list rows: {"item", "name", "qty", "mass", "material"} (saved)
         self._bom_shapes: list = []          # each row's shapes, placed as in the model
         self.source = None                   # what the drawing shows (see the main window's resolver)
         self.sheet = {"size": "A3", "portrait": False, "scale": 1.0, "projection": "first"}
@@ -294,7 +294,7 @@ class DrawingDoc:
         except Exception:
             return
         self.bom = [{"item": i + 1, "name": r.get("name", "?"), "qty": int(r.get("qty", 1)),
-                     "mass": r.get("mass")} for i, r in enumerate(rows)]
+                     "mass": r.get("mass"), "material": r.get("material") or ""} for i, r in enumerate(rows)]
         self._bom_shapes = [list(r.get("shapes", [])) for r in rows]
 
     def add_bom_table(self, pos=None, checkpoint=True):
@@ -432,12 +432,17 @@ class DrawingDoc:
         return len(todo)
 
     def _bom_items(self, out, a):
-        """The parts list: a table with ITEM / PART / QTY (and MASS when known), its bottom-right corner at pos."""
+        """The parts list: a table with ITEM / PART / QTY (and MATERIAL and MASS when known), its bottom-right corner
+        at pos."""
         rows = self.bom
         show_mass = any(r.get("mass") for r in rows)
+        show_material = any(r.get("material") for r in rows)
         h = 7.0
         name_w = max([len(str(r["name"])) for r in rows] + [10]) * TEXT_H * 0.62 + 6
         cols = [("ITEM", 14.0, "center"), ("PART", min(max(name_w, 50.0), 140.0), "left"), ("QTY", 14.0, "center")]
+        if show_material:
+            mat_w = max([len(str(r.get("material") or "")) for r in rows] + [10]) * TEXT_H * 0.9 * 0.62 + 6
+            cols.append(("MATERIAL", min(max(mat_w, 30.0), 110.0), "left"))
         if show_mass:
             cols.append(("MASS (g)", 24.0, "right"))
         W = sum(c[1] for c in cols)
@@ -471,8 +476,10 @@ class DrawingDoc:
             cell(0, k + 1, r["item"])
             cell(1, k + 1, r["name"])
             cell(2, k + 1, r["qty"])
+            if show_material:
+                cell(3, k + 1, r.get("material") or "")
             if show_mass:
-                cell(3, k + 1, fmt_value(r["mass"], 1) if r.get("mass") else "")
+                cell(len(cols) - 1, k + 1, fmt_value(r["mass"], 1) if r.get("mass") else "")
 
     def _balloon_items(self, out, a):
         v = self.view(a.get("view"))
@@ -1226,7 +1233,15 @@ class DrawingDoc:
             return self.sheet.get("size", "A3")
         if key == "title" and not self.title.get("title"):
             return self.name
+        if key == "material" and not self.title.get("material"):
+            return self.model_material()
         return str(self.title.get(key, ""))
+
+    def model_material(self) -> str:
+        """What the parts drawn are made of, when they are all made of the same (their material, right-click ▸
+        Material… in the Part Studio); "" otherwise. The title block shows it until you type a material there."""
+        made = {r.get("material") or "" for r in self.bom}
+        return made.pop() if len(made) == 1 else ""
 
     def _title_block(self, out, W, H):
         x0, y0 = W - MARGIN - TB_W, MARGIN

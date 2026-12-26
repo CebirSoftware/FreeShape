@@ -4693,7 +4693,19 @@ class MainWindow(QMainWindow):
         return asm
 
     def _drawing_bom(self, src):
-        """A drawing's parts list: one row per different part with how many are used, and where they are."""
+        """A drawing's parts list: one row per different part with how many are used, where they are, and its
+        material and the mass of one in it (when it has a material)."""
+        from .. import materials as M
+
+        def made_of(row, shape, chosen):
+            row["material"] = M.chosen_text(chosen)
+            if chosen:
+                try:
+                    mp = K.mass_props(shape)
+                    row["mass"] = M.chosen_mass(mp["volume"], mp["area"], chosen)
+                except Exception:                          # (a part that can't be measured has no mass)
+                    row["mass"] = None
+            return row
         if src.get("kind") == "assembly":
             asm = self._drawing_assembly(src)
             rows, order = {}, []
@@ -4705,7 +4717,8 @@ class MainWindow(QMainWindow):
                     nm = inst.get("part_name") or inst["name"]
                     if inst["source"].get("config"):
                         nm += f" ({inst['source']['config']})"
-                    rows[key] = {"name": nm, "qty": 0, "shapes": []}
+                    rows[key] = made_of({"name": nm, "qty": 0, "shapes": []}, asm.parts[inst["id"]].shape,
+                                        asm.instance_material(inst))
                     order.append(key)
                 rows[key]["qty"] += 1
                 rows[key]["shapes"].append(K.located(asm.parts[inst["id"]].shape,
@@ -4721,7 +4734,8 @@ class MainWindow(QMainWindow):
         else:
             pid = studio.part_id(src["part"]) if hasattr(studio, "part_id") else src["part"]
             parts = [st.parts[pid]] if pid in st.parts else []
-        return [{"name": p.name, "qty": 1, "shapes": [p.shape]} for p in parts]
+        return [made_of({"name": p.name, "qty": 1, "shapes": [p.shape]}, p.shape, studio.part_material(p.id) if
+                        hasattr(studio, "part_material") else {}) for p in parts]
 
     def _resolve_drawing_source(self, src):
         """The shape a drawing shows (kept as the same object while the model is unchanged, so views aren't
@@ -4873,6 +4887,11 @@ class MainWindow(QMainWindow):
         p = state.parts.get(src.get("part"))
         if p is None:
             raise K.KernelError(f"The part no longer exists in “{studio.name}”")
+        chosen = {k: v for k, v in studio.part_material(p.id).items() if v} if hasattr(studio, "part_material") else {}
+        if chosen:                                         # (kept with the link: the assembly knows it when the
+            src["material"] = chosen                       # Part Studio isn't open)
+        else:
+            src.pop("material", None)
         return p
 
     def _update_link_paths(self, asm):

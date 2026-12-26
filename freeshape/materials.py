@@ -587,3 +587,29 @@ def part_mass(volume, area, mat, coat=None, designation=None):
     per_area = mass_per_area(coat, designation) if coat else None
     coating = area * 1e-6 * per_area if per_area else 0.0
     return volume * 1e-3 * rho + coating, coating
+
+
+def chosen_text(chosen) -> str:
+    """What a part is made of, on a line: "S235JR + Hot-dip galvanizing steel > 6 mm"; "" for nothing. `chosen` is
+    {"material", "coating", "coating_class"} (ids, as Document.part_material gives them); an id the library doesn't
+    have is shown as it is."""
+    chosen = chosen or {}
+    if not chosen.get("material") and not chosen.get("coating"):
+        return ""
+    mat = get(chosen["material"]) if chosen.get("material") else None
+    out = shown_name(mat) if mat else (chosen.get("material") or "")
+    if chosen.get("coating"):
+        coat = get_coating(chosen["coating"])
+        out = (out + " + " if out else "") + (shown_name(coat) if coat else chosen["coating"])
+        if chosen.get("coating_class"):
+            out += " " + chosen["coating_class"]
+    return out
+
+
+def chosen_mass(volume, area, chosen):
+    """Grams of a part of `volume` mm³ and surface `area` mm² made of what `chosen` names (see chosen_text), the
+    coating included; None if its material (or its density) isn't known."""
+    chosen = chosen or {}
+    mat = get(chosen["material"]) if chosen.get("material") else None
+    coat = get_coating(chosen["coating"]) if chosen.get("coating") else None
+    return part_mass(volume, area, mat, coat, chosen.get("coating_class"))[0]

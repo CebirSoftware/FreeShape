@@ -3,6 +3,12 @@
 
 ## Unreleased
 
+- **Materials in assemblies and drawings**: the bill of materials has Material, Mass and Total mass columns (in
+  place of Mass PLA), and the total mass of the assembly, naming the parts without a material; the CSV and copy
+  have them too. An assembly keeps each part's material with its link, so it knows it while the Part Studio is
+  closed. Mass properties of a part in an assembly use its material. A drawing's parts list has MATERIAL and
+  MASS columns when its parts have a material, and the title block's Material shows the parts' material when
+  they're all made of the same, until you type one.
 - **A part's material and coating** (right-click a part ▸ Material…, for one part or several): a material from
   the material library, a coating meant for it and the coating's class. They are kept with the part in the Part
   Studio and its file, in one undo step; the part can take the material's (or the coating's) colour. The dialog

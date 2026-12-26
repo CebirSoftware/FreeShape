@@ -1628,8 +1628,15 @@ class AssemblyDoc:
         from .interference import overlaps
         return overlaps({i["id"]: self.world_shape(i["id"]) for i in self.visible_instances()}, progress)
 
+    def instance_material(self, inst) -> dict:
+        """{"material", "coating", "coating_class"} of the instance's part, as its Part Studio gives it (kept with the
+        link, so known while the Part Studio is closed); {} if none."""
+        return dict(inst["source"].get("material") or {})
+
     def bom(self):
-        """Bill of materials: one row per distinct part, with how many times it is used."""
+        """Bill of materials: one row per distinct part, with how many times it is used, its material ("" if none)
+        and the mass of one in it (grams; None without a material or its density)."""
+        from . import materials as M
         rows = {}
         for inst in self.instances:
             src = inst["source"]
@@ -1642,13 +1649,19 @@ class AssemblyDoc:
             nm = inst.get("part_name") or inst["name"]
             if src.get("config"):
                 nm += f" ({src['config']})"
-            r = rows.setdefault(key, {"name": nm, "source": where, "qty": 0,
-                                      "volume": None, "instances": []})
+            chosen = self.instance_material(inst)
+            r = rows.setdefault(key, {"name": nm, "source": where, "qty": 0, "volume": None, "instances": [],
+                                      "material": M.chosen_text(chosen), "mass": None})
             r["qty"] += 1
             r["instances"].append(inst["name"])
             if r["volume"] is None and p is not None:
                 try:
-                    r["volume"] = K.volume(p.shape)
+                    if chosen:
+                        mp = K.mass_props(p.shape)
+                        r["volume"] = mp["volume"]
+                        r["mass"] = M.chosen_mass(mp["volume"], mp["area"], chosen)
+                    else:
+                        r["volume"] = K.volume(p.shape)
                 except Exception:
                     pass
         return list(rows.values())
