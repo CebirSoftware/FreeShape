@@ -3402,7 +3402,7 @@ Sınırı aşan bir ölçü kaydedilmez; Çerçeve penceresindeki özel bir öl�
     </message>
     <message>
         <source>Import a size table</source>
-        <translation>Ölçü tablosu içe aktar</translation>
+        <translation>Ölçü tablosunu içe aktar</translation>
     </message>
     <message>
         <source>Size table (*.csv *.txt)</source>
@@ -3513,7 +3513,7 @@ Sınırı aşan bir ölçü kaydedilmez; Çerçeve penceresindeki özel bir öl�
     <message>
         <source>Fine</source>
         <comment>a mesh</comment>
-        <translation>İnce</translation>
+        <translation>Detaylı</translation>
     </message>
     <message>
         <source>Still air</source>
@@ -3692,7 +3692,7 @@ Sınırı aşan bir ölçü kaydedilmez; Çerçeve penceresindeki özel bir öl�
     </message>
     <message>
         <source>Finer is more accurate (especially round small fillets and holes) and slower</source>
-        <translation>Daha ince ağ daha doğru (özellikle küçük yuvarlak radyuslarda ve deliklerde) ama daha yavaştır</translation>
+        <translation>Daha detaylı daha doğru (özellikle küçük yuvarlak radyuslarda ve deliklerde) ama daha yavaştır</translation>
     </message>
     <message>
         <source>Mesh</source>
