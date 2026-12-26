@@ -443,44 +443,45 @@
     </message>
     <message>
         <source>Save profile to library</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer le profil dans la bibliothèque</translation>
     </message>
     <message>
         <source>One of your families of this kind, or the name of a new one</source>
-        <translation type="unfinished"></translation>
+        <translation>Une de vos familles de ce type, ou le nom d’une nouvelle</translation>
     </message>
     <message>
         <source>Parametric: the family keeps the sketch, and each size is a row of values for its variables — more sizes are added in the Profile library window.
 Outline: the section as it is now.</source>
-        <translation type="unfinished"></translation>
+        <translation>Paramétrique : la famille garde l’esquisse, et chaque taille est une ligne de valeurs de ses variables — d’autres tailles s’ajoutent dans la fenêtre Bibliothèque de profilés.
+Contour : la section telle qu’elle est maintenant.</translation>
     </message>
     <message>
         <source>Parametric: sizes from {variables}</source>
-        <translation type="unfinished"></translation>
+        <translation>Paramétrique : tailles à partir de {variables}</translation>
     </message>
     <message>
         <source>Outline: the section as it is now</source>
-        <translation type="unfinished"></translation>
+        <translation>Contour : la section telle qu’elle est maintenant</translation>
     </message>
     <message>
         <source>What the section is called in the family: the Size in the Frame dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Le nom de la section dans la famille : la Taille dans la boîte de dialogue Ossature</translation>
     </message>
     <message>
         <source>Keep as</source>
-        <translation type="unfinished"></translation>
+        <translation>Garder comme</translation>
     </message>
     <message>
         <source>Family</source>
-        <translation type="unfinished"></translation>
+        <translation>Famille</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nom</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <source>{n} row</source>
@@ -992,7 +993,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Show seam edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher les arêtes de couture</translation>
     </message>
     <message>
         <source>Perspective view</source>
@@ -1148,7 +1149,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériau…</translation>
     </message>
     <message>
         <source>Check interference</source>
@@ -1236,39 +1237,39 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material: {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériau : {name}</translation>
     </message>
     <message>
         <source>Mass: {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse : {mass}</translation>
     </message>
     <message>
         <source>Material: {id} isn&apos;t in your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériau : {id} n’est pas dans votre bibliothèque de matériaux</translation>
     </message>
     <message>
         <source>Mass (PLA, 1.24 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse (PLA, 1,24 g/cm³) : {mass} g</translation>
     </message>
     <message>
         <source>Mass (aluminium, 2.7 g/cm³): {mass} g</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse (aluminium, 2,7 g/cm³) : {mass} g</translation>
     </message>
     <message>
         <source>Volume: {v}</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume : {v}</translation>
     </message>
     <message>
         <source>Surface area: {a}</source>
-        <translation type="unfinished"></translation>
+        <translation>Aire de surface : {a}</translation>
     </message>
     <message>
         <source>Centre of mass: ({x}, {y}, {z}) {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>Centre de masse : ({x}, {y}, {z}) {unit}</translation>
     </message>
     <message>
         <source>Bounding box: {x} × {y} × {z} {unit}</source>
-        <translation type="unfinished"></translation>
+        <translation>Boîte englobante : {x} × {y} × {z} {unit}</translation>
     </message>
     <message>
         <source>Make driving</source>
@@ -1997,7 +1998,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Profile library — the sections Frame offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de profilés — les sections proposées par Ossature : vos propres tailles et familles</translation>
     </message>
     <message>
         <source>Sheet metal — a flat sheet from a sketch (thickness, bend radius, K-factor)</source>
@@ -2041,7 +2042,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Material library — what parts can be made of and the coatings they can have: density, strength, heat, each value with its source</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de matériaux — ce dont les pièces peuvent être faites et les revêtements qu’elles peuvent avoir : densité, résistance, comportement thermique, chaque valeur avec sa source</translation>
     </message>
     <message>
         <source>Variable — a #name for any dimension: a length, angle, number or text, or measured from the model (it follows the model)</source>
@@ -2093,7 +2094,7 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de pièces standard — les vis, écrous et rondelles proposés par Insérer : vos propres tailles et familles</translation>
     </message>
     <message>
         <source>Move / rotate the selected parts by exact amounts</source>
@@ -2525,378 +2526,381 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>its outline can&apos;t be read</source>
-        <translation type="unfinished"></translation>
+        <translation>son contour ne peut pas être lu</translation>
     </message>
     <message>
         <source>No size to show</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune taille à afficher</translation>
     </message>
     <message>
         <source>Profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de profilés</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same sketch, with a size table of its own.
 A family of another shape comes from a sketch: draw it, use it as a Frame&apos;s profile and Save to library there.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une famille à vous qui commence comme une copie de celle-ci : la même esquisse, avec son propre tableau de tailles.
+Une famille d’une autre forme vient d’une esquisse : dessinez-la, utilisez-la comme profil d’une Ossature et choisissez Enregistrer dans la bibliothèque à cet endroit.</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Frame tool&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>Le nom de la famille dans la liste Type de l’outil Ossature</translation>
     </message>
     <message>
         <source>What a frame part&apos;s name starts with: &quot;SHS&quot; gives &quot;SHS 40x40x3 - 500 mm&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Le début du nom d’une pièce d’ossature : « SHS » donne « SHS 40x40x3 - 500 mm »</translation>
     </message>
     <message>
         <source>The standard the sizes are from; the cut list&apos;s Standard column</source>
-        <translation type="unfinished"></translation>
+        <translation>La norme d’où viennent les tailles ; la colonne Norme de la liste de débit</translation>
     </message>
     <message>
         <source>What frames and scripts know the family by. Frames made with another id keep the sizes they were made with.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ce par quoi les ossatures et les scripts reconnaissent la famille. Les ossatures faites avec un autre id gardent les tailles avec lesquelles elles ont été faites.</translation>
     </message>
     <message>
         <source>The size a new frame of this family starts with</source>
-        <translation type="unfinished"></translation>
+        <translation>La taille par laquelle commence une nouvelle ossature de cette famille</translation>
     </message>
     <message>
         <source>In part names</source>
-        <translation type="unfinished"></translation>
+        <translation>Dans les noms de pièce</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>Id</translation>
     </message>
     <message>
         <source>Kind</source>
-        <translation type="unfinished"></translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Default size</source>
-        <translation type="unfinished"></translation>
+        <translation>Taille par défaut</translation>
     </message>
     <message>
         <source>A size to a row: its name and the sketch&apos;s variables (lengths in mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une taille par ligne : son nom et les variables de l’esquisse (longueurs en mm). Collez des lignes copiées d’un tableur avec Ctrl+V.</translation>
     </message>
     <message>
         <source>Limits the sizes must keep</source>
-        <translation type="unfinished"></translation>
+        <translation>Limites que les tailles doivent respecter</translation>
     </message>
     <message>
         <source>A limit to a line: two expressions of the sketch&apos;s variables with &lt; or &gt; between them and, after a colon, what to say of a size that doesn&apos;t keep it.
     #t &lt; #w / 2 : The wall must be less than half the width
 A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dialog is refused with the same words.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une limite par ligne : deux expressions des variables de l’esquisse avec &lt; ou &gt; entre elles et, après un deux-points, ce qu’il faut dire d’une taille qui ne la respecte pas.
+    #t &lt; #w / 2 : La paroi doit faire moins de la moitié de la largeur
+Une taille qui enfreint une limite n’est pas enregistrée, et une taille personnalisée dans la boîte de dialogue Ossature est refusée avec les mêmes mots.</translation>
     </message>
     <message>
         <source>Add size</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajouter une taille</translation>
     </message>
     <message>
         <source>Remove size</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer la taille</translation>
     </message>
     <message>
         <source>Take out the rows selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Retirer les lignes sélectionnées</translation>
     </message>
     <message>
         <source>Families from a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Familles depuis un fichier de bibliothèque (JSON)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes from a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Tailles de cette famille depuis un tableur (CSV)…</translation>
     </message>
     <message>
         <source>This family&apos;s sizes for a spreadsheet (CSV)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Tailles de cette famille pour un tableur (CSV)…</translation>
     </message>
     <message>
         <source>This family as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Cette famille en fichier de bibliothèque (JSON)…</translation>
     </message>
     <message>
         <source>Your library as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Votre bibliothèque en fichier de bibliothèque (JSON)…</translation>
     </message>
     <message>
         <source>Write your library; the Frame tool offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrire votre bibliothèque ; l’outil Ossature la propose aussitôt</translation>
     </message>
     <message>
         <source>yours</source>
-        <translation type="unfinished"></translation>
+        <translation>à vous</translation>
     </message>
     <message>
         <source>changed</source>
-        <translation type="unfinished"></translation>
+        <translation>modifié</translation>
     </message>
     <message>
         <source>The sketch&apos;s variable #{name}</source>
-        <translation type="unfinished"></translation>
+        <translation>La variable #{name} de l’esquisse</translation>
     </message>
     <message>
         <source>Sections saved from sketches (the Frame dialog&apos;s Save to library). They can be renamed and removed here; a new one comes from a sketch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sections enregistrées depuis des esquisses (Enregistrer dans la bibliothèque, dans la boîte de dialogue Ossature). Elles peuvent être renommées et supprimées ici ; une nouvelle vient d’une esquisse.</translation>
     </message>
     <message>
         <source>The columns are the variables of the family&apos;s sketch: {names}</source>
-        <translation type="unfinished"></translation>
+        <translation>Les colonnes sont les variables de l’esquisse de la famille : {names}</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Restaurer</translation>
     </message>
     <message>
         <source>Put the built-in family back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>Remettre la famille intégrée telle que FreeShape la fournit</translation>
     </message>
     <message>
         <source>Take this family out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Retirer cette famille de votre bibliothèque</translation>
     </message>
     <message>
         <source>{where}: {what} must be a number, or a range such as 360 – 510</source>
-        <translation type="unfinished"></translation>
+        <translation>{where} : {what} doit être un nombre, ou une plage comme 360 – 510</translation>
     </message>
     <message>
         <source>Property</source>
-        <translation type="unfinished"></translation>
+        <translation>Propriété</translation>
     </message>
     <message>
         <source>Condition</source>
-        <translation type="unfinished"></translation>
+        <translation>Condition</translation>
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Source</translation>
     </message>
     <message>
         <source>What sort of value it is: a standard&apos;s nominal value or its minimum, a producer&apos;s typical value, a range, or one derived from published values</source>
-        <translation type="unfinished"></translation>
+        <translation>Le type de valeur : la valeur nominale ou minimale d’une norme, une valeur typique d’un fabricant, une plage, ou une valeur dérivée de valeurs publiées</translation>
     </message>
     <message>
         <source>Source says: {quote}</source>
-        <translation type="unfinished"></translation>
+        <translation>La source indique : {quote}</translation>
     </message>
     <message>
         <source>Material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de matériaux</translation>
     </message>
     <message>
         <source>Materials</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériaux</translation>
     </message>
     <message>
         <source>Coatings</source>
-        <translation type="unfinished"></translation>
+        <translation>Revêtements</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>Rechercher</translation>
     </message>
     <message>
         <source>One of your own that starts as a copy of this one</source>
-        <translation type="unfinished"></translation>
+        <translation>Un élément à vous qui commence comme une copie de celui-ci</translation>
     </message>
     <message>
         <source>What parts and scripts know it by</source>
-        <translation type="unfinished"></translation>
+        <translation>Ce par quoi les pièces et les scripts le reconnaissent</translation>
     </message>
     <message>
         <source>Its designation in the standard, and its material number</source>
-        <translation type="unfinished"></translation>
+        <translation>Sa désignation dans la norme, et son numéro de matériau</translation>
     </message>
     <message>
         <source>Other names it is known by, separated by semicolons</source>
-        <translation type="unfinished"></translation>
+        <translation>Autres noms sous lesquels il est connu, séparés par des points-virgules</translation>
     </message>
     <message>
         <source>How parts of it look</source>
-        <translation type="unfinished"></translation>
+        <translation>L’aspect des pièces qui en sont faites</translation>
     </message>
     <message>
         <source>the part keeps its own</source>
-        <translation type="unfinished"></translation>
+        <translation>la pièce garde la sienne</translation>
     </message>
     <message>
         <source>A coating whose colour is chosen for each part, such as a powder coat or a paint</source>
-        <translation type="unfinished"></translation>
+        <translation>Un revêtement dont la couleur est choisie pour chaque pièce, comme un thermolaquage ou une peinture</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Groupe</translation>
     </message>
     <message>
         <source>Designation</source>
-        <translation type="unfinished"></translation>
+        <translation>Désignation</translation>
     </message>
     <message>
         <source>Also known as</source>
-        <translation type="unfinished"></translation>
+        <translation>Aussi appelé</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Aspect</translation>
     </message>
     <message>
         <source>For</source>
-        <translation type="unfinished"></translation>
+        <translation>Pour</translation>
     </message>
     <message>
         <source>Classes the standard gives (each with its own values where they differ)</source>
-        <translation type="unfinished"></translation>
+        <translation>Classes données par la norme (chacune avec ses propres valeurs là où elles diffèrent)</translation>
     </message>
     <message>
         <source>Class</source>
-        <translation type="unfinished"></translation>
+        <translation>Classe</translation>
     </message>
     <message>
         <source>Add class</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajouter une classe</translation>
     </message>
     <message>
         <source>Remove class</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer la classe</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Notes</translation>
     </message>
     <message>
         <source>Materials and coatings from a library file (JSON)</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériaux et revêtements depuis un fichier de bibliothèque (JSON)</translation>
     </message>
     <message>
         <source>This one as a library file (JSON)…</source>
-        <translation type="unfinished"></translation>
+        <translation>Celui-ci en fichier de bibliothèque (JSON)…</translation>
     </message>
     <message>
         <source>Write your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrire votre bibliothèque</translation>
     </message>
     <message>
         <source>The id {id} is used twice</source>
-        <translation type="unfinished"></translation>
+        <translation>L’id {id} est utilisé deux fois</translation>
     </message>
     <message>
         <source>Also from its sources: {list}</source>
-        <translation type="unfinished"></translation>
+        <translation>Également d’après ses sources : {list}</translation>
     </message>
     <message>
         <source>Put the built-in one back as FreeShape has it</source>
-        <translation type="unfinished"></translation>
+        <translation>Remettre l’élément intégré tel que FreeShape le fournit</translation>
     </message>
     <message>
         <source>Take this one out of your library</source>
-        <translation type="unfinished"></translation>
+        <translation>Retirer celui-ci de votre bibliothèque</translation>
     </message>
     <message>
         <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
-        <translation type="unfinished"></translation>
+        <translation>Votre fichier de bibliothèque ne peut pas être utilisé ({why}). Enregistrer ici en commence un nouveau ; l’ancien fichier est conservé sous {name}.bak.</translation>
     </message>
     <message>
         <source>Changes not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifications pas encore enregistrées.</translation>
     </message>
     <message>
         <source>Your library: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>Votre bibliothèque : {path}</translation>
     </message>
     <message>
         <source>Saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistré.</translation>
     </message>
     <message>
         <source>Save the changes to your material library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer les modifications de votre bibliothèque de matériaux ?</translation>
     </message>
     <message>
         <source>Import a material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer une bibliothèque de matériaux</translation>
     </message>
     <message>
         <source>Material library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de matériaux (*.json)</translation>
     </message>
     <message>
         <source>{m} materials and {c} coatings from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{m} matériaux et {c} revêtements depuis {file}. Pas encore enregistrés.</translation>
     </message>
     <message>
         <source>Your library has nothing of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Votre bibliothèque n’a encore rien en propre.</translation>
     </message>
     <message>
         <source>Export your material library</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter votre bibliothèque de matériaux</translation>
     </message>
     <message>
         <source>Save the changes to your profile library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer les modifications de votre bibliothèque de profilés ?</translation>
     </message>
     <message>
         <source>Import a profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer une bibliothèque de profilés</translation>
     </message>
     <message>
         <source>Profile library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de profilés (*.json)</translation>
     </message>
     <message>
         <source>{n} families from {file}: {new} new, {old} in place of the ones here. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} familles depuis {file} : {new} nouvelles, {old} à la place de celles d’ici. Pas encore enregistrées.</translation>
     </message>
     <message>
         <source>{why}: they go in and out as library files.</source>
-        <translation type="unfinished"></translation>
+        <translation>{why} : ils s’importent et s’exportent comme fichiers de bibliothèque.</translation>
     </message>
     <message>
         <source>Import a size table</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer un tableau de tailles</translation>
     </message>
     <message>
         <source>Size table (*.csv *.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tableau de tailles (*.csv *.txt)</translation>
     </message>
     <message>
         <source>{file} can&apos;t be read: {why}</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} ne peut pas être lu : {why}</translation>
     </message>
     <message>
         <source>{n} sizes from {file}. Not saved yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} tailles depuis {file}. Pas encore enregistrées.</translation>
     </message>
     <message>
         <source>Written: {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrit : {path}</translation>
     </message>
     <message>
         <source>Export the size table</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter le tableau de tailles</translation>
     </message>
     <message>
         <source>Size table (*.csv)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tableau de tailles (*.csv)</translation>
     </message>
     <message>
         <source>Export the family</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter la famille</translation>
     </message>
     <message>
         <source>Your library has no families of its own yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Votre bibliothèque n’a encore aucune famille en propre.</translation>
     </message>
     <message>
         <source>Export your profile library</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter votre bibliothèque de profilés</translation>
     </message>
     <message>
         <source>The sections the Frame tool offers: change the size tables, add families of your own, import and export them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les sections proposées par l’outil Ossature : modifiez les tableaux de tailles, ajoutez vos propres familles, importez-les et exportez-les.</translation>
     </message>
     <message>
         <source>Helix</source>
@@ -3092,7 +3096,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>What parts can be made of and the coatings they can have: density, strength and heat, each value with its kind and source; add your own.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ce dont les pièces peuvent être faites et les revêtements qu’elles peuvent avoir : densité, résistance et comportement thermique, chaque valeur avec son type et sa source ; ajoutez les vôtres.</translation>
     </message>
     <message>
         <source>Derived</source>
@@ -3652,91 +3656,91 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier</translation>
     </message>
     <message>
         <source>Cast iron</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte</translation>
     </message>
     <message>
         <source>Stainless steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable</translation>
     </message>
     <message>
         <source>Aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium</translation>
     </message>
     <message>
         <source>Copper alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliages de cuivre</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished"></translation>
+        <translation>Magnésium</translation>
     </message>
     <message>
         <source>Titanium</source>
-        <translation type="unfinished"></translation>
+        <translation>Titane</translation>
     </message>
     <message>
         <source>Zinc alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliages de zinc</translation>
     </message>
     <message>
         <source>Nickel alloys</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliages de nickel</translation>
     </message>
     <message>
         <source>Timber</source>
-        <translation type="unfinished"></translation>
+        <translation>Bois</translation>
     </message>
     <message>
         <source>Plastics</source>
-        <translation type="unfinished"></translation>
+        <translation>Plastiques</translation>
     </message>
     <message>
         <source>3D printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Impression 3D</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>Autres</translation>
     </message>
     <message>
         <source>Young&apos;s modulus</source>
-        <translation type="unfinished"></translation>
+        <translation>Module de Young</translation>
     </message>
     <message>
         <source>Poisson&apos;s ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Coefficient de Poisson</translation>
     </message>
     <message>
         <source>Yield strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Limite d’élasticité</translation>
     </message>
     <message>
         <source>Tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Résistance à la traction</translation>
     </message>
     <message>
         <source>Elongation at break</source>
-        <translation type="unfinished"></translation>
+        <translation>Allongement à la rupture</translation>
     </message>
     <message>
         <source>Thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>Conductivité thermique</translation>
     </message>
     <message>
         <source>Thermal expansion</source>
-        <translation type="unfinished"></translation>
+        <translation>Dilatation thermique</translation>
     </message>
     <message>
         <source>Specific heat</source>
-        <translation type="unfinished"></translation>
+        <translation>Capacité thermique massique</translation>
     </message>
     <message>
         <source>Melting point</source>
-        <translation type="unfinished"></translation>
+        <translation>Température de fusion</translation>
     </message>
     <message>
         <source>Thickness</source>
@@ -3744,31 +3748,31 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Mass per area</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse surfacique</translation>
     </message>
     <message>
         <source>nominal</source>
-        <translation type="unfinished"></translation>
+        <translation>nominale</translation>
     </message>
     <message>
         <source>typical</source>
-        <translation type="unfinished"></translation>
+        <translation>typique</translation>
     </message>
     <message>
         <source>minimum</source>
-        <translation type="unfinished"></translation>
+        <translation>minimale</translation>
     </message>
     <message>
         <source>maximum</source>
-        <translation type="unfinished"></translation>
+        <translation>maximale</translation>
     </message>
     <message>
         <source>range</source>
-        <translation type="unfinished"></translation>
+        <translation>plage</translation>
     </message>
     <message>
         <source>derived</source>
-        <translation type="unfinished"></translation>
+        <translation>dérivée</translation>
     </message>
     <message>
         <source>Bend radius (inside)</source>
@@ -4876,371 +4880,371 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Structural steel S235JR</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier de construction S235JR</translation>
     </message>
     <message>
         <source>Structural steel S275JR</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier de construction S275JR</translation>
     </message>
     <message>
         <source>Structural steel S355J2</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier de construction S355J2</translation>
     </message>
     <message>
         <source>Cold-rolled steel sheet DC01</source>
-        <translation type="unfinished"></translation>
+        <translation>Tôle d’acier laminée à froid DC01</translation>
     </message>
     <message>
         <source>Galvanized steel sheet DX51D+Z</source>
-        <translation type="unfinished"></translation>
+        <translation>Tôle d’acier galvanisée DX51D+Z</translation>
     </message>
     <message>
         <source>Steel C45, normalised</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier C45, normalisé</translation>
     </message>
     <message>
         <source>Steel C45, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier C45, trempé et revenu</translation>
     </message>
     <message>
         <source>Steel 42CrMo4, quenched and tempered</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier 42CrMo4, trempé et revenu</translation>
     </message>
     <message>
         <source>Grey cast iron EN-GJL-250</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte grise EN-GJL-250</translation>
     </message>
     <message>
         <source>Ductile cast iron EN-GJS-400-15</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonte à graphite sphéroïdal EN-GJS-400-15</translation>
     </message>
     <message>
         <source>Stainless steel 1.4301 (304)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4301 (304)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4307 (304L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4307 (304L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4401 (316)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4401 (316)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4404 (316L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4404 (316L)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4305 (303)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4305 (303)</translation>
     </message>
     <message>
         <source>Stainless steel 1.4016 (430)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable 1.4016 (430)</translation>
     </message>
     <message>
         <source>Duplex stainless steel 1.4462 (2205)</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier inoxydable duplex 1.4462 (2205)</translation>
     </message>
     <message>
         <source>Aluminium EN AW-1050A H14</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-1050A H14</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5754 H22</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-5754 H22</translation>
     </message>
     <message>
         <source>Aluminium EN AW-5083 H111</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-5083 H111</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6060 T66</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-6060 T66</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6063 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-6063 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6061 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-6061 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-6082 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-6082 T6</translation>
     </message>
     <message>
         <source>Aluminium EN AW-7075 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium EN AW-7075 T6</translation>
     </message>
     <message>
         <source>Cast aluminium EN AC-42100 T6</source>
-        <translation type="unfinished"></translation>
+        <translation>Aluminium de fonderie EN AC-42100 T6</translation>
     </message>
     <message>
         <source>Copper Cu-ETP, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>Cuivre Cu-ETP, demi-dur</translation>
     </message>
     <message>
         <source>Free-cutting brass CuZn39Pb3</source>
-        <translation type="unfinished"></translation>
+        <translation>Laiton de décolletage CuZn39Pb3</translation>
     </message>
     <message>
         <source>Brass CuZn37, half-hard</source>
-        <translation type="unfinished"></translation>
+        <translation>Laiton CuZn37, demi-dur</translation>
     </message>
     <message>
         <source>Tin bronze CuSn8</source>
-        <translation type="unfinished"></translation>
+        <translation>Bronze à l’étain CuSn8</translation>
     </message>
     <message>
         <source>Cast tin bronze CuSn12-C</source>
-        <translation type="unfinished"></translation>
+        <translation>Bronze à l’étain de fonderie CuSn12-C</translation>
     </message>
     <message>
         <source>Titanium Grade 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Titane grade 2</translation>
     </message>
     <message>
         <source>Titanium Grade 5 (Ti-6Al-4V)</source>
-        <translation type="unfinished"></translation>
+        <translation>Titane grade 5 (Ti-6Al-4V)</translation>
     </message>
     <message>
         <source>Softwood timber C24</source>
-        <translation type="unfinished"></translation>
+        <translation>Bois résineux C24</translation>
     </message>
     <message>
         <source>ABS</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS</translation>
     </message>
     <message>
         <source>Polycarbonate (PC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polycarbonate (PC)</translation>
     </message>
     <message>
         <source>Acrylic (PMMA), cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Acrylique (PMMA), coulé</translation>
     </message>
     <message>
         <source>Acetal (POM-C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyacétal (POM-C)</translation>
     </message>
     <message>
         <source>Polyamide 6 (PA6)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyamide 6 (PA6)</translation>
     </message>
     <message>
         <source>Polyamide 66 (PA66)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyamide 66 (PA66)</translation>
     </message>
     <message>
         <source>Polyamide 12 (PA12)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyamide 12 (PA12)</translation>
     </message>
     <message>
         <source>Polypropylene (PP-H)</source>
-        <translation type="unfinished"></translation>
+        <translation>Polypropylène (PP-H)</translation>
     </message>
     <message>
         <source>Polyethylene PE-HD</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyéthylène PE-HD</translation>
     </message>
     <message>
         <source>Polyethylene PE-UHMW</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyéthylène PE-UHMW</translation>
     </message>
     <message>
         <source>PTFE</source>
-        <translation type="unfinished"></translation>
+        <translation>PTFE</translation>
     </message>
     <message>
         <source>PVC-U</source>
-        <translation type="unfinished"></translation>
+        <translation>PVC-U</translation>
     </message>
     <message>
         <source>PET</source>
-        <translation type="unfinished"></translation>
+        <translation>PET</translation>
     </message>
     <message>
         <source>PEEK</source>
-        <translation type="unfinished"></translation>
+        <translation>PEEK</translation>
     </message>
     <message>
         <source>PLA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PLA, imprimé</translation>
     </message>
     <message>
         <source>PETG, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PETG, imprimé</translation>
     </message>
     <message>
         <source>ASA, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ASA, imprimé</translation>
     </message>
     <message>
         <source>PC blend, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>Mélange PC, imprimé</translation>
     </message>
     <message>
         <source>PA11 carbon fibre, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PA11 fibre de carbone, imprimé</translation>
     </message>
     <message>
         <source>ABS, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>ABS, imprimé</translation>
     </message>
     <message>
         <source>PC, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>PC, imprimé</translation>
     </message>
     <message>
         <source>Nylon PA6/66, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>Nylon PA6/66, imprimé</translation>
     </message>
     <message>
         <source>TPU 95A, printed</source>
-        <translation type="unfinished"></translation>
+        <translation>TPU 95A, imprimé</translation>
     </message>
     <message>
         <source>PA12, laser sintered</source>
-        <translation type="unfinished"></translation>
+        <translation>PA12, fritté par laser</translation>
     </message>
     <message>
         <source>Photopolymer resin (SLA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Résine photopolymère (SLA)</translation>
     </message>
     <message>
         <source>Nickel alloy 625, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliage de nickel 625, recuit</translation>
     </message>
     <message>
         <source>Nickel alloy 718, aged</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliage de nickel 718, vieilli</translation>
     </message>
     <message>
         <source>Nickel-copper alloy 400, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliage nickel-cuivre 400, recuit</translation>
     </message>
     <message>
         <source>Nickel alloy C-276</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliage de nickel C-276</translation>
     </message>
     <message>
         <source>Nickel alloy 600, annealed</source>
-        <translation type="unfinished"></translation>
+        <translation>Alliage de nickel 600, recuit</translation>
     </message>
     <message>
         <source>Tool steel 1.2379, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier à outils 1.2379, trempé</translation>
     </message>
     <message>
         <source>Tool steel 1.2842, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier à outils 1.2842, trempé</translation>
     </message>
     <message>
         <source>Hot-work tool steel 1.2344, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier à outils pour travail à chaud 1.2344, trempé</translation>
     </message>
     <message>
         <source>Mould steel 1.2312, pre-hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier pour moules 1.2312, prétraité</translation>
     </message>
     <message>
         <source>Spring steel 51CrV4, hardened</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier à ressorts 51CrV4, trempé</translation>
     </message>
     <message>
         <source>Case-hardening steel 16MnCr5</source>
-        <translation type="unfinished"></translation>
+        <translation>Acier de cémentation 16MnCr5</translation>
     </message>
     <message>
         <source>16MnCr5, case hardened (core)</source>
-        <translation type="unfinished"></translation>
+        <translation>16MnCr5, cémenté (cœur)</translation>
     </message>
     <message>
         <source>Zamak 3 (ZP3), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 3 (ZP3), moulé sous pression</translation>
     </message>
     <message>
         <source>Zamak 5 (ZP5), die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamak 5 (ZP5), moulé sous pression</translation>
     </message>
     <message>
         <source>Magnesium AZ31B-H24 sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Tôle de magnésium AZ31B-H24</translation>
     </message>
     <message>
         <source>Magnesium AZ91D, die cast</source>
-        <translation type="unfinished"></translation>
+        <translation>Magnésium AZ91D, moulé sous pression</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Ni5Fe4 (CW307G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cupro-aluminium au nickel CuAl10Ni5Fe4 (CW307G)</translation>
     </message>
     <message>
         <source>Nickel aluminium bronze CuAl10Fe5Ni5-C (CC333G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cupro-aluminium au nickel CuAl10Fe5Ni5-C (CC333G)</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Galvanisation à chaud</translation>
     </message>
     <message>
         <source>Hot-dip galvanizing, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>Galvanisation à chaud, visserie</translation>
     </message>
     <message>
         <source>Zinc plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Zingage électrolytique</translation>
     </message>
     <message>
         <source>Zinc plating, fasteners</source>
-        <translation type="unfinished"></translation>
+        <translation>Zingage électrolytique, visserie</translation>
     </message>
     <message>
         <source>Zinc flake coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Revêtement de zinc lamellaire</translation>
     </message>
     <message>
         <source>Electroless nickel</source>
-        <translation type="unfinished"></translation>
+        <translation>Nickel chimique</translation>
     </message>
     <message>
         <source>Nickel + chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Nickelage + chromage</translation>
     </message>
     <message>
         <source>Hard chromium plating</source>
-        <translation type="unfinished"></translation>
+        <translation>Chromage dur</translation>
     </message>
     <message>
         <source>Black oxide</source>
-        <translation type="unfinished"></translation>
+        <translation>Brunissage</translation>
     </message>
     <message>
         <source>Phosphate coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Phosphatation</translation>
     </message>
     <message>
         <source>Passivation</source>
-        <translation type="unfinished"></translation>
+        <translation>Passivation</translation>
     </message>
     <message>
         <source>Anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Anodisation</translation>
     </message>
     <message>
         <source>Hard anodizing</source>
-        <translation type="unfinished"></translation>
+        <translation>Anodisation dure</translation>
     </message>
     <message>
         <source>Powder coating on aluminium</source>
-        <translation type="unfinished"></translation>
+        <translation>Thermolaquage sur aluminium</translation>
     </message>
     <message>
         <source>Paint system for steel (ISO 12944-5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Système de peinture pour l’acier (ISO 12944-5)</translation>
     </message>
     <message>
         <source>Value</source>
@@ -5464,47 +5468,47 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>E {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>E {value} MPa</translation>
     </message>
     <message>
         <source>yield {value} MPa</source>
-        <translation type="unfinished"></translation>
+        <translation>limite d’élasticité {value} MPa</translation>
     </message>
     <message>
         <source>{mass} (the coating {coating})</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (revêtement : {coating})</translation>
     </message>
     <message>
         <source>{mass} (the coating&apos;s mass isn&apos;t known)</source>
-        <translation type="unfinished"></translation>
+        <translation>{mass} (masse du revêtement inconnue)</translation>
     </message>
     <message>
         <source>Material</source>
-        <translation type="unfinished"></translation>
+        <translation>Matériau</translation>
     </message>
     <message>
         <source>The coating&apos;s class in its standard: how thick it is, so its mass</source>
-        <translation type="unfinished"></translation>
+        <translation>La classe du revêtement dans sa norme : son épaisseur, donc sa masse</translation>
     </message>
     <message>
         <source>Coating</source>
-        <translation type="unfinished"></translation>
+        <translation>Revêtement</translation>
     </message>
     <message>
         <source>Mass</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse</translation>
     </message>
     <message>
         <source>Colour the parts as the material (or the coating)</source>
-        <translation type="unfinished"></translation>
+        <translation>Colorer les pièces comme le matériau (ou le revêtement)</translation>
     </message>
     <message>
         <source>Material library…</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de matériaux…</translation>
     </message>
     <message>
         <source>Not in your material library: {ids}. Choosing again replaces it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pas dans votre bibliothèque de matériaux : {ids}. Choisir à nouveau le remplace.</translation>
     </message>
     <message>
         <source>None</source>
@@ -5512,191 +5516,191 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>{id} (not in your library)</source>
-        <translation type="unfinished"></translation>
+        <translation>{id} (pas dans votre bibliothèque)</translation>
     </message>
     <message>
         <source>{name} (not meant for this material)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} (pas prévu pour ce matériau)</translation>
     </message>
     <message>
         <source>Not given</source>
-        <translation type="unfinished"></translation>
+        <translation>Non renseigné</translation>
     </message>
     <message>
         <source>Choose a material</source>
-        <translation type="unfinished"></translation>
+        <translation>Choisir un matériau</translation>
     </message>
     <message>
         <source>Socket head cap screw — ISO 4762</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique à six pans creux — ISO 4762</translation>
     </message>
     <message>
         <source>Countersunk socket screw — ISO 10642</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête fraisée à six pans creux — ISO 10642</translation>
     </message>
     <message>
         <source>Button head socket screw — ISO 7380</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête bombée à six pans creux — ISO 7380</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess — ISO 7045</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique bombée large, empreinte cruciforme — ISO 7045</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess — ISO 7046-1</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête fraisée, empreinte cruciforme — ISO 7046-1</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket — ISO 14580</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique, empreinte six lobes — ISO 14580</translation>
     </message>
     <message>
         <source>Hex head screw — ISO 4017</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête hexagonale — ISO 4017</translation>
     </message>
     <message>
         <source>Hex head bolt — ISO 4014</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête hexagonale partiellement filetée — ISO 4014</translation>
     </message>
     <message>
         <source>Set screw, flat point — ISO 4026</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout plat — ISO 4026</translation>
     </message>
     <message>
         <source>Set screw, cone point — ISO 4027</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout pointu — ISO 4027</translation>
     </message>
     <message>
         <source>Set screw, cup point — ISO 4029</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout cuvette — ISO 4029</translation>
     </message>
     <message>
         <source>Threaded rod — DIN 975</source>
-        <translation type="unfinished"></translation>
+        <translation>Tige filetée — DIN 975</translation>
     </message>
     <message>
         <source>Hex nut — ISO 4032</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou hexagonal — ISO 4032</translation>
     </message>
     <message>
         <source>Thin hex nut — ISO 4035</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou hexagonal bas — ISO 4035</translation>
     </message>
     <message>
         <source>Nylon insert lock nut — DIN 985</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou autofreiné à bague nylon — DIN 985</translation>
     </message>
     <message>
         <source>Hex flange nut — ISO 4161</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou hexagonal à embase — ISO 4161</translation>
     </message>
     <message>
         <source>Cap nut — DIN 1587</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou borgne — DIN 1587</translation>
     </message>
     <message>
         <source>Square nut — DIN 557</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou carré — DIN 557</translation>
     </message>
     <message>
         <source>Plain washer — ISO 7089</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle plate — ISO 7089</translation>
     </message>
     <message>
         <source>Small washer — ISO 7092</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle plate, série étroite — ISO 7092</translation>
     </message>
     <message>
         <source>Large washer — ISO 7093</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle plate, série large — ISO 7093</translation>
     </message>
     <message>
         <source>Spring lock washer — DIN 127 B</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle élastique fendue — DIN 127 B</translation>
     </message>
     <message>
         <source>Dowel pin — ISO 8734</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille cylindrique trempée — ISO 8734</translation>
     </message>
     <message>
         <source>Parallel pin — ISO 2338</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille cylindrique — ISO 2338</translation>
     </message>
     <message>
         <source>Slotted spring pin — ISO 8752</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille élastique fendue — ISO 8752</translation>
     </message>
     <message>
         <source>Retaining ring for shafts — DIN 471</source>
-        <translation type="unfinished"></translation>
+        <translation>Anneau élastique pour arbre — DIN 471</translation>
     </message>
     <message>
         <source>Retaining ring for bores — DIN 472</source>
-        <translation type="unfinished"></translation>
+        <translation>Anneau élastique pour alésage — DIN 472</translation>
     </message>
     <message>
         <source>Parallel key, round ends — DIN 6885 A</source>
-        <translation type="unfinished"></translation>
+        <translation>Clavette parallèle, bouts ronds — DIN 6885 A</translation>
     </message>
     <message>
         <source>Split pin — ISO 1234</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille fendue — ISO 1234</translation>
     </message>
     <message>
         <source>Deep groove ball bearing — DIN 625-1</source>
-        <translation type="unfinished"></translation>
+        <translation>Roulement rigide à billes — DIN 625-1</translation>
     </message>
     <message>
         <source>Heat-set threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert fileté à poser à chaud</translation>
     </message>
     <message>
         <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les longueurs proposées pour une pièce de cette famille (mm). La plage propre d’une taille — les colonnes Plus courte et Plus longue — les restreint ; une taille sans plage reçoit celles de 1,5 à 12 fois son d.</translation>
     </message>
     <message>
         <source>Socket head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique à six pans creux</translation>
     </message>
     <message>
         <source>Countersunk screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête fraisée</translation>
     </message>
     <message>
         <source>Button head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête bombée</translation>
     </message>
     <message>
         <source>Pan head screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique bombée large, empreinte cruciforme</translation>
     </message>
     <message>
         <source>Countersunk screw, cross recess</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête fraisée, empreinte cruciforme</translation>
     </message>
     <message>
         <source>Cheese head screw, hexalobular socket</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête cylindrique, empreinte six lobes</translation>
     </message>
     <message>
         <source>Set screw, flat point</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout plat</translation>
     </message>
     <message>
         <source>Set screw, cone point</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout pointu</translation>
     </message>
     <message>
         <source>Set screw, cup point</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sans tête, bout cuvette</translation>
     </message>
     <message>
         <source>Hex head screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête hexagonale</translation>
     </message>
     <message>
         <source>Hex head bolt</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis à tête hexagonale partiellement filetée</translation>
     </message>
     <message>
         <source>Hex nut</source>
@@ -5704,7 +5708,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Nylon insert lock nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou autofreiné à bague nylon</translation>
     </message>
     <message>
         <source>Square nut</source>
@@ -5712,168 +5716,169 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Hex flange nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou hexagonal à embase</translation>
     </message>
     <message>
         <source>Cap nut</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrou borgne</translation>
     </message>
     <message>
         <source>Washer</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle</translation>
     </message>
     <message>
         <source>Spring lock washer</source>
-        <translation type="unfinished"></translation>
+        <translation>Rondelle élastique fendue</translation>
     </message>
     <message>
         <source>Retaining ring for shafts</source>
-        <translation type="unfinished"></translation>
+        <translation>Anneau élastique pour arbre</translation>
     </message>
     <message>
         <source>Retaining ring for bores</source>
-        <translation type="unfinished"></translation>
+        <translation>Anneau élastique pour alésage</translation>
     </message>
     <message>
         <source>Parallel key</source>
-        <translation type="unfinished"></translation>
+        <translation>Clavette parallèle</translation>
     </message>
     <message>
         <source>Split pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille fendue</translation>
     </message>
     <message>
         <source>Pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille</translation>
     </message>
     <message>
         <source>Slotted spring pin</source>
-        <translation type="unfinished"></translation>
+        <translation>Goupille élastique fendue</translation>
     </message>
     <message>
         <source>Ball bearing</source>
-        <translation type="unfinished"></translation>
+        <translation>Roulement à billes</translation>
     </message>
     <message>
         <source>Threaded insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert fileté</translation>
     </message>
     <message>
         <source>{size}: {name} is missing</source>
-        <translation type="unfinished"></translation>
+        <translation>{size} : {name} est manquant</translation>
     </message>
     <message>
         <source>{size}: {name} must be a number, not {cell}</source>
-        <translation type="unfinished"></translation>
+        <translation>{size} : {name} doit être un nombre, pas {cell}</translation>
     </message>
     <message>
         <source>Lengths: {cell} isn&apos;t a length in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueurs : {cell} n’est pas une longueur en mm</translation>
     </message>
     <message>
         <source>Lengths: give the lengths offered, in mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueurs : indiquez les longueurs proposées, en mm</translation>
     </message>
     <message>
         <source>A size needs a name</source>
-        <translation type="unfinished"></translation>
+        <translation>Une taille doit avoir un nom</translation>
     </message>
     <message>
         <source>{size}: give both the shortest and the longest length, or neither</source>
-        <translation type="unfinished"></translation>
+        <translation>{size} : indiquez à la fois la longueur la plus courte et la plus longue, ou aucune des deux</translation>
     </message>
     <message>
         <source>Standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de pièces standard</translation>
     </message>
     <message>
         <source>A family of your own that starts as a copy of this one: the same kind of part, with a size table of its own.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une famille à vous qui commence comme une copie de celle-ci : le même type de pièce, avec son propre tableau de tailles.</translation>
     </message>
     <message>
         <source>The family&apos;s name in the Insert panel&apos;s Type list</source>
-        <translation type="unfinished"></translation>
+        <translation>Le nom de la famille dans la liste Type du panneau Insérer</translation>
     </message>
     <message>
         <source>The standard the sizes are from; it goes in the part&apos;s name</source>
-        <translation type="unfinished"></translation>
+        <translation>La norme d’où viennent les tailles ; elle figure dans le nom de la pièce</translation>
     </message>
     <message>
         <source>What assemblies and scripts know the family by. Parts already inserted keep the size they were inserted with.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ce par quoi les assemblages et les scripts reconnaissent la famille. Les pièces déjà insérées gardent la taille avec laquelle elles ont été insérées.</translation>
     </message>
     <message>
         <source>How a part is named: {standard}, {size}, {length}, {label} and the size table&apos;s columns can be used.
 Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quot; for parts without a length.</source>
-        <translation type="unfinished"></translation>
+        <translation>Comment une pièce est nommée : {standard}, {size}, {length}, {label} et les colonnes du tableau de tailles peuvent être utilisés.
+Vide : « {standard} {size} × {length} », ou « {standard} {size} » pour les pièces sans longueur.</translation>
     </message>
     <message>
         <source>The colour of the parts of this family</source>
-        <translation type="unfinished"></translation>
+        <translation>La couleur des pièces de cette famille</translation>
     </message>
     <message>
         <source>The size the Insert panel offers first for this family</source>
-        <translation type="unfinished"></translation>
+        <translation>La taille que le panneau Insérer propose en premier pour cette famille</translation>
     </message>
     <message>
         <source>Part name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nom de pièce</translation>
     </message>
     <message>
         <source>Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueurs</translation>
     </message>
     <message>
         <source>Colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur</translation>
     </message>
     <message>
         <source>A size to a row: its name and the numbers its kind of part is drawn from (mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une taille par ligne : son nom et les cotes d’après lesquelles son type de pièce est dessiné (mm). Collez des lignes copiées d’un tableur avec Ctrl+V.</translation>
     </message>
     <message>
         <source>Write your library; the Insert panel offers it straight away</source>
-        <translation type="unfinished"></translation>
+        <translation>Écrire votre bibliothèque ; le panneau Insérer la propose aussitôt</translation>
     </message>
     <message>
         <source>Shortest</source>
-        <translation type="unfinished"></translation>
+        <translation>Plus courte</translation>
     </message>
     <message>
         <source>Longest</source>
-        <translation type="unfinished"></translation>
+        <translation>Plus longue</translation>
     </message>
     <message>
         <source>The size&apos;s length range: only the lengths from the shortest to the longest are offered. Empty: from 1.5 to 12 times d.</source>
-        <translation type="unfinished"></translation>
+        <translation>La plage de longueurs de la taille : seules les longueurs de la plus courte à la plus longue sont proposées. Vide : de 1,5 à 12 fois d.</translation>
     </message>
     <message>
         <source>The columns are what the part is drawn from, in mm, as the standard names them: {names}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les colonnes sont les cotes d’après lesquelles la pièce est dessinée, en mm, telles que la norme les nomme : {names}.</translation>
     </message>
     <message>
         <source>Shortest and longest: the size&apos;s length range (empty: from 1.5 to 12 times d).</source>
-        <translation type="unfinished"></translation>
+        <translation>Plus courte et plus longue : la plage de longueurs de la taille (vide : de 1,5 à 12 fois d).</translation>
     </message>
     <message>
         <source>Colour of the parts</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur des pièces</translation>
     </message>
     <message>
         <source>Save the changes to your standard parts library?</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer les modifications de votre bibliothèque de pièces standard ?</translation>
     </message>
     <message>
         <source>Import a standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer une bibliothèque de pièces standard</translation>
     </message>
     <message>
         <source>Standard parts library (*.json)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothèque de pièces standard (*.json)</translation>
     </message>
     <message>
         <source>Export your standard parts library</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter votre bibliothèque de pièces standard</translation>
     </message>
     <message>
         <source>Own nut size</source>
@@ -5933,7 +5938,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Use the library&apos;s sizes</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser les tailles de la bibliothèque</translation>
     </message>
     <message>
         <source>Width / diameter</source>
@@ -5949,7 +5954,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Lip length</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur du bord tombé</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -5961,7 +5966,7 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Save to library…</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer dans la bibliothèque…</translation>
     </message>
     <message>
         <source>Sketches, sketch curves, edges, faces, parts and vertices to follow</source>
@@ -6193,11 +6198,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Unequal angle (L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cornière inégale (L)</translation>
     </message>
     <message>
         <source>T-section (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en T (T)</translation>
     </message>
     <message>
         <source>Channel (UPN)</source>
@@ -6205,15 +6210,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Channel (UPE)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en U (UPE)</translation>
     </message>
     <message>
         <source>Channel (UAP)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en U (UAP)</translation>
     </message>
     <message>
         <source>I-beam, tapered flanges (IPN)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poutre en I, ailes inclinées (IPN)</translation>
     </message>
     <message>
         <source>I-beam (IPE)</source>
@@ -6221,15 +6226,15 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>I-beam, light (IPE A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poutre en I, légère (IPE A)</translation>
     </message>
     <message>
         <source>I-beam, heavy (IPE O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poutre en I, lourde (IPE O)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HE AA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poutre à larges ailes (HE AA)</translation>
     </message>
     <message>
         <source>Wide-flange beam (HEA)</source>
@@ -6241,27 +6246,27 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Wide-flange beam (HEM)</source>
-        <translation type="unfinished"></translation>
+        <translation>Poutre à larges ailes (HEM)</translation>
     </message>
     <message>
         <source>Cold-formed channel (U)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en U formé à froid (U)</translation>
     </message>
     <message>
         <source>Cold-formed lipped channel (C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en C à bords tombés formé à froid (C)</translation>
     </message>
     <message>
         <source>Cold-formed lipped zed (Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé en Z à bords tombés formé à froid (Z)</translation>
     </message>
     <message>
         <source>Cold-formed hat (omega)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé oméga formé à froid (oméga)</translation>
     </message>
     <message>
         <source>Cold-formed sigma (Σ)</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilé sigma formé à froid (Σ)</translation>
     </message>
     <message>
         <source>Flat bar</source>
@@ -6313,11 +6318,11 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Parametric sketch</source>
-        <translation type="unfinished"></translation>
+        <translation>Esquisse paramétrique</translation>
     </message>
     <message>
         <source>Sketched outlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Contours esquissés</translation>
     </message>
 </context>
 </TS>
