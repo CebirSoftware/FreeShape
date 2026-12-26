@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QFormLayou
 
 from .. import frames as FR
 from .. import profile_library as PL
+from ..i18n import tr
 from . import theme
 
 
@@ -49,7 +50,7 @@ def row_dims(w, row):
         try:
             return {"faces": PL.read_contour(json.loads(row[1]))}
         except ValueError:
-            raise PL.LibraryError("its outline can't be read") from None
+            raise PL.LibraryError(tr("its outline can't be read")) from None
     return dict(zip(w["dims"], PL.read_size_table(w["dims"], [row], comma=True)[0][1:]))
 
 
@@ -191,7 +192,7 @@ class SectionPicture(QWidget):
         if not self.loops:
             p.setPen(QColor(theme.ERROR if self.message else theme.TEXT_MUTED))
             p.drawText(self.rect().adjusted(8, 8, -8, -8), Qt.AlignCenter | Qt.TextWordWrap,
-                       self.message or "No size to show")
+                       self.message or tr("No size to show"))
             return
         pts = np.vstack(self.loops)
         lo, hi = pts.min(axis=0), pts.max(axis=0)
@@ -218,7 +219,7 @@ class ProfileLibrary(QDialog):
     def __init__(self, main):
         super().__init__(main, Qt.Tool)
         self.main = main
-        self.setWindowTitle("Profile library")
+        self.setWindowTitle(tr("Profile library"))
         self.resize(900, 620)
         self._filling = False
         self._said = ""                                    # what the last action has to say (shown until the next)
@@ -233,13 +234,13 @@ class ProfileLibrary(QDialog):
         self.list.currentRowChanged.connect(lambda _r: self._show())
         left.addWidget(self.list, 1)
         row = QHBoxLayout()
-        self.b_copy = QPushButton("Duplicate")
-        self.b_copy.setToolTip("A family of your own that starts as a copy of this one: the same sketch, with a "
-                               "size table of its own.\nA family of another shape comes from a sketch: draw it, "
-                               "use it as a Frame's profile and Save to library there.")
+        self.b_copy = QPushButton(tr("Duplicate"))
+        self.b_copy.setToolTip(tr("A family of your own that starts as a copy of this one: the same sketch, with a "
+                                  "size table of its own.\nA family of another shape comes from a sketch: draw it, "
+                                  "use it as a Frame's profile and Save to library there."))
         self.b_copy.clicked.connect(lambda: self.duplicate())
         row.addWidget(self.b_copy)
-        self.b_delete = QPushButton("Delete")
+        self.b_delete = QPushButton(tr("Delete"))
         self.b_delete.clicked.connect(lambda: self.delete())
         row.addWidget(self.b_delete)
         left.addLayout(row)
@@ -249,20 +250,20 @@ class ProfileLibrary(QDialog):
         top = QHBoxLayout()
         form = QFormLayout()
         self.e_label, self.e_short, self.e_standard, self.e_id = QLineEdit(), QLineEdit(), QLineEdit(), QLineEdit()
-        self.e_label.setToolTip("The family's name in the Frame tool's Type list")
-        self.e_short.setToolTip("What a frame part's name starts with: \"SHS\" gives \"SHS 40x40x3 - 500 mm\"")
-        self.e_standard.setToolTip("The standard the sizes are from; the cut list's Standard column")
-        self.e_id.setToolTip("What frames and scripts know the family by. Frames made with another id keep the "
-                             "sizes they were made with.")
+        self.e_label.setToolTip(tr("The family's name in the Frame tool's Type list"))
+        self.e_short.setToolTip(tr("What a frame part's name starts with: \"SHS\" gives \"SHS 40x40x3 - 500 mm\""))
+        self.e_standard.setToolTip(tr("The standard the sizes are from; the cut list's Standard column"))
+        self.e_id.setToolTip(tr("What frames and scripts know the family by. Frames made with another id keep the "
+                                "sizes they were made with."))
         self.l_shape = QLabel("")
         self.c_default = QComboBox()
-        self.c_default.setToolTip("The size a new frame of this family starts with")
-        form.addRow("Name", self.e_label)
-        form.addRow("In part names", self.e_short)
-        form.addRow("Standard", self.e_standard)
-        form.addRow("Id", self.e_id)
-        form.addRow("Kind", self.l_shape)
-        form.addRow("Default size", self.c_default)
+        self.c_default.setToolTip(tr("The size a new frame of this family starts with"))
+        form.addRow(tr("Name"), self.e_label)
+        form.addRow(tr("In part names"), self.e_short)
+        form.addRow(tr("Standard"), self.e_standard)
+        form.addRow(tr("Id"), self.e_id)
+        form.addRow(tr("Kind"), self.l_shape)
+        form.addRow(tr("Default size"), self.c_default)
         for e in (self.e_label, self.e_short, self.e_standard, self.e_id):
             e.textEdited.connect(lambda _t: self._edited())
         self.c_default.activated.connect(lambda _i: self._edited(default=True))
@@ -271,8 +272,8 @@ class ProfileLibrary(QDialog):
         top.addWidget(self.picture)
         right.addLayout(top)
         self.table = SizeTable()
-        self.table.setToolTip("A size to a row: its name and the sketch's variables (lengths in mm). Paste rows "
-                              "copied from a spreadsheet with Ctrl+V.")
+        self.table.setToolTip(tr("A size to a row: its name and the sketch's variables (lengths in mm). Paste rows "
+                                 "copied from a spreadsheet with Ctrl+V."))
         self.table.edited.connect(self._edited)
         self.table.currentCellChanged.connect(lambda *_a: self._picture())
         right.addWidget(self.table, 1)
@@ -280,24 +281,24 @@ class ProfileLibrary(QDialog):
         self.legend.setWordWrap(True)
         self.legend.setStyleSheet(f"color:{theme.TEXT_MUTED};")
         right.addWidget(self.legend)
-        self.l_limits = QLabel("Limits the sizes must keep")
+        self.l_limits = QLabel(tr("Limits the sizes must keep"))
         right.addWidget(self.l_limits)
         self.e_limits = QPlainTextEdit()
         self.e_limits.setFixedHeight(64)
         self.e_limits.setLineWrapMode(QPlainTextEdit.NoWrap)
-        self.e_limits.setToolTip("A limit to a line: two expressions of the sketch's variables with < or > between "
-                                 "them and, after a colon, what to say of a size that doesn't keep it.\n"
-                                 "    #t < #w / 2 : The wall must be less than half the width\n"
-                                 "A size that breaks a limit isn't saved, and a custom size in the Frame dialog "
-                                 "is refused with the same words.")
+        self.e_limits.setToolTip(tr("A limit to a line: two expressions of the sketch's variables with < or > between "
+                                    "them and, after a colon, what to say of a size that doesn't keep it.\n"
+                                    "    #t < #w / 2 : The wall must be less than half the width\n"
+                                    "A size that breaks a limit isn't saved, and a custom size in the Frame dialog "
+                                    "is refused with the same words."))
         self.e_limits.textChanged.connect(lambda: self._edited())
         right.addWidget(self.e_limits)
         row = QHBoxLayout()
-        self.b_add = QPushButton("Add size")
+        self.b_add = QPushButton(tr("Add size"))
         self.b_add.clicked.connect(lambda: self.add_size())
         row.addWidget(self.b_add)
-        self.b_remove = QPushButton("Remove size")
-        self.b_remove.setToolTip("Take out the rows selected")
+        self.b_remove = QPushButton(tr("Remove size"))
+        self.b_remove.setToolTip(tr("Take out the rows selected"))
         self.b_remove.clicked.connect(lambda: self.remove_sizes())
         row.addWidget(self.b_remove)
         row.addStretch(1)
@@ -308,25 +309,25 @@ class ProfileLibrary(QDialog):
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
         row = QHBoxLayout()
-        self.b_import = QPushButton("Import")
+        self.b_import = QPushButton(tr("Import"))
         menu = QMenu(self.b_import)
-        menu.addAction("Families from a library file (JSON)…", lambda: self.import_library())
-        menu.addAction("This family's sizes from a spreadsheet (CSV)…", lambda: self.import_sizes())
+        menu.addAction(tr("Families from a library file (JSON)…"), lambda: self.import_library())
+        menu.addAction(tr("This family's sizes from a spreadsheet (CSV)…"), lambda: self.import_sizes())
         self.b_import.setMenu(menu)
         row.addWidget(self.b_import)
-        self.b_export = QPushButton("Export")
+        self.b_export = QPushButton(tr("Export"))
         menu = QMenu(self.b_export)
-        menu.addAction("This family's sizes for a spreadsheet (CSV)…", lambda: self.export_sizes())
-        menu.addAction("This family as a library file (JSON)…", lambda: self.export_family())
-        menu.addAction("Your library as a library file (JSON)…", lambda: self.export_library())
+        menu.addAction(tr("This family's sizes for a spreadsheet (CSV)…"), lambda: self.export_sizes())
+        menu.addAction(tr("This family as a library file (JSON)…"), lambda: self.export_family())
+        menu.addAction(tr("Your library as a library file (JSON)…"), lambda: self.export_library())
         self.b_export.setMenu(menu)
         row.addWidget(self.b_export)
         row.addStretch(1)
-        self.b_save = QPushButton("Save")
-        self.b_save.setToolTip("Write your library; the Frame tool offers it straight away")
+        self.b_save = QPushButton(tr("Save"))
+        self.b_save.setToolTip(tr("Write your library; the Frame tool offers it straight away"))
         self.b_save.clicked.connect(lambda: self.save())
         row.addWidget(self.b_save)
-        close = QPushButton("Close")
+        close = QPushButton(tr("Close"))
         close.clicked.connect(self.close)
         row.addWidget(close)
         lay.addLayout(row)
@@ -385,7 +386,7 @@ class ProfileLibrary(QDialog):
 
     # ---- showing
     def _title(self, w):
-        tag = "yours" if not w["builtin"] else "changed" if self.changed(w) else ""
+        tag = tr("yours") if not w["builtin"] else tr("changed") if self.changed(w) else ""
         return (w["label"].strip() or w["id"]) + (f"  —  {tag}" if tag else "")
 
     def _fill_list(self, row=None):
@@ -413,22 +414,23 @@ class ProfileLibrary(QDialog):
             self.e_id.setText(w["id"])
             self.e_id.setReadOnly(w["builtin"])
             self.e_id.setEnabled(not w["builtin"])
-            self.l_shape.setText(PL.SHAPE_LABELS[w["shape"]])
+            self.l_shape.setText(tr(PL.SHAPE_LABELS[w["shape"]]))
             self.table.setColumnCount(len(cols) + 1)
-            self.table.setHorizontalHeaderLabels(["Name"] + cols)
+            self.table.setHorizontalHeaderLabels([tr("Name")] + cols)
             labels = w["more"].get("labels") or {}
             for i, c in enumerate(cols):
-                self.table.horizontalHeaderItem(i + 1).setToolTip(labels.get(c) or f"The sketch's variable #{c}")
+                self.table.horizontalHeaderItem(i + 1).setToolTip(
+                    labels.get(c) or tr("The sketch's variable #{name}").format(name=c))
             sketched = w["shape"] == PL.CONTOUR
             self.table.setColumnHidden(1, sketched)
             self.table.fixed = sketched
             self.table.fill(w["rows"])
             self.table.setCurrentCell(-1, -1)
-            self.legend.setText("Sections saved from sketches (the Frame dialog's Save to library). They can be "
-                                "renamed and removed here; a new one comes from a sketch." if sketched else
+            self.legend.setText(tr("Sections saved from sketches (the Frame dialog's Save to library). They can be "
+                                   "renamed and removed here; a new one comes from a sketch.") if sketched else
                                 " · ".join(f"{c}: {labels[c]}" for c in cols if labels.get(c))
-                                or "The columns are the variables of the family's sketch: "
-                                + ", ".join("#" + c for c in cols))
+                                or tr("The columns are the variables of the family's sketch: {names}").format(
+                                    names=", ".join("#" + c for c in cols)))
             self.b_add.setEnabled(not sketched)
             self.e_limits.setPlainText(w["limits"])
             self.e_limits.setVisible(not sketched)
@@ -455,9 +457,9 @@ class ProfileLibrary(QDialog):
                 item.setText(self._title(w))
         finally:
             self._filling = False
-        self.b_delete.setText("Restore" if w["builtin"] else "Delete")
-        self.b_delete.setToolTip("Put the built-in family back as FreeShape has it" if w["builtin"] else
-                                 "Take this family out of your library")
+        self.b_delete.setText(tr("Restore") if w["builtin"] else tr("Delete"))
+        self.b_delete.setToolTip(tr("Put the built-in family back as FreeShape has it") if w["builtin"] else
+                                 tr("Take this family out of your library"))
         self.b_delete.setEnabled(not w["builtin"] or self.changed(w))
         self._picture()
         error, lost = self.error(), PL.user_error()
@@ -465,10 +467,11 @@ class ProfileLibrary(QDialog):
         if error:
             text = error
         elif lost:
-            text = (f"Your library file can't be used ({lost}). Saving here starts a new one; the old file is kept "
-                    f"as {os.path.basename(PL.user_path())}.bak.")
+            text = tr("Your library file can't be used ({why}). Saving here starts a new one; the old file is "
+                      "kept as {name}.bak.").format(why=lost, name=os.path.basename(PL.user_path()))
         else:
-            text = self._said or ("Changes not saved yet." if self.unsaved() else f"Your library: {PL.user_path()}")
+            text = self._said or (tr("Changes not saved yet.") if self.unsaved()
+                                  else tr("Your library: {path}").format(path=PL.user_path()))
         self.note.setText(text)
         self.note.setStyleSheet(f"color:{theme.ERROR if error or lost else theme.TEXT_MUTED};")
 
@@ -570,7 +573,7 @@ class ProfileLibrary(QDialog):
             self._say(str(e), error=True)
             return False
         self.fams = [working(f) for f in PL.families().values()]
-        self._said = "Saved."
+        self._said = tr("Saved.")
         self._fill_list()
         self._follow()
         return True
@@ -611,7 +614,7 @@ class ProfileLibrary(QDialog):
 
     def ask_unsaved(self):
         """"save", "discard" or "cancel": what to do with changes not saved when the window is closed."""
-        box = QMessageBox(QMessageBox.Question, "Profile library", "Save the changes to your profile library?",
+        box = QMessageBox(QMessageBox.Question, tr("Profile library"), tr("Save the changes to your profile library?"),
                           QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel, self)
         return {QMessageBox.Save: "save", QMessageBox.Discard: "discard"}.get(box.exec(), "cancel")
 
@@ -640,7 +643,7 @@ class ProfileLibrary(QDialog):
 
     def import_library(self, path=None):
         """Take the families of a library file: one with the id of a family here takes its place."""
-        path = self._open(path, "Import a profile library", "Profile library (*.json)")
+        path = self._open(path, tr("Import a profile library"), tr("Profile library (*.json)"))
         if not path:
             return False
         try:
@@ -659,8 +662,8 @@ class ProfileLibrary(QDialog):
                 self.fams.append(w)
             row = at[fam["id"]] if row is None else row
         new = len([f for f in fams if f not in PL.families()])
-        self._said = (f"{len(fams)} families from {os.path.basename(path)}: {new} new, {len(fams) - new} in place of "
-                      "the ones here. Not saved yet.")
+        self._said = tr("{n} families from {file}: {new} new, {old} in place of the ones here. Not saved "
+                        "yet.").format(n=len(fams), file=os.path.basename(path), new=new, old=len(fams) - new)
         self._fill_list(row)
         return True
 
@@ -668,9 +671,9 @@ class ProfileLibrary(QDialog):
         """Make a CSV file's size table the size table of the family shown."""
         w = self.current()
         if w is not None and w["shape"] == PL.CONTOUR:
-            self._say(PL.NO_TABLE + ": they go in and out as library files.", error=True)
+            self._say(tr("{why}: they go in and out as library files.").format(why=PL.NO_TABLE), error=True)
             return False
-        path = self._open(path, "Import a size table", "Size table (*.csv *.txt)") if w is not None else None
+        path = self._open(path, tr("Import a size table"), tr("Size table (*.csv *.txt)")) if w is not None else None
         if not path:
             return False
         try:
@@ -682,13 +685,13 @@ class ProfileLibrary(QDialog):
                 text = raw.decode("latin-1")
             sizes = PL.read_sizes_csv(text, w["dims"])
         except OSError as e:
-            self._say(f"{os.path.basename(path)} can't be read: {e}", error=True)
+            self._say(tr("{file} can't be read: {why}").format(file=os.path.basename(path), why=e), error=True)
             return False
         except PL.LibraryError as e:
             self._say(f"{os.path.basename(path)}: {e}", error=True)
             return False
         w["rows"] = [[s[0]] + [_text(v) for v in s[1:]] for s in sizes]
-        self._said = f"{len(sizes)} sizes from {os.path.basename(path)}. Not saved yet."
+        self._said = tr("{n} sizes from {file}. Not saved yet.").format(n=len(sizes), file=os.path.basename(path))
         self._show()
         return True
 
@@ -698,7 +701,7 @@ class ProfileLibrary(QDialog):
         except (PL.LibraryError, OSError) as e:
             self._say(str(e), error=True)
             return None
-        self._say(f"Written: {path}")
+        self._say(tr("Written: {path}").format(path=path))
         return path
 
     def export_sizes(self, path=None):
@@ -710,7 +713,7 @@ class ProfileLibrary(QDialog):
         except PL.LibraryError as e:
             self._say(str(e), error=True)
             return None
-        path = self._save_as(path, "Export the size table", fam["id"] + ".csv", "Size table (*.csv)")
+        path = self._save_as(path, tr("Export the size table"), fam["id"] + ".csv", tr("Size table (*.csv)"))
         if not path:
             return None
 
@@ -726,7 +729,7 @@ class ProfileLibrary(QDialog):
         except PL.LibraryError as e:
             self._say(str(e), error=True)
             return None
-        path = self._save_as(path, "Export the family", fam["id"] + ".json", "Profile library (*.json)")
+        path = self._save_as(path, tr("Export the family"), fam["id"] + ".json", tr("Profile library (*.json)"))
         return self._write(path, lambda p: PL.save_file(p, [fam])) if path else None
 
     def export_library(self, path=None):
@@ -737,7 +740,7 @@ class ProfileLibrary(QDialog):
             self._say(str(e), error=True)
             return None
         if not own:
-            self._say("Your library has no families of its own yet.", error=True)
+            self._say(tr("Your library has no families of its own yet."), error=True)
             return None
-        path = self._save_as(path, "Export your profile library", "profiles.json", "Profile library (*.json)")
+        path = self._save_as(path, tr("Export your profile library"), "profiles.json", tr("Profile library (*.json)"))
         return self._write(path, lambda p: PL.save_file(p, own)) if path else None

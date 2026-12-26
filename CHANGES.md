@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+- **The library windows can be translated** — the Profile library and Standard parts library windows' text, and
+  the built-in standard parts families' names, are in the language files now, waiting for their translations.
 - **Standard parts library window** — the Insert panel's *Library…* (or the assembly toolbar's button) opens the
   families of standard parts to look through and change, as the Profile library does for sections: a family's
   name, standard, how its parts are named, its colour, the lengths it comes in and its size table, with each size's

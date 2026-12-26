@@ -21,10 +21,11 @@ from PySide6.QtWidgets import (QColorDialog, QComboBox, QDialog, QFormLayout, QH
 
 from .. import kernel as K
 from .. import stdparts as SP
+from ..i18n import N_, tr
 from . import theme
 from .profile_library_ui import SizeTable
 
-LENGTH_HELP = ("The lengths offered for a part of this family (mm). A size's own range — the Shortest and Longest "
+LENGTH_HELP = N_("The lengths offered for a part of this family (mm). A size's own range — the Shortest and Longest "
                "columns — narrows them; a size without one gets those from 1.5 to 12 times its d.")
 
 
@@ -32,9 +33,28 @@ def _text(v):
     return str(int(v)) if float(v).is_integer() else repr(float(v))
 
 
+KINDS = {"socket_head_screw": N_("Socket head screw"), "countersunk_screw": N_("Countersunk screw"),
+         "button_head_screw": N_("Button head screw"), "pan_head_cross": N_("Pan head screw, cross recess"),
+         "countersunk_cross": N_("Countersunk screw, cross recess"),
+         "cheese_head_torx": N_("Cheese head screw, hexalobular socket"), "set_screw_flat": N_("Set screw, flat point"),
+         "set_screw_cone": N_("Set screw, cone point"), "set_screw_cup": N_("Set screw, cup point"),
+         "hex_head_screw": N_("Hex head screw"), "hex_head_bolt": N_("Hex head bolt"),
+         "hex_nut": N_("Hex nut"), "nyloc_nut": N_("Nylon insert lock nut"),
+         "flange_nut": N_("Hex flange nut"), "cap_nut": N_("Cap nut"), "square_nut": N_("Square nut"),
+         "washer": N_("Washer"), "spring_washer": N_("Spring lock washer"),
+         "circlip_external": N_("Retaining ring for shafts"), "circlip_internal": N_("Retaining ring for bores"),
+         "parallel_key": N_("Parallel key"), "split_pin": N_("Split pin"), "pin": N_("Pin"),
+         "spring_pin": N_("Slotted spring pin"), "bearing": N_("Ball bearing"), "insert": N_("Threaded insert")}
+
+
 def kind_label(shape) -> str:
     """How a shape is named in the window: "socket_head_screw" → "Socket head screw"."""
-    return shape.replace("_", " ").capitalize()
+    return tr(KINDS[shape]) if shape in KINDS else shape.replace("_", " ").capitalize()
+
+
+def default_template(lengths) -> str:
+    """How a part is named when its family doesn't say (a name made from it, so never translated)."""
+    return "{standard} {size} × {length}" if lengths else "{standard} {size}"
 
 
 def working(fam):
@@ -48,9 +68,8 @@ def working(fam):
         rng = fam["length_ranges"].get(name)
         rows.append([name] + [_text(v[c]) for c in fam["dims"]]
                     + (([_text(x) for x in rng] if rng else ["", ""]) if lengths else []))
-    default_name = "{standard} {size} × {length}" if lengths else "{standard} {size}"
     return dict(id=fam["id"], label=fam["label"], standard=fam["standard"], shape=fam["shape"],
-                template="" if fam["name"] == default_name else fam["name"], color=tuple(fam["color"]),
+                template="" if fam["name"] == default_template(lengths) else fam["name"], color=tuple(fam["color"]),
                 default=fam["default"], builtin=fam["id"] in SP.builtin(), dims=list(fam["dims"]),
                 label_was=fam["label"], label_translations=dict(fam.get("label_translations") or {}),
                 lengths=", ".join(_text(L) for L in fam["lengths"]) if lengths else None, rows=rows)
@@ -58,13 +77,14 @@ def working(fam):
 
 def _number(size, col, cell):
     if not cell:
-        raise SP.LibraryError(f"{size}: {col} is missing")
+        raise SP.LibraryError(tr("{size}: {name} is missing").format(size=size, name=col))
     try:
         v = float(cell.replace(",", "."))
         if not math.isfinite(v):
             raise ValueError
     except ValueError:
-        raise SP.LibraryError(f"{size}: {col} must be a number, not {cell!r}") from None
+        raise SP.LibraryError(tr("{size}: {name} must be a number, not {cell}").format(size=size, name=col,
+                                                                                   cell=repr(cell))) from None
     return int(v) if v.is_integer() else v
 
 
@@ -77,10 +97,10 @@ def read_lengths(text):
             if not (math.isfinite(v) and v > 0):
                 raise ValueError
         except ValueError:
-            raise SP.LibraryError(f"Lengths: {cell!r} isn't a length in mm") from None
+            raise SP.LibraryError(tr("Lengths: {cell} isn't a length in mm").format(cell=repr(cell))) from None
         out.append(int(v) if v.is_integer() else v)
     if not out:
-        raise SP.LibraryError("Lengths: give the lengths offered, in mm")
+        raise SP.LibraryError(tr("Lengths: give the lengths offered, in mm"))
     return out
 
 
@@ -98,12 +118,13 @@ def raw_family(w):
         row = list(row) + [""] * (n + 3 - len(row))
         name = row[0].strip()
         if not name:
-            raise SP.LibraryError("A size needs a name")
+            raise SP.LibraryError(tr("A size needs a name"))
         sizes.append([name] + [_number(name, c, cell.strip()) for c, cell in zip(w["dims"], row[1:n + 1])])
         lo, hi = (cell.strip() for cell in row[n + 1:n + 3])
         if lengths and (lo or hi):
             if not (lo and hi):
-                raise SP.LibraryError(f"{name}: give both the shortest and the longest length, or neither")
+                raise SP.LibraryError(tr("{size}: give both the shortest and the longest length, or "
+                                         "neither").format(size=name))
             ranges[name] = [_number(name, "shortest", lo), _number(name, "longest", hi)]
     if lengths:
         raw["lengths"] = read_lengths(w["lengths"])
@@ -195,7 +216,7 @@ class PartPicture(QWidget):
         if not self.tris:
             p.setPen(QColor(theme.ERROR if self.message else theme.TEXT_MUTED))
             p.drawText(self.rect().adjusted(8, 8, -8, -8), Qt.AlignCenter | Qt.TextWordWrap,
-                       self.message or "No size to show")
+                       self.message or tr("No size to show"))
             return
         pts = np.vstack([s for s, _ in self.tris])
         lo, hi = pts.min(axis=0), pts.max(axis=0)
@@ -216,7 +237,7 @@ class StdPartsLibrary(QDialog):
     def __init__(self, main):
         super().__init__(main, Qt.Tool)
         self.main = main
-        self.setWindowTitle("Standard parts library")
+        self.setWindowTitle(tr("Standard parts library"))
         self.resize(940, 640)
         self._filling = False
         self._said = ""                                    # what the last action has to say (shown until the next)
@@ -231,12 +252,12 @@ class StdPartsLibrary(QDialog):
         self.list.currentRowChanged.connect(lambda _r: self._show())
         left.addWidget(self.list, 1)
         row = QHBoxLayout()
-        self.b_copy = QPushButton("Duplicate")
-        self.b_copy.setToolTip("A family of your own that starts as a copy of this one: the same kind of part, with "
-                               "a size table of its own.")
+        self.b_copy = QPushButton(tr("Duplicate"))
+        self.b_copy.setToolTip(tr("A family of your own that starts as a copy of this one: the same kind of part, with "
+                                  "a size table of its own."))
         self.b_copy.clicked.connect(lambda: self.duplicate())
         row.addWidget(self.b_copy)
-        self.b_delete = QPushButton("Delete")
+        self.b_delete = QPushButton(tr("Delete"))
         self.b_delete.clicked.connect(lambda: self.delete())
         row.addWidget(self.b_delete)
         left.addLayout(row)
@@ -247,30 +268,30 @@ class StdPartsLibrary(QDialog):
         form = QFormLayout()
         self.e_label, self.e_standard, self.e_id = QLineEdit(), QLineEdit(), QLineEdit()
         self.e_template, self.e_lengths = QLineEdit(), QLineEdit()
-        self.e_label.setToolTip("The family's name in the Insert panel's Type list")
-        self.e_standard.setToolTip("The standard the sizes are from; it goes in the part's name")
-        self.e_id.setToolTip("What assemblies and scripts know the family by. Parts already inserted keep the "
-                             "size they were inserted with.")
-        self.e_template.setToolTip("How a part is named: {standard}, {size}, {length}, {label} and the size "
-                                   "table's columns can be used.\nEmpty: \"{standard} {size} × {length}\", or "
-                                   "\"{standard} {size}\" for parts without a length.")
-        self.e_lengths.setToolTip(LENGTH_HELP)
+        self.e_label.setToolTip(tr("The family's name in the Insert panel's Type list"))
+        self.e_standard.setToolTip(tr("The standard the sizes are from; it goes in the part's name"))
+        self.e_id.setToolTip(tr("What assemblies and scripts know the family by. Parts already inserted keep the "
+                                "size they were inserted with."))
+        self.e_template.setToolTip(tr("How a part is named: {standard}, {size}, {length}, {label} and the size "
+                                      "table's columns can be used.\nEmpty: \"{standard} {size} × {length}\", or "
+                                      "\"{standard} {size}\" for parts without a length."))
+        self.e_lengths.setToolTip(tr(LENGTH_HELP))
         self.l_shape = QLabel("")
         self.b_color = QPushButton("")
-        self.b_color.setToolTip("The colour of the parts of this family")
+        self.b_color.setToolTip(tr("The colour of the parts of this family"))
         self.b_color.setFixedWidth(60)
         self.b_color.clicked.connect(lambda: self.choose_color())
         self.c_default = QComboBox()
-        self.c_default.setToolTip("The size the Insert panel offers first for this family")
-        form.addRow("Name", self.e_label)
-        form.addRow("Standard", self.e_standard)
-        form.addRow("Id", self.e_id)
-        form.addRow("Kind", self.l_shape)
-        form.addRow("Part name", self.e_template)
-        self.l_lengths = QLabel("Lengths")
+        self.c_default.setToolTip(tr("The size the Insert panel offers first for this family"))
+        form.addRow(tr("Name"), self.e_label)
+        form.addRow(tr("Standard"), self.e_standard)
+        form.addRow(tr("Id"), self.e_id)
+        form.addRow(tr("Kind"), self.l_shape)
+        form.addRow(tr("Part name"), self.e_template)
+        self.l_lengths = QLabel(tr("Lengths"))
         form.addRow(self.l_lengths, self.e_lengths)
-        form.addRow("Colour", self.b_color)
-        form.addRow("Default size", self.c_default)
+        form.addRow(tr("Colour"), self.b_color)
+        form.addRow(tr("Default size"), self.c_default)
         for e in (self.e_label, self.e_standard, self.e_id, self.e_template, self.e_lengths):
             e.textEdited.connect(lambda _t: self._edited())
         self.c_default.activated.connect(lambda _i: self._edited(default=True))
@@ -279,8 +300,8 @@ class StdPartsLibrary(QDialog):
         top.addWidget(self.picture)
         right.addLayout(top)
         self.table = SizeTable()
-        self.table.setToolTip("A size to a row: its name and the numbers its kind of part is drawn from (mm). "
-                              "Paste rows copied from a spreadsheet with Ctrl+V.")
+        self.table.setToolTip(tr("A size to a row: its name and the numbers its kind of part is drawn from (mm). "
+                                 "Paste rows copied from a spreadsheet with Ctrl+V."))
         self.table.edited.connect(self._edited)
         self.table.currentCellChanged.connect(lambda *_a: self._picture())
         right.addWidget(self.table, 1)
@@ -289,11 +310,11 @@ class StdPartsLibrary(QDialog):
         self.legend.setStyleSheet(f"color:{theme.TEXT_MUTED};")
         right.addWidget(self.legend)
         row = QHBoxLayout()
-        self.b_add = QPushButton("Add size")
+        self.b_add = QPushButton(tr("Add size"))
         self.b_add.clicked.connect(lambda: self.add_size())
         row.addWidget(self.b_add)
-        self.b_remove = QPushButton("Remove size")
-        self.b_remove.setToolTip("Take out the rows selected")
+        self.b_remove = QPushButton(tr("Remove size"))
+        self.b_remove.setToolTip(tr("Take out the rows selected"))
         self.b_remove.clicked.connect(lambda: self.remove_sizes())
         row.addWidget(self.b_remove)
         row.addStretch(1)
@@ -304,25 +325,25 @@ class StdPartsLibrary(QDialog):
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
         row = QHBoxLayout()
-        self.b_import = QPushButton("Import")
+        self.b_import = QPushButton(tr("Import"))
         menu = QMenu(self.b_import)
-        menu.addAction("Families from a library file (JSON)…", lambda: self.import_library())
-        menu.addAction("This family's sizes from a spreadsheet (CSV)…", lambda: self.import_sizes())
+        menu.addAction(tr("Families from a library file (JSON)…"), lambda: self.import_library())
+        menu.addAction(tr("This family's sizes from a spreadsheet (CSV)…"), lambda: self.import_sizes())
         self.b_import.setMenu(menu)
         row.addWidget(self.b_import)
-        self.b_export = QPushButton("Export")
+        self.b_export = QPushButton(tr("Export"))
         menu = QMenu(self.b_export)
-        menu.addAction("This family's sizes for a spreadsheet (CSV)…", lambda: self.export_sizes())
-        menu.addAction("This family as a library file (JSON)…", lambda: self.export_family())
-        menu.addAction("Your library as a library file (JSON)…", lambda: self.export_library())
+        menu.addAction(tr("This family's sizes for a spreadsheet (CSV)…"), lambda: self.export_sizes())
+        menu.addAction(tr("This family as a library file (JSON)…"), lambda: self.export_family())
+        menu.addAction(tr("Your library as a library file (JSON)…"), lambda: self.export_library())
         self.b_export.setMenu(menu)
         row.addWidget(self.b_export)
         row.addStretch(1)
-        self.b_save = QPushButton("Save")
-        self.b_save.setToolTip("Write your library; the Insert panel offers it straight away")
+        self.b_save = QPushButton(tr("Save"))
+        self.b_save.setToolTip(tr("Write your library; the Insert panel offers it straight away"))
         self.b_save.clicked.connect(lambda: self.save())
         row.addWidget(self.b_save)
-        close = QPushButton("Close")
+        close = QPushButton(tr("Close"))
         close.clicked.connect(self.close)
         row.addWidget(close)
         lay.addLayout(row)
@@ -382,7 +403,7 @@ class StdPartsLibrary(QDialog):
 
     # ---- showing
     def _title(self, w):
-        tag = "yours" if not w["builtin"] else "changed" if self.changed(w) else ""
+        tag = tr("yours") if not w["builtin"] else tr("changed") if self.changed(w) else ""
         return (w["label"].strip() or w["id"]) + (f"  —  {tag}" if tag else "")
 
     def _fill_list(self, row=None):
@@ -410,26 +431,26 @@ class StdPartsLibrary(QDialog):
             self.e_id.setReadOnly(w["builtin"])
             self.e_id.setEnabled(not w["builtin"])
             self.e_template.setText(w["template"])
-            self.e_template.setPlaceholderText("{standard} {size} × {length}" if lengths else "{standard} {size}")
+            self.e_template.setPlaceholderText(default_template(lengths))
             self.l_shape.setText(kind_label(w["shape"]))
             self.e_lengths.setText(w["lengths"] or "")
             self.e_lengths.setVisible(lengths)
             self.l_lengths.setVisible(lengths)
             self._show_color(w)
-            cols = ["Name"] + w["dims"] + (["Shortest", "Longest"] if lengths else [])
+            cols = [tr("Name")] + w["dims"] + ([tr("Shortest"), tr("Longest")] if lengths else [])
             self.table.setColumnCount(len(cols))
             self.table.setHorizontalHeaderLabels(cols)
             if lengths:
                 for c in (len(cols) - 2, len(cols) - 1):
                     self.table.horizontalHeaderItem(c).setToolTip(
-                        "The size's length range: only the lengths from the shortest to the longest are offered. "
-                        "Empty: from 1.5 to 12 times d.")
+                        tr("The size's length range: only the lengths from the shortest to the longest are offered. "
+                           "Empty: from 1.5 to 12 times d."))
             self.table.fill(w["rows"])
             self.table.setCurrentCell(-1, -1)
-            self.legend.setText(f"The columns are what a {kind_label(w['shape']).lower()} is drawn from, in mm, as "
-                                f"the standard names them: {', '.join(w['dims'])}."
-                                + (" Shortest and longest: the size's length range (empty: from 1.5 to 12 times "
-                                   "d)." if lengths else ""))
+            self.legend.setText(tr("The columns are what the part is drawn from, in mm, as the standard names them: "
+                                   "{names}.").format(names=", ".join(w["dims"]))
+                                + (" " + tr("Shortest and longest: the size's length range (empty: from 1.5 to 12 "
+                                            "times d).") if lengths else ""))
         finally:
             self._filling = False
         self._refresh()
@@ -456,9 +477,9 @@ class StdPartsLibrary(QDialog):
                 item.setText(self._title(w))
         finally:
             self._filling = False
-        self.b_delete.setText("Restore" if w["builtin"] else "Delete")
-        self.b_delete.setToolTip("Put the built-in family back as FreeShape has it" if w["builtin"] else
-                                 "Take this family out of your library")
+        self.b_delete.setText(tr("Restore") if w["builtin"] else tr("Delete"))
+        self.b_delete.setToolTip(tr("Put the built-in family back as FreeShape has it") if w["builtin"] else
+                                 tr("Take this family out of your library"))
         self.b_delete.setEnabled(not w["builtin"] or self.changed(w))
         self._picture()
         error, lost = self.error(), SP.user_error()
@@ -466,10 +487,11 @@ class StdPartsLibrary(QDialog):
         if error:
             text = error
         elif lost:
-            text = (f"Your library file can't be used ({lost}). Saving here starts a new one; the old file is kept "
-                    f"as {os.path.basename(SP.user_path())}.bak.")
+            text = tr("Your library file can't be used ({why}). Saving here starts a new one; the old file is "
+                      "kept as {name}.bak.").format(why=lost, name=os.path.basename(SP.user_path()))
         else:
-            text = self._said or ("Changes not saved yet." if self.unsaved() else f"Your library: {SP.user_path()}")
+            text = self._said or (tr("Changes not saved yet.") if self.unsaved()
+                                  else tr("Your library: {path}").format(path=SP.user_path()))
         self.note.setText(text)
         self.note.setStyleSheet(f"color:{theme.ERROR if error or lost else theme.TEXT_MUTED};")
 
@@ -515,7 +537,7 @@ class StdPartsLibrary(QDialog):
         if w is None:
             return
         if color is None:
-            color = QColorDialog.getColor(QColor.fromRgbF(*w["color"]), self, "Colour of the parts")
+            color = QColorDialog.getColor(QColor.fromRgbF(*w["color"]), self, tr("Colour of the parts"))
         if not color.isValid():
             return
         w["color"] = (round(color.redF(), 3), round(color.greenF(), 3), round(color.blueF(), 3))
@@ -588,7 +610,7 @@ class StdPartsLibrary(QDialog):
             self._say(str(e), error=True)
             return False
         self.fams = [working(f) for f in SP.families().values()]
-        self._said = "Saved."
+        self._said = tr("Saved.")
         self._fill_list()
         self._follow()
         return True
@@ -608,8 +630,8 @@ class StdPartsLibrary(QDialog):
 
     def ask_unsaved(self):
         """"save", "discard" or "cancel": what to do with changes not saved when the window is closed."""
-        box = QMessageBox(QMessageBox.Question, "Standard parts library",
-                          "Save the changes to your standard parts library?",
+        box = QMessageBox(QMessageBox.Question, tr("Standard parts library"),
+                          tr("Save the changes to your standard parts library?"),
                           QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel, self)
         return {QMessageBox.Save: "save", QMessageBox.Discard: "discard"}.get(box.exec(), "cancel")
 
@@ -638,7 +660,7 @@ class StdPartsLibrary(QDialog):
 
     def import_library(self, path=None):
         """Take the families of a library file: one with the id of a family here takes its place."""
-        path = self._open(path, "Import a standard parts library", "Standard parts library (*.json)")
+        path = self._open(path, tr("Import a standard parts library"), tr("Standard parts library (*.json)"))
         if not path:
             return False
         try:
@@ -657,15 +679,15 @@ class StdPartsLibrary(QDialog):
                 self.fams.append(w)
             row = at[fam["id"]] if row is None else row
         new = len([f for f in fams if f not in SP.families()])
-        self._said = (f"{len(fams)} families from {os.path.basename(path)}: {new} new, {len(fams) - new} in place of "
-                      "the ones here. Not saved yet.")
+        self._said = tr("{n} families from {file}: {new} new, {old} in place of the ones here. Not saved "
+                        "yet.").format(n=len(fams), file=os.path.basename(path), new=new, old=len(fams) - new)
         self._fill_list(row)
         return True
 
     def import_sizes(self, path=None):
         """Make a CSV file's size table the size table of the family shown."""
         w = self.current()
-        path = self._open(path, "Import a size table", "Size table (*.csv *.txt)") if w is not None else None
+        path = self._open(path, tr("Import a size table"), tr("Size table (*.csv *.txt)")) if w is not None else None
         if not path:
             return False
         try:
@@ -677,13 +699,13 @@ class StdPartsLibrary(QDialog):
                 text = raw.decode("latin-1")
             rows = SP.read_sizes_csv(text, w["dims"], lengths=w["lengths"] is not None)
         except OSError as e:
-            self._say(f"{os.path.basename(path)} can't be read: {e}", error=True)
+            self._say(tr("{file} can't be read: {why}").format(file=os.path.basename(path), why=e), error=True)
             return False
         except SP.LibraryError as e:
             self._say(f"{os.path.basename(path)}: {e}", error=True)
             return False
         w["rows"] = rows
-        self._said = f"{len(rows)} sizes from {os.path.basename(path)}. Not saved yet."
+        self._said = tr("{n} sizes from {file}. Not saved yet.").format(n=len(rows), file=os.path.basename(path))
         self._show()
         return True
 
@@ -693,7 +715,7 @@ class StdPartsLibrary(QDialog):
         except (SP.LibraryError, OSError) as e:
             self._say(str(e), error=True)
             return None
-        self._say(f"Written: {path}")
+        self._say(tr("Written: {path}").format(path=path))
         return path
 
     def export_sizes(self, path=None):
@@ -703,7 +725,7 @@ class StdPartsLibrary(QDialog):
         except SP.LibraryError as e:
             self._say(str(e), error=True)
             return None
-        path = self._save_as(path, "Export the size table", fam["id"] + ".csv", "Size table (*.csv)")
+        path = self._save_as(path, tr("Export the size table"), fam["id"] + ".csv", tr("Size table (*.csv)"))
         if not path:
             return None
 
@@ -719,7 +741,7 @@ class StdPartsLibrary(QDialog):
         except SP.LibraryError as e:
             self._say(str(e), error=True)
             return None
-        path = self._save_as(path, "Export the family", fam["id"] + ".json", "Standard parts library (*.json)")
+        path = self._save_as(path, tr("Export the family"), fam["id"] + ".json", tr("Standard parts library (*.json)"))
         return self._write(path, lambda p: SP.save_file(p, [fam])) if path else None
 
     def export_library(self, path=None):
@@ -730,8 +752,8 @@ class StdPartsLibrary(QDialog):
             self._say(str(e), error=True)
             return None
         if not own:
-            self._say("Your library has no families of its own yet.", error=True)
+            self._say(tr("Your library has no families of its own yet."), error=True)
             return None
-        path = self._save_as(path, "Export your standard parts library", "stdparts.json",
-                             "Standard parts library (*.json)")
+        path = self._save_as(path, tr("Export your standard parts library"), "stdparts.json",
+                             tr("Standard parts library (*.json)"))
         return self._write(path, lambda p: SP.save_file(p, own)) if path else None
