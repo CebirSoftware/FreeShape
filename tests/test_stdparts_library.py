@@ -29,6 +29,7 @@ def test_the_built_in_library_lists_the_families_in_order():
     assert m5 == {"d": 5.0, "dk": 8.5, "k": 5.0, "s": 4.0, "t": 2.5}
     assert fams["iso4762"]["shape"] == "socket_head_screw" and fams["iso4762"]["standard"] == "ISO 4762"
     assert fams["bearing"]["sizes"]["608"] == {"d": 8.0, "D": 22.0, "B": 7.0} and fams["bearing"]["lengths"] is None
+    assert fams["bearing"]["standard"] == "DIN 625-1" and fams["bearing"]["label"].endswith("— DIN 625-1")
     for fam in fams.values():
         assert set(fam["dims"]) == set(SP.SHAPES[fam["shape"]][0]) and fam["default"] in fam["sizes"]
         assert (fam["lengths"] is not None) == SP.has_length(fam["shape"]), fam["id"]

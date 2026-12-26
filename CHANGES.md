@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+- **Ball bearings name their standard** — the deep groove ball bearings (623 to 6205) are listed as DIN 625-1, the
+  standard their sizes are from; the sizes were checked against two published tables and are unchanged.
 - **The library windows can be translated** — the Profile library and Standard parts library windows' text, and
   the built-in standard parts families' names, are in the language files now, waiting for their translations.
 - **Standard parts library window** — the Insert panel's *Library…* (or the assembly toolbar's button) opens the

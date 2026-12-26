@@ -4891,7 +4891,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Deep groove ball bearing</source>
+        <source>Deep groove ball bearing — DIN 625-1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
