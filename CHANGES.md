@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+- **Simulation with the material library**: the Simulation panel's Material is the part's own by default (right-click
+  ▸ Material…; Steel S235 while it has none, as the note under it says), and lists the material library's materials
+  after its own. A material the library gives no yield strength is judged against its tensile strength, and the
+  result says so; one that lacks what the simulation needs (stiffness, strength for stress, conductivity for heat)
+  is refused before running, naming what it lacks.
 - **Materials in assemblies and drawings**: the bill of materials has Material, Mass and Total mass columns (in
   place of Mass PLA), and the total mass of the assembly, naming the parts without a material; the CSV and copy
   have them too. An assembly keeps each part's material with its link, so it knows it while the Part Studio is

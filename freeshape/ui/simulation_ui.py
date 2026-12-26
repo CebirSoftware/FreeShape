@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFrame, QGrap
 
 from .. import features as F
 from .. import kernel as K
+from .. import materials as MATS
 from .. import simulation as SIM
 from . import theme
 from .dialogs import SelectionField, _ResizableFrame, item_geometry, pick_to_item
@@ -29,6 +30,8 @@ from .icons import dialog_button, icon
 from .numparse import parse_number
 from .valuebox import select_on_click
 
+PART_MATERIAL = "Part's material"          # (the part's own from the material library, else DEFAULT_MATERIAL)
+DEFAULT_MATERIAL = "Steel S235"
 MESH = {"Coarse": 15.0, "Medium": 25.0, "Fine": 40.0}        # elements along the part's diagonal (about)
 # each box's picks in its own colour, so fixed and loaded faces can be told apart at a glance
 BOX_COLORS = {"fixed": (0.18, 0.62, 0.30), "force": (0.85, 0.22, 0.18), "pressure": (0.55, 0.30, 0.85),
@@ -268,10 +271,19 @@ class SimulationPanel(_ResizableFrame):
         lay.addLayout(seg)
 
         self.material = QComboBox()
+        self.material.addItem(PART_MATERIAL)
         self.material.addItems(list(SIM.MATERIALS))
+        lib = [n for n in SIM.library_materials() if n not in SIM.MATERIALS]
+        if lib:
+            self.material.insertSeparator(self.material.count())
+            self.material.addItems(lib)                      # (the material library's, Material library window)
         self.material.setToolTip("The part's material: its stiffness and yield strength (stress), its conductivity "
-                                 "(heat)")
+                                 "(heat). The part's own is the one given it with right-click ▸ Material…")
         lay.addLayout(self._row("Material", self.material))
+        self.material_note = QLabel()
+        self.material_note.setObjectName("muted")
+        self.material_note.setWordWrap(True)
+        lay.addWidget(self.material_note)
 
         # stress
         self.stress_box = QWidget()
@@ -436,8 +448,10 @@ class SimulationPanel(_ResizableFrame):
         for w in boxes:
             w.blockSignals(True)
         self.kind = "heat" if s.get("kind") == "heat" else "stress"
-        if s.get("material") in SIM.MATERIALS:
+        if s.get("material") and self.material.findText(s["material"]) >= 0:
             self.material.setCurrentText(s["material"])
+        else:
+            self.material.setCurrentIndex(0)                 # the part's own
         if s.get("mesh") in MESH:
             self.mesh.setCurrentText(s["mesh"])
         fo = s.get("force") or {}
@@ -531,6 +545,8 @@ class SimulationPanel(_ResizableFrame):
             fld.refresh(self.doc, gone)
         vp = self.main.viewport
         vp.overlays = overlays
+        self.material_note.setText(self._material(self._part_id())[1])
+        self.material_note.setVisible(bool(self.material_note.text()))
         problem = self._problem()
         self.run_btn.setEnabled(problem is None and not self.runner.running)
         if not self.runner.running and self.result is None:
@@ -584,6 +600,36 @@ class SimulationPanel(_ResizableFrame):
             v = None
         return float(v) if v is not None else None
 
+    # ---- the material
+    def _part_id(self):
+        """The part simulated: the one the faces picked are on, or the only part there is; None if unknown."""
+        state = self.doc.state
+        for fld in self._kind_fields():
+            for _k, ref in fld.items:
+                try:
+                    return F.resolve(state, ref, "face")[0]
+                except Exception:
+                    continue
+        return next(iter(state.parts)) if len(state.parts) == 1 else None
+
+    def _material(self, part_id):
+        """(the material's name as the simulation takes it, a note on where it comes from or ""). "Part's material"
+        is the part's own from the material library (right-click ▸ Material…), or Steel S235 without one."""
+        name = self.material.currentText()
+        if name != PART_MATERIAL:
+            return name, ""
+        if part_id is None:
+            return DEFAULT_MATERIAL, f"The picked part's own material ({DEFAULT_MATERIAL} if it has none)"
+        chosen = self.doc.part_material(part_id).get("material") if hasattr(self.doc, "part_material") else None
+        if not chosen:
+            return DEFAULT_MATERIAL, (f"The part has no material (right-click it ▸ Material…): {DEFAULT_MATERIAL} "
+                                      "is used")
+        mat = MATS.get(chosen)
+        if mat is None:
+            return DEFAULT_MATERIAL, f"The part's material {chosen} isn't in your material library: " \
+                                     f"{DEFAULT_MATERIAL} is used"
+        return mat["name"], f"{MATS.shown_name(mat)}, the part's material"
+
     # ---- running
     def _setup(self):
         """(part shape, SIM.Setup or SIM.HeatSetup, part id); raises KernelError with a message for the user."""
@@ -610,11 +656,16 @@ class SimulationPanel(_ResizableFrame):
                 if f.IsSame(face):
                     return i
             raise K.KernelError("A picked face isn't on the part any more — pick it again")
+        material = self._material(part_id)[0]
+        try:
+            SIM.material(material, self.kind)
+        except SIM.SimulationError as e:
+            raise K.KernelError(str(e)) from None
         lo, hi = K.bbox(part.shape)
         size = float(np.linalg.norm(np.asarray(hi) - np.asarray(lo))) / MESH[self.mesh.currentText()]
         num = self._number
         if self.kind == "heat":
-            setup = SIM.HeatSetup(material=self.material.currentText(),
+            setup = SIM.HeatSetup(material=material,
                                   heat_faces=[index(f) for f in picks["heat"]], power=num(self.power.text()) or 0.0,
                                   fixed_faces=[index(f) for f in picks["temp"]],
                                   fixed_temp=num(self.temp.text()) or 0.0,
@@ -634,7 +685,7 @@ class SimulationPanel(_ResizableFrame):
         pres = num(self.pressure.text()) or 0.0
         if picks["pressure"] and pres:
             loads.append(SIM.Load(faces=[index(f) for f in picks["pressure"]], pressure=pres))
-        setup = SIM.Setup(material=self.material.currentText(), supports=[index(f) for f in picks["fixed"]],
+        setup = SIM.Setup(material=material, supports=[index(f) for f in picks["fixed"]],
                           loads=loads, mesh_size=size)
         return part.shape, setup, part_id
 
@@ -720,7 +771,8 @@ class SimulationPanel(_ResizableFrame):
             sf = res.safety_factor
             col = theme.ERROR if sf < 1 else "#e8891c" if sf < 1.5 else theme.OK_GREEN
             self.res_lines[0].setText(f"Max stress <b>{_nice(res.max_von_mises)} MPa</b> "
-                                      f"<span style='color:{muted}'>(yield {res.material.yield_strength:g})</span>")
+                                      f"<span style='color:{muted}'>({res.material.strength} "
+                                      f"{res.material.yield_strength:g})</span>")
             self.res_lines[1].setText(f"Max deflection <b>{_nice(res.max_displacement)} mm</b>")
             verdict = "yields — too weak" if sf < 1 else "low" if sf < 1.5 else "OK"
             self.res_lines[2].setText(f"Safety factor <b style='color:{col}'>{sf:.2f}</b> "
