@@ -725,35 +725,35 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Title</source>
-        <translation type="unfinished"></translation>
+        <translation>标题</translation>
     </message>
     <message>
         <source>Drawing number</source>
-        <translation type="unfinished"></translation>
+        <translation>图号</translation>
     </message>
     <message>
         <source>Revision</source>
-        <translation type="unfinished"></translation>
+        <translation>版本</translation>
     </message>
     <message>
         <source>Drawn by</source>
-        <translation type="unfinished"></translation>
+        <translation>制图</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>日期</translation>
     </message>
     <message>
         <source>Company</source>
-        <translation type="unfinished"></translation>
+        <translation>公司</translation>
     </message>
     <message>
         <source>General tolerances</source>
-        <translation type="unfinished"></translation>
+        <translation>一般公差</translation>
     </message>
     <message>
         <source>Sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>图纸</translation>
     </message>
     <message>
         <source>Dimetric</source>
@@ -985,19 +985,19 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>All parts</source>
-        <translation type="unfinished"></translation>
+        <translation>所有零件</translation>
     </message>
     <message>
         <source>{part} — flat pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>{part} — 展开图</translation>
     </message>
     <message>
         <source>Whole assembly</source>
-        <translation type="unfinished"></translation>
+        <translation>整个装配体</translation>
     </message>
     <message>
         <source>Make (or open) a part or an assembly first — a drawing shows one of your open Part Studios or Assemblies.</source>
-        <translation type="unfinished"></translation>
+        <translation>请先创建（或打开）一个零件或装配体 — 工程图显示你已打开的某个零件工作室或装配体。</translation>
     </message>
     <message>
         <source>Zoom to fit</source>
@@ -1225,465 +1225,467 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Instances</source>
-        <translation type="unfinished"></translation>
+        <translation>实例</translation>
     </message>
     <message>
         <source>Mates</source>
-        <translation type="unfinished"></translation>
+        <translation>配合</translation>
     </message>
     <message>
         <source>Fixed — it won&apos;t move (right-click → Unfix to let it move)</source>
-        <translation type="unfinished"></translation>
+        <translation>已固定 — 不会移动（右键单击 → 取消固定可使其移动）</translation>
     </message>
     <message>
         <source>Part of the sub-assembly “{name}” — it moves as one; edit it in its own tab ({tab})</source>
-        <translation type="unfinished"></translation>
+        <translation>属于子装配体“{name}” — 整体移动；请在其自己的标签页中编辑 ({tab})</translation>
     </message>
     <message>
         <source>From {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>来自 {file}</translation>
     </message>
     <message>
         <source>From Part Studio “{name}”</source>
-        <translation type="unfinished"></translation>
+        <translation>来自零件工作室“{name}”</translation>
     </message>
     <message>
         <source>ratio {ratio}</source>
-        <translation type="unfinished"></translation>
+        <translation>传动比 {ratio}</translation>
     </message>
     <message>
         <source>pinion radius {radius} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>小齿轮半径 {radius} mm</translation>
     </message>
     <message>
         <source>pitch {pitch} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>螺距 {pitch} mm</translation>
     </message>
     <message>
         <source>{n} copies of {parts}</source>
-        <translation type="unfinished"></translation>
+        <translation>{parts} 的 {n} 个副本</translation>
     </message>
     <message>
         <source>Double-click to change the count or spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>双击可更改数量或间距</translation>
     </message>
     <message>
         <source>Instances ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>实例 ({n})</translation>
     </message>
     <message>
         <source>Mates ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>配合 ({n})</translation>
     </message>
     <message>
         <source>Insert parts from your Part Studios (or a STEP file) with the Insert button.</source>
-        <translation type="unfinished"></translation>
+        <translation>用“插入”按钮从零件工作室（或 STEP 文件）插入零件。</translation>
     </message>
     <message>
         <source>{free} free instance(s) · {dof} degree(s) of freedom left</source>
-        <translation type="unfinished"></translation>
+        <translation>{free} 个自由实例 · 剩余 {dof} 个自由度</translation>
     </message>
     <message>
         <source>{n} mate(s) failing</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 个配合失败</translation>
     </message>
     <message>
         <source>Drag parts to move them through their mates.</source>
-        <translation type="unfinished"></translation>
+        <translation>拖动零件可使其沿配合移动。</translation>
     </message>
     <message>
         <source>Insert parts</source>
-        <translation type="unfinished"></translation>
+        <translation>插入零件</translation>
     </message>
     <message>
         <source>Close (Esc)</source>
-        <translation type="unfinished"></translation>
+        <translation>关闭 (Esc)</translation>
     </message>
     <message>
         <source>Double-click a part to insert it. Pick a Part Studio to insert all its parts as they sit there. Inserted parts stay linked: edit them in their tab and the assembly updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>双击零件即可插入。选择一个零件工作室可按原位插入其所有零件。插入的零件保持关联: 在其标签页中编辑后，装配体会随之更新。</translation>
     </message>
     <message>
         <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <translation>插入</translation>
     </message>
     <message>
         <source>From file…</source>
-        <translation type="unfinished"></translation>
+        <translation>从文件…</translation>
     </message>
     <message>
         <source>A FreeShape document (.fshape) or a STEP file</source>
-        <translation type="unfinished"></translation>
+        <translation>FreeShape 文档 (.fshape) 或 STEP 文件</translation>
     </message>
     <message>
         <source>Standard parts</source>
-        <translation type="unfinished"></translation>
+        <translation>标准件</translation>
     </message>
     <message>
         <source>Library…</source>
-        <translation type="unfinished"></translation>
+        <translation>库…</translation>
     </message>
     <message>
         <source>The standard parts library: change the size tables, add families of your own, import and export them</source>
-        <translation type="unfinished"></translation>
+        <translation>标准件库: 修改尺寸表、添加自己的系列、导入和导出</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>类型:</translation>
     </message>
     <message>
         <source>Size:</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸:</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished"></translation>
+        <translation>长度:</translation>
     </message>
     <message>
         <source>Insert standard part</source>
-        <translation type="unfinished"></translation>
+        <translation>插入标准件</translation>
     </message>
     <message>
         <source>Your standard parts library isn&apos;t used: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>未使用你的标准件库: {error}</translation>
     </message>
     <message>
         <source>Inserted {n} × {part}</source>
-        <translation type="unfinished"></translation>
+        <translation>已插入 {n} × {part}</translation>
     </message>
     <message>
         <source>(no parts yet)</source>
-        <translation type="unfinished"></translation>
+        <translation>（尚无零件）</translation>
     </message>
     <message>
         <source>{name}  (as a sub-assembly)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name}  （作为子装配体）</translation>
     </message>
     <message>
         <source>Insert this assembly as one rigid group. Mate to any of its parts; edits made to it in its own tab show up here.</source>
-        <translation type="unfinished"></translation>
+        <translation>将此装配体作为一个刚性组插入。可与其任一零件配合；在其自己的标签页中所做的编辑会在此处显示。</translation>
     </message>
     <message>
         <source>No Part Studios open — use “From file…”</source>
-        <translation type="unfinished"></translation>
+        <translation>没有打开的零件工作室 — 请使用“从文件…”</translation>
     </message>
     <message>
         <source>Inserted {what}</source>
-        <translation type="unfinished"></translation>
+        <translation>已插入 {what}</translation>
     </message>
     <message>
         <source>Insert from file</source>
-        <translation type="unfinished"></translation>
+        <translation>从文件插入</translation>
     </message>
     <message>
         <source>Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp)</source>
-        <translation type="unfinished"></translation>
+        <translation>零件和装配体 (*.fshape *.fcad *.fasm *.step *.stp)</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>所有文件 (*)</translation>
     </message>
     <message>
         <source>Couldn&apos;t open the assembly:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法打开装配体:
+{error}</translation>
     </message>
     <message>
         <source>Inserted {name} as a sub-assembly</source>
-        <translation type="unfinished"></translation>
+        <translation>已将 {name} 作为子装配体插入</translation>
     </message>
     <message>
         <source>Inserted {n} part(s) from {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>已从 {file} 插入 {n} 个零件</translation>
     </message>
     <message>
         <source>Inserted the parts of {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>已插入 {name} 的零件</translation>
     </message>
     <message>
         <source>Exploded view</source>
-        <translation type="unfinished"></translation>
+        <translation>爆炸视图</translation>
     </message>
     <message>
         <source>Parts are only moved apart for showing (and drawings); their real positions and mates don&apos;t change.</source>
-        <translation type="unfinished"></translation>
+        <translation>零件只是为了显示（和工程图）而拉开；其实际位置和配合不会改变。</translation>
     </message>
     <message>
         <source>Auto explode</source>
-        <translation type="unfinished"></translation>
+        <translation>自动爆炸</translation>
     </message>
     <message>
         <source>Move every part out from the fixed one along its nearest main axis</source>
-        <translation type="unfinished"></translation>
+        <translation>将每个零件沿其最近的主轴从固定零件向外移开</translation>
     </message>
     <message>
         <source>&lt;b&gt;Add a step&lt;/b&gt; — select parts, then:</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;添加步骤&lt;/b&gt; — 选择零件，然后:</translation>
     </message>
     <message>
         <source>Remove step</source>
-        <translation type="unfinished"></translation>
+        <translation>删除步骤</translation>
     </message>
     <message>
         <source>Clear all</source>
-        <translation type="unfinished"></translation>
+        <translation>全部清除</translation>
     </message>
     <message>
         <source>Assembled ↔ exploded</source>
-        <translation type="unfinished"></translation>
+        <translation>装配 ↔ 爆炸</translation>
     </message>
     <message>
         <source>Drawing of this exploded view…</source>
-        <translation type="unfinished"></translation>
+        <translation>此爆炸视图的工程图…</translation>
     </message>
     <message>
         <source>along {direction}</source>
-        <translation type="unfinished"></translation>
+        <translation>沿 {direction}</translation>
     </message>
     <message>
         <source>{n} part(s) moved apart — adjust or add steps below</source>
-        <translation type="unfinished"></translation>
+        <translation>已拉开 {n} 个零件 — 可在下方调整或添加步骤</translation>
     </message>
     <message>
         <source>Moved {n} part(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>已移动 {n} 个零件</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
     <message>
         <source>First mate connector</source>
-        <translation type="unfinished"></translation>
+        <translation>第一个配合连接器</translation>
     </message>
     <message>
         <source>Second mate connector</source>
-        <translation type="unfinished"></translation>
+        <translation>第二个配合连接器</translation>
     </message>
     <message>
         <source>Click a flat face, a round face (picks the end nearest the click), a circular edge or a straight edge on each part.</source>
-        <translation type="unfinished"></translation>
+        <translation>在每个零件上单击一个平整面、回转面（选取离单击处最近的一端）、圆形边或直边。</translation>
     </message>
     <message>
         <source>Flip the primary (Z) axis — e.g. put a pin in the other way round</source>
-        <translation type="unfinished"></translation>
+        <translation>翻转主 (Z) 轴 — 例如将销反向插入</translation>
     </message>
     <message>
         <source>Turn the second part 90° about the Z axis</source>
-        <translation type="unfinished"></translation>
+        <translation>将第二个零件绕 Z 轴旋转 90°</translation>
     </message>
     <message>
         <source>Click to select</source>
-        <translation type="unfinished"></translation>
+        <translation>单击以选择</translation>
     </message>
     <message>
         <source>Can&apos;t use that: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法使用: {error}</translation>
     </message>
     <message>
         <source>Pick the second connector on a different part.</source>
-        <translation type="unfinished"></translation>
+        <translation>请在另一个零件上选取第二个连接器。</translation>
     </message>
     <message>
         <source>Pick a mate connector on each of the two parts first.</source>
-        <translation type="unfinished"></translation>
+        <translation>请先在两个零件上各选取一个配合连接器。</translation>
     </message>
     <message>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>移动</translation>
     </message>
     <message>
         <source>about {axis}</source>
-        <translation type="unfinished"></translation>
+        <translation>绕 {axis}</translation>
     </message>
     <message>
         <source>Rotation is about the part&apos;s centre. Mated parts follow their mates afterwards.</source>
-        <translation type="unfinished"></translation>
+        <translation>绕零件中心旋转。之后有配合的零件会随其配合移动。</translation>
     </message>
     <message>
         <source>Item</source>
-        <translation type="unfinished"></translation>
+        <translation>序号</translation>
     </message>
     <message>
         <source>Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation>数量</translation>
     </message>
     <message>
         <source>From</source>
-        <translation type="unfinished"></translation>
+        <translation>来源</translation>
     </message>
     <message>
         <source>Volume (mm³)</source>
-        <translation type="unfinished"></translation>
+        <translation>体积 (mm³)</translation>
     </message>
     <message>
         <source>Mass (g)</source>
-        <translation type="unfinished"></translation>
+        <translation>质量 (g)</translation>
     </message>
     <message>
         <source>Total mass (g)</source>
-        <translation type="unfinished"></translation>
+        <translation>总质量 (g)</translation>
     </message>
     <message>
         <source>Bill of materials — {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>物料清单 — {name}</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · total mass {mass} — without {parts}, which have no material</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 种不同零件，共 {total} 个 · 总质量 {mass} — 不含没有材料的 {parts}</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · total mass {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 种不同零件，共 {total} 个 · 总质量 {mass}</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · no material given yet (right-click a part in its Part Studio ▸ Material…)</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 种不同零件，共 {total} 个 · 尚未指定材料（在零件工作室中右键单击零件 ▸ 材料…）</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 种不同零件，共 {total} 个</translation>
     </message>
     <message>
         <source>Export bill of materials</source>
-        <translation type="unfinished"></translation>
+        <translation>导出物料清单</translation>
     </message>
     <message>
         <source>Inserted {n} instance(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>已插入 {n} 个实例</translation>
     </message>
     <message>
         <source>That assembly isn&apos;t open and its file wasn&apos;t found.</source>
-        <translation type="unfinished"></translation>
+        <translation>该装配体未打开，也找不到其文件。</translation>
     </message>
     <message>
         <source>Inserted {n} standard part(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>已插入 {n} 个标准件</translation>
     </message>
     <message>
         <source>Inserting {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>正在插入 {file}</translation>
     </message>
     <message>
         <source>Building the parts…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在生成零件…</translation>
     </message>
     <message>
         <source>Couldn&apos;t read {file}:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法读取 {file}:
+{error}</translation>
     </message>
     <message>
         <source>Insert at least two parts before adding a mate</source>
-        <translation type="unfinished"></translation>
+        <translation>添加配合前请至少插入两个零件</translation>
     </message>
     <message>
         <source>Edit relation</source>
-        <translation type="unfinished"></translation>
+        <translation>编辑关系</translation>
     </message>
     <message>
         <source>Relation</source>
-        <translation type="unfinished"></translation>
+        <translation>关系</translation>
     </message>
     <message>
         <source>Driving mate:</source>
-        <translation type="unfinished"></translation>
+        <translation>主动配合:</translation>
     </message>
     <message>
         <source>Driven mate:</source>
-        <translation type="unfinished"></translation>
+        <translation>从动配合:</translation>
     </message>
     <message>
         <source>Teeth (driving):</source>
-        <translation type="unfinished"></translation>
+        <translation>齿数（主动）:</translation>
     </message>
     <message>
         <source>Teeth (driven):</source>
-        <translation type="unfinished"></translation>
+        <translation>齿数（从动）:</translation>
     </message>
     <message>
         <source>Pinion radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>小齿轮半径:</translation>
     </message>
     <message>
         <source>Pitch (per turn):</source>
-        <translation type="unfinished"></translation>
+        <translation>螺距（每转）:</translation>
     </message>
     <message>
         <source>Same direction (inside gear)</source>
-        <translation type="unfinished"></translation>
+        <translation>同向（内齿轮）</translation>
     </message>
     <message>
         <source>{relation}. The parts keep the position they have now as the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>{relation}。零件以当前位置作为起始位置。</translation>
     </message>
     <message>
         <source>Make the mates first: revolute mates for gears, a revolute and a slider for rack and pinion, a cylindrical mate for a screw.</source>
-        <translation type="unfinished"></translation>
+        <translation>请先创建配合: 齿轮用旋转配合，齿轮齿条用一个旋转配合和一个滑动配合，螺旋用圆柱配合。</translation>
     </message>
     <message>
         <source>Select the parts to pattern first (in the list or the view).</source>
-        <translation type="unfinished"></translation>
+        <translation>请先选择要阵列的零件（在列表或视图中）。</translation>
     </message>
     <message>
         <source>Axis of {mate}</source>
-        <translation type="unfinished"></translation>
+        <translation>{mate} 的轴</translation>
     </message>
     <message>
         <source>Direction:</source>
-        <translation type="unfinished"></translation>
+        <translation>方向:</translation>
     </message>
     <message>
         <source>Round:</source>
-        <translation type="unfinished"></translation>
+        <translation>绕:</translation>
     </message>
     <message>
         <source>Count (with the original):</source>
-        <translation type="unfinished"></translation>
+        <translation>数量（含原零件）:</translation>
     </message>
     <message>
         <source>Spacing:</source>
-        <translation type="unfinished"></translation>
+        <translation>间距:</translation>
     </message>
     <message>
         <source>Angle (360 = all the way round):</source>
-        <translation type="unfinished"></translation>
+        <translation>角度（360 = 整圈）:</translation>
     </message>
     <message>
         <source>{name} added</source>
-        <translation type="unfinished"></translation>
+        <translation>已添加 {name}</translation>
     </message>
     <message>
         <source>{name} updated</source>
-        <translation type="unfinished"></translation>
+        <translation>已更新 {name}</translation>
     </message>
     <message>
         <source>Select a part (in the list or the graphics area) to move it</source>
-        <translation type="unfinished"></translation>
+        <translation>选择一个零件（在列表或图形区中）以移动它</translation>
     </message>
     <message>
         <source>This part is fixed — right-click it and choose Unfix to move it</source>
-        <translation type="unfinished"></translation>
+        <translation>此零件已固定 — 右键单击并选择“取消固定”即可移动</translation>
     </message>
     <message>
         <source>This part is fixed — right-click it and choose Unfix to drag it</source>
-        <translation type="unfinished"></translation>
+        <translation>此零件已固定 — 右键单击并选择“取消固定”即可拖动</translation>
     </message>
     <message>
         <source>Unfix</source>
-        <translation type="unfinished"></translation>
+        <translation>取消固定</translation>
     </message>
     <message>
         <source>Use the part&apos;s colour</source>
-        <translation type="unfinished"></translation>
+        <translation>使用零件的颜色</translation>
     </message>
     <message>
         <source>Move / rotate…</source>
-        <translation type="unfinished"></translation>
+        <translation>移动 / 旋转…</translation>
     </message>
     <message>
         <source>Open Part Studio</source>
-        <translation type="unfinished"></translation>
+        <translation>打开零件工作室</translation>
     </message>
     <message>
         <source>Mass properties</source>
@@ -1691,75 +1693,75 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Degrees of freedom: {dof} (fixed)</source>
-        <translation type="unfinished"></translation>
+        <translation>自由度: {dof}（已固定）</translation>
     </message>
     <message>
         <source>Degrees of freedom: {dof}</source>
-        <translation type="unfinished"></translation>
+        <translation>自由度: {dof}</translation>
     </message>
     <message>
         <source>Gear / rack / screw relation…</source>
-        <translation type="unfinished"></translation>
+        <translation>齿轮 / 齿条 / 螺旋关系…</translation>
     </message>
     <message>
         <source>Insert parts…</source>
-        <translation type="unfinished"></translation>
+        <translation>插入零件…</translation>
     </message>
     <message>
         <source>Show all</source>
-        <translation type="unfinished"></translation>
+        <translation>全部显示</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>重命名</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>名称:</translation>
     </message>
     <message>
         <source>Instance colour</source>
-        <translation type="unfinished"></translation>
+        <translation>实例颜色</translation>
     </message>
     <message>
         <source>Delete {names}?</source>
-        <translation type="unfinished"></translation>
+        <translation>删除 {names}？</translation>
     </message>
     <message>
         <source>{n} mate(s) on them will be deleted too.</source>
-        <translation type="unfinished"></translation>
+        <translation>其上的 {n} 个配合也将被删除。</translation>
     </message>
     <message>
         <source>This part came from a STEP file — there&apos;s no Part Studio to open</source>
-        <translation type="unfinished"></translation>
+        <translation>此零件来自 STEP 文件 — 没有可打开的零件工作室</translation>
     </message>
     <message>
         <source>The Part Studio for this part isn&apos;t open and its file can&apos;t be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>此零件的零件工作室未打开，也找不到其文件。</translation>
     </message>
     <message>
         <source>Checking for interference…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在检查干涉…</translation>
     </message>
     <message>
         <source>Interference</source>
-        <translation type="unfinished"></translation>
+        <translation>干涉</translation>
     </message>
     <message>
         <source>No interference — no parts overlap.</source>
-        <translation type="unfinished"></translation>
+        <translation>无干涉 — 没有零件重叠。</translation>
     </message>
     <message>
         <source>{n} interference(s) found — shown in red. Click the button again to clear.</source>
-        <translation type="unfinished"></translation>
+        <translation>发现 {n} 处干涉 — 以红色显示。再次单击该按钮可清除。</translation>
     </message>
     <message>
         <source>{n} pair(s) of parts overlap (shown in red):</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} 对零件重叠（以红色显示）:</translation>
     </message>
     <message>
         <source>Insert some parts first.</source>
-        <translation type="unfinished"></translation>
+        <translation>请先插入一些零件。</translation>
     </message>
     <message>
         <source>Shape info…</source>
@@ -2140,297 +2142,297 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>Part&apos;s material</source>
-        <translation type="unfinished"></translation>
+        <translation>零件的材料</translation>
     </message>
     <message>
         <source>Coarse</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>粗</translation>
     </message>
     <message>
         <source>Medium</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>中</translation>
     </message>
     <message>
         <source>Fine</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>细</translation>
     </message>
     <message>
         <source>Still air</source>
-        <translation type="unfinished"></translation>
+        <translation>静止空气</translation>
     </message>
     <message>
         <source>Slow fan</source>
-        <translation type="unfinished"></translation>
+        <translation>低速风扇</translation>
     </message>
     <message>
         <source>Strong fan</source>
-        <translation type="unfinished"></translation>
+        <translation>强力风扇</translation>
     </message>
     <message>
         <source>Water</source>
-        <translation type="unfinished"></translation>
+        <translation>水</translation>
     </message>
     <message>
         <source>Anodised or painted</source>
-        <translation type="unfinished"></translation>
+        <translation>阳极氧化或涂漆</translation>
     </message>
     <message>
         <source>Bare metal</source>
-        <translation type="unfinished"></translation>
+        <translation>裸金属</translation>
     </message>
     <message>
         <source>Polished metal</source>
-        <translation type="unfinished"></translation>
+        <translation>抛光金属</translation>
     </message>
     <message>
         <source>Plastic</source>
         <comment>a surface finish</comment>
-        <translation type="unfinished"></translation>
+        <translation>塑料</translation>
     </message>
     <message>
         <source>No radiation</source>
-        <translation type="unfinished"></translation>
+        <translation>无辐射</translation>
     </message>
     <message>
         <source>Down (−Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>向下 (−Z)</translation>
     </message>
     <message>
         <source>Up (+Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>向上 (+Z)</translation>
     </message>
     <message>
         <source>Into the faces</source>
-        <translation type="unfinished"></translation>
+        <translation>指向面内</translation>
     </message>
     <message>
         <source>The simulation stopped without a result</source>
-        <translation type="unfinished"></translation>
+        <translation>仿真已停止，没有结果</translation>
     </message>
     <message>
         <source>Couldn&apos;t read the results: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法读取结果: {error}</translation>
     </message>
     <message>
         <source>Simulation</source>
-        <translation type="unfinished"></translation>
+        <translation>仿真</translation>
     </message>
     <message>
         <source>Close (the setup is kept with the document)</source>
-        <translation type="unfinished"></translation>
+        <translation>关闭（设置随文档保存）</translation>
     </message>
     <message>
         <source>Stress</source>
-        <translation type="unfinished"></translation>
+        <translation>应力</translation>
     </message>
     <message>
         <source>Stress and deflection under forces and pressures</source>
-        <translation type="unfinished"></translation>
+        <translation>力和压力作用下的应力和变形</translation>
     </message>
     <message>
         <source>Heat</source>
-        <translation type="unfinished"></translation>
+        <translation>热</translation>
     </message>
     <message>
         <source>Temperatures with heat going in and the part cooled (a heatsink)</source>
-        <translation type="unfinished"></translation>
+        <translation>有热量输入且零件被冷却时的温度（散热器）</translation>
     </message>
     <message>
         <source>The part&apos;s material: its stiffness and yield strength (stress), its conductivity (heat). The part&apos;s own is the one given it with right-click ▸ Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>零件的材料: 其刚度和屈服强度（应力）、热导率（热）。零件自身的材料是通过右键单击 ▸ 材料… 指定的。</translation>
     </message>
     <message>
         <source>Fixed faces — held in place</source>
-        <translation type="unfinished"></translation>
+        <translation>固定面 — 保持不动</translation>
     </message>
     <message>
         <source>Force on faces</source>
-        <translation type="unfinished"></translation>
+        <translation>面上的力</translation>
     </message>
     <message>
         <source>newtons</source>
-        <translation type="unfinished"></translation>
+        <translation>牛顿</translation>
     </message>
     <message>
         <source>The total force, newtons, shared over the faces</source>
-        <translation type="unfinished"></translation>
+        <translation>总力（牛顿），分布在这些面上</translation>
     </message>
     <message>
         <source>Which way the force pushes (Into the faces: square to each face)</source>
-        <translation type="unfinished"></translation>
+        <translation>力的方向（指向面内: 垂直于每个面）</translation>
     </message>
     <message>
         <source>Pressure on faces</source>
-        <translation type="unfinished"></translation>
+        <translation>面上的压力</translation>
     </message>
     <message>
         <source>Pressure pushing into the faces, MPa (1 MPa = 1 N/mm² = 10 bar)</source>
-        <translation type="unfinished"></translation>
+        <translation>压向面的压力，MPa (1 MPa = 1 N/mm² = 10 bar)</translation>
     </message>
     <message>
         <source>Pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>压力</translation>
     </message>
     <message>
         <source>Heat in — faces the heat enters</source>
-        <translation type="unfinished"></translation>
+        <translation>热量输入 — 热量进入的面</translation>
     </message>
     <message>
         <source>watts</source>
-        <translation type="unfinished"></translation>
+        <translation>瓦</translation>
     </message>
     <message>
         <source>The heat going in, watts, shared over the faces (a chip&apos;s power, say)</source>
-        <translation type="unfinished"></translation>
+        <translation>输入的热量（瓦），分布在这些面上（例如芯片的功率）</translation>
     </message>
     <message>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>功率</translation>
     </message>
     <message>
         <source>Held at a temperature (a cold plate)</source>
-        <translation type="unfinished"></translation>
+        <translation>保持恒温（冷板）</translation>
     </message>
     <message>
         <source>At</source>
         <comment>held at a temperature</comment>
-        <translation type="unfinished"></translation>
+        <translation>保持在</translation>
     </message>
     <message>
         <source>Insulated faces — no heat crosses them</source>
-        <translation type="unfinished"></translation>
+        <translation>绝热面 — 没有热量穿过</translation>
     </message>
     <message>
         <source>How the other faces are cooled: it sets the convection coefficient beside it</source>
-        <translation type="unfinished"></translation>
+        <translation>其他面的冷却方式: 它会设置旁边的对流系数</translation>
     </message>
     <message>
         <source>Convection coefficient, W/(m²·K): about 5–10 in still air, 20–100 with a fan, hundreds or more in water</source>
-        <translation type="unfinished"></translation>
+        <translation>对流系数，W/(m²·K): 静止空气中约 5–10，有风扇时 20–100，水中数百或更高</translation>
     </message>
     <message>
         <source>Cooling</source>
-        <translation type="unfinished"></translation>
+        <translation>冷却</translation>
     </message>
     <message>
         <source>How well the surface radiates heat: anodised or painted well, bare shiny metal hardly at all</source>
-        <translation type="unfinished"></translation>
+        <translation>表面辐射散热的能力: 阳极氧化或涂漆的表面辐射良好，光亮的裸金属几乎不辐射</translation>
     </message>
     <message>
         <source>Finish</source>
         <comment>a surface finish</comment>
-        <translation type="unfinished"></translation>
+        <translation>表面处理</translation>
     </message>
     <message>
         <source>The air and surroundings, °C</source>
-        <translation type="unfinished"></translation>
+        <translation>空气和周围环境，°C</translation>
     </message>
     <message>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>空气</translation>
     </message>
     <message>
         <source>Finer is more accurate (especially round small fillets and holes) and slower</source>
-        <translation type="unfinished"></translation>
+        <translation>越细越精确（尤其是在小圆角和孔周围），但越慢</translation>
     </message>
     <message>
         <source>Mesh</source>
-        <translation type="unfinished"></translation>
+        <translation>网格</translation>
     </message>
     <message>
         <source>Run</source>
-        <translation type="unfinished"></translation>
+        <translation>运行</translation>
     </message>
     <message>
         <source>Stress (von Mises)</source>
-        <translation type="unfinished"></translation>
+        <translation>应力 (von Mises)</translation>
     </message>
     <message>
         <source>Deflection</source>
-        <translation type="unfinished"></translation>
+        <translation>变形</translation>
     </message>
     <message>
         <source>Exaggerate the deformation</source>
-        <translation type="unfinished"></translation>
+        <translation>放大变形</translation>
     </message>
     <message>
         <source>Ready to run</source>
-        <translation type="unfinished"></translation>
+        <translation>可以运行</translation>
     </message>
     <message>
         <source>Pick the faces held fixed (where the part is bolted, glued or clamped)</source>
-        <translation type="unfinished"></translation>
+        <translation>选取固定的面（零件用螺栓固定、粘接或夹紧之处）</translation>
     </message>
     <message>
         <source>The force isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>力不是数字</translation>
     </message>
     <message>
         <source>The pressure isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>压力不是数字</translation>
     </message>
     <message>
         <source>Pick faces for a force (and type how many newtons) or for a pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>为力选取面（并输入牛顿数），或为压力选取面</translation>
     </message>
     <message>
         <source>The power isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>功率不是数字</translation>
     </message>
     <message>
         <source>Type the temperature the faces are held at</source>
-        <translation type="unfinished"></translation>
+        <translation>输入这些面保持的温度</translation>
     </message>
     <message>
         <source>Pick the faces the heat goes into (and type how many watts), or faces held at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>选取热量进入的面（并输入瓦数），或保持恒温的面</translation>
     </message>
     <message>
         <source>The cooling coefficient isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>冷却系数不是数字</translation>
     </message>
     <message>
         <source>The air temperature isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>空气温度不是数字</translation>
     </message>
     <message>
         <source>A picked face can&apos;t be found on the model any more (red): take it out and pick again</source>
-        <translation type="unfinished"></translation>
+        <translation>模型上已找不到某个选取的面（红色）: 请将其移除并重新选取</translation>
     </message>
     <message>
         <source>Simulation works on one part at a time: pick faces of the same part</source>
-        <translation type="unfinished"></translation>
+        <translation>仿真一次只能针对一个零件: 请选取同一零件的面</translation>
     </message>
     <message>
         <source>The picked part&apos;s own material ({default} if it has none)</source>
-        <translation type="unfinished"></translation>
+        <translation>所选零件自身的材料（若无则用 {default}）</translation>
     </message>
     <message>
         <source>The part has no material (right-click it ▸ Material…): {default} is used</source>
-        <translation type="unfinished"></translation>
+        <translation>该零件没有材料（右键单击它 ▸ 材料…）: 使用 {default}</translation>
     </message>
     <message>
         <source>The part&apos;s material {material} isn&apos;t in your material library: {default} is used</source>
-        <translation type="unfinished"></translation>
+        <translation>零件的材料 {material} 不在你的材料库中: 使用 {default}</translation>
     </message>
     <message>
         <source>{material}, the part&apos;s material</source>
-        <translation type="unfinished"></translation>
+        <translation>{material}，零件的材料</translation>
     </message>
     <message>
         <source>Pick faces of a part</source>
-        <translation type="unfinished"></translation>
+        <translation>选取一个零件的面</translation>
     </message>
     <message>
         <source>A picked face isn&apos;t on the part any more — pick it again</source>
-        <translation type="unfinished"></translation>
+        <translation>某个选取的面已不在零件上 — 请重新选取</translation>
     </message>
     <message>
         <source>Cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>已取消</translation>
     </message>
     <message>
         <source>Starting…</source>
@@ -2438,73 +2440,73 @@ Outline: the section as it is now.</source>
     </message>
     <message>
         <source>{nodes} nodes, {elements} elements</source>
-        <translation type="unfinished"></translation>
+        <translation>{nodes} 个节点，{elements} 个单元</translation>
     </message>
     <message>
         <source>Hottest {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>最高温度 {value}</translation>
     </message>
     <message>
         <source>(air {temperature} °C)</source>
-        <translation type="unfinished"></translation>
+        <translation>（空气 {temperature} °C）</translation>
     </message>
     <message>
         <source>Heated faces {value} on average</source>
-        <translation type="unfinished"></translation>
+        <translation>受热面平均 {value}</translation>
     </message>
     <message>
         <source>Coolest {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>最低温度 {value}</translation>
     </message>
     <message>
         <source>Thermal resistance {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>热阻 {value}</translation>
     </message>
     <message>
         <source>(to the air)</source>
-        <translation type="unfinished"></translation>
+        <translation>（至空气）</translation>
     </message>
     <message>
         <source>Heat given off {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>散热量 {value}</translation>
     </message>
     <message>
         <source>Exaggerate the deformation (×{scale})</source>
-        <translation type="unfinished"></translation>
+        <translation>放大变形 (×{scale})</translation>
     </message>
     <message>
         <source>Max stress {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>最大应力 {value}</translation>
     </message>
     <message>
         <source>(yield {strength})</source>
-        <translation type="unfinished"></translation>
+        <translation>（屈服 {strength}）</translation>
     </message>
     <message>
         <source>(tensile {strength})</source>
-        <translation type="unfinished"></translation>
+        <translation>（抗拉 {strength}）</translation>
     </message>
     <message>
         <source>Max deflection {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>最大变形 {value}</translation>
     </message>
     <message>
         <source>yields — too weak</source>
-        <translation type="unfinished"></translation>
+        <translation>屈服 — 强度不足</translation>
     </message>
     <message>
         <source>low</source>
         <comment>a safety factor</comment>
-        <translation type="unfinished"></translation>
+        <translation>偏低</translation>
     </message>
     <message>
         <source>OK</source>
         <comment>a safety factor</comment>
-        <translation type="unfinished"></translation>
+        <translation>合格</translation>
     </message>
     <message>
         <source>Safety factor {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>安全系数 {value}</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -4402,219 +4404,219 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Working out the exact views…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在计算精确视图…</translation>
     </message>
     <message>
         <source>Shows: {what}</source>
-        <translation type="unfinished"></translation>
+        <translation>显示: {what}</translation>
     </message>
     <message>
         <source>Sheet  {size} · {scale} · first angle</source>
-        <translation type="unfinished"></translation>
+        <translation>图纸  {size} · {scale} · 第一角投影</translation>
     </message>
     <message>
         <source>Sheet  {size} · {scale} · third angle</source>
-        <translation type="unfinished"></translation>
+        <translation>图纸  {size} · {scale} · 第三角投影</translation>
     </message>
     <message>
         <source>Views ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>视图 ({n})</translation>
     </message>
     <message>
         <source>Base view</source>
-        <translation type="unfinished"></translation>
+        <translation>基础视图</translation>
     </message>
     <message>
         <source>Projected view</source>
-        <translation type="unfinished"></translation>
+        <translation>投影视图</translation>
     </message>
     <message>
         <source>{view} — {direction}</source>
-        <translation type="unfinished"></translation>
+        <translation>{view} — {direction}</translation>
     </message>
     <message>
         <source>Named view — {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>命名视图 — {name}</translation>
     </message>
     <message>
         <source>Dimensions &amp; notes ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸和注释 ({n})</translation>
     </message>
     <message>
         <source>Note: {text}</source>
-        <translation type="unfinished"></translation>
+        <translation>注释: {text}</translation>
     </message>
     <message>
         <source>Parts list ({n} rows)</source>
-        <translation type="unfinished"></translation>
+        <translation>零件清单（{n} 行）</translation>
     </message>
     <message>
         <source>Balloon {item}</source>
-        <translation type="unfinished"></translation>
+        <translation>序号 {item}</translation>
     </message>
     <message>
         <source>{dimension}  (lost its edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>{dimension}  （已丢失其边）</translation>
     </message>
     <message>
         <source>Working out the exact views in the background — round edges look a little faceted until then.</source>
-        <translation type="unfinished"></translation>
+        <translation>正在后台计算精确视图 — 在此之前圆形边看起来会略有棱角。</translation>
     </message>
     <message>
         <source>Drag views to move them · right-click for options · D dimension · N note · F fit</source>
-        <translation type="unfinished"></translation>
+        <translation>拖动视图可移动 · 右键单击显示选项 · D 尺寸 · N 注释 · F 适应窗口</translation>
     </message>
     <message>
         <source>Assembly “{name}”</source>
-        <translation type="unfinished"></translation>
+        <translation>装配体“{name}”</translation>
     </message>
     <message>
         <source>{studio} · all parts</source>
-        <translation type="unfinished"></translation>
+        <translation>{studio} · 所有零件</translation>
     </message>
     <message>
         <source>{studio} · {part} (flat pattern)</source>
-        <translation type="unfinished"></translation>
+        <translation>{studio} · {part}（展开图）</translation>
     </message>
     <message>
         <source>Same as the sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>与图纸相同</translation>
     </message>
     <message>
         <source>New drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>新建工程图</translation>
     </message>
     <message>
         <source>What should the drawing show?</source>
-        <translation type="unfinished"></translation>
+        <translation>工程图应显示什么？</translation>
     </message>
     <message>
         <source>Landscape</source>
-        <translation type="unfinished"></translation>
+        <translation>横向</translation>
     </message>
     <message>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>纵向</translation>
     </message>
     <message>
         <source>First angle (ISO / BS 8888 — UK &amp; Europe)</source>
-        <translation type="unfinished"></translation>
+        <translation>第一角投影 (ISO / BS 8888 — 英国和欧洲)</translation>
     </message>
     <message>
         <source>Third angle (ANSI — USA)</source>
-        <translation type="unfinished"></translation>
+        <translation>第三角投影 (ANSI — 美国)</translation>
     </message>
     <message>
         <source>Add the standard views (front, plan, side and isometric) at a scale that fits</source>
-        <translation type="unfinished"></translation>
+        <translation>以合适的比例添加标准视图（前视、俯视、侧视和等轴测）</translation>
     </message>
     <message>
         <source>Your name or initials</source>
-        <translation type="unfinished"></translation>
+        <translation>你的姓名或缩写</translation>
     </message>
     <message>
         <source>Projection</source>
-        <translation type="unfinished"></translation>
+        <translation>投影</translation>
     </message>
     <message>
         <source>Create drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>创建工程图</translation>
     </message>
     <message>
         <source>Sheet and title block</source>
-        <translation type="unfinished"></translation>
+        <translation>图纸和标题栏</translation>
     </message>
     <message>
         <source>First angle (ISO)</source>
-        <translation type="unfinished"></translation>
+        <translation>第一角投影 (ISO)</translation>
     </message>
     <message>
         <source>Third angle (ANSI)</source>
-        <translation type="unfinished"></translation>
+        <translation>第三角投影 (ANSI)</translation>
     </message>
     <message>
         <source>Title block</source>
-        <translation type="unfinished"></translation>
+        <translation>标题栏</translation>
     </message>
     <message>
         <source>Changing the projection re-points the projected views. Changing the scale resizes every view that uses the sheet scale.</source>
-        <translation type="unfinished"></translation>
+        <translation>更改投影会重新确定投影视图的方向。更改比例会缩放所有使用图纸比例的视图。</translation>
     </message>
     <message>
         <source>Insert a view</source>
-        <translation type="unfinished"></translation>
+        <translation>插入视图</translation>
     </message>
     <message>
         <source>View properties</source>
-        <translation type="unfinished"></translation>
+        <translation>视图属性</translation>
     </message>
     <message>
         <source>(as it is)</source>
-        <translation type="unfinished"></translation>
+        <translation>（保持原样）</translation>
     </message>
     <message>
         <source>Show hidden edges (dashed)</source>
-        <translation type="unfinished"></translation>
+        <translation>显示隐藏边（虚线）</translation>
     </message>
     <message>
         <source>Show tangent edges (where rounded faces meet)</source>
-        <translation type="unfinished"></translation>
+        <translation>显示相切边（圆角面相接处）</translation>
     </message>
     <message>
         <source>Centre marks on holes and round edges</source>
-        <translation type="unfinished"></translation>
+        <translation>在孔和圆形边上显示中心标记</translation>
     </message>
     <message>
         <source>e.g. VIEW A  (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>例如 视图 A  （可选）</translation>
     </message>
     <message>
         <source>Looking from</source>
-        <translation type="unfinished"></translation>
+        <translation>观察方向</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>标签</translation>
     </message>
     <message>
         <source>Place on the sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>在图纸上放置</translation>
     </message>
     <message>
         <source>Dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸</translation>
     </message>
     <message>
         <source>Measured: {value} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>测量值: {value} mm</translation>
     </message>
     <message>
         <source>e.g. 4×  </source>
-        <translation type="unfinished"></translation>
+        <translation>例如 4×  </translation>
     </message>
     <message>
         <source>e.g.  ±0.1  or  THRU</source>
-        <translation type="unfinished"></translation>
+        <translation>例如  ±0.1  或  THRU</translation>
     </message>
     <message>
         <source>Leave empty to show the measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>留空则显示测量值</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished"></translation>
+        <translation>小数位数</translation>
     </message>
     <message>
         <source>Before the value</source>
-        <translation type="unfinished"></translation>
+        <translation>数值前</translation>
     </message>
     <message>
         <source>After the value</source>
-        <translation type="unfinished"></translation>
+        <translation>数值后</translation>
     </message>
     <message>
         <source>Replace the text</source>
-        <translation type="unfinished"></translation>
+        <translation>替换文本</translation>
     </message>
     <message>
         <source>Horizontal</source>
@@ -4622,7 +4624,7 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Aligned with the points</source>
-        <translation type="unfinished"></translation>
+        <translation>与点对齐</translation>
     </message>
     <message>
         <source>Vertical</source>
@@ -4630,185 +4632,187 @@ A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dial
     </message>
     <message>
         <source>Dimension: click an edge, a circle, or two points (corners / hole centres) — then click where it should go. Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸: 单击一条边、一个圆或两个点（角点 / 孔中心） — 然后单击放置位置。按 Esc 停止。</translation>
     </message>
     <message>
         <source>Note: click where the note should go.</source>
-        <translation type="unfinished"></translation>
+        <translation>注释: 单击注释的放置位置。</translation>
     </message>
     <message>
         <source>Projected view: click the view to project from.</source>
-        <translation type="unfinished"></translation>
+        <translation>投影视图: 单击作为投影来源的视图。</translation>
     </message>
     <message>
         <source>Click on the sheet to place the view. Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>在图纸上单击以放置视图。按 Esc 取消。</translation>
     </message>
     <message>
         <source>Section view: click two points on a view for the cutting line (it snaps level / upright), then click beside it to place the section — you look from that side.</source>
-        <translation type="unfinished"></translation>
+        <translation>剖视图: 在视图上单击两点作为剖切线（会吸附为水平 / 竖直），然后在其旁边单击以放置剖视图 — 观察方向为该侧。</translation>
     </message>
     <message>
         <source>Detail view: click the middle of the area to enlarge, click again for the circle&apos;s size, then click where the enlarged view goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>局部放大图: 单击要放大区域的中心，再次单击确定圆的大小，然后单击放大视图的放置位置。</translation>
     </message>
     <message>
         <source>Balloon: click a part in a view, then click where its numbered balloon goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>序号: 单击视图中的零件，然后单击其序号的放置位置。</translation>
     </message>
     <message>
         <source>Move to the side of the view and click to place the projected view (off a corner gives an isometric view). Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>移到视图一侧并单击以放置投影视图（斜角方向得到等轴测视图）。按 Esc 取消。</translation>
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>注释</translation>
     </message>
     <message>
         <source>Text:</source>
-        <translation type="unfinished"></translation>
+        <translation>文本:</translation>
     </message>
     <message>
         <source>Move to the side of the view and click to place it (off a corner gives an isometric view). Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>移到视图一侧并单击以放置（斜角方向得到等轴测视图）。按 Esc 取消。</translation>
     </message>
     <message>
         <source>View properties…</source>
-        <translation type="unfinished"></translation>
+        <translation>视图属性…</translation>
     </message>
     <message>
         <source>Projected view from this…</source>
-        <translation type="unfinished"></translation>
+        <translation>从此视图投影…</translation>
     </message>
     <message>
         <source>Detail view…</source>
-        <translation type="unfinished"></translation>
+        <translation>局部放大图…</translation>
     </message>
     <message>
         <source>Auto balloon this view</source>
-        <translation type="unfinished"></translation>
+        <translation>为此视图自动添加序号</translation>
     </message>
     <message>
         <source>Centre marks</source>
-        <translation type="unfinished"></translation>
+        <translation>中心标记</translation>
     </message>
     <message>
         <source>Delete view</source>
-        <translation type="unfinished"></translation>
+        <translation>删除视图</translation>
     </message>
     <message>
         <source>Insert view…</source>
-        <translation type="unfinished"></translation>
+        <translation>插入视图…</translation>
     </message>
     <message>
         <source>Note here…</source>
-        <translation type="unfinished"></translation>
+        <translation>在此添加注释…</translation>
     </message>
     <message>
         <source>Sheet and title block…</source>
-        <translation type="unfinished"></translation>
+        <translation>图纸和标题栏…</translation>
     </message>
     <message>
         <source>Both ends of a dimension have to be in the same view</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸的两端必须在同一视图中</translation>
     </message>
     <message>
         <source>Click where the dimension should go.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击尺寸的放置位置。</translation>
     </message>
     <message>
         <source>That curve isn&apos;t a circle facing this view — pick its centre or edges instead</source>
-        <translation type="unfinished"></translation>
+        <translation>该曲线不是正对此视图的圆 — 请改为选取其中心或边</translation>
     </message>
     <message>
         <source>Click where the length should go — or click another edge (distance between them) or a point.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击长度的放置位置 — 或单击另一条边（两者之间的距离）或一个点。</translation>
     </message>
     <message>
         <source>Those edges aren&apos;t parallel — pick parallel edges (angles aren&apos;t supported yet)</source>
-        <translation type="unfinished"></translation>
+        <translation>这些边不平行 — 请选取平行的边（尚不支持角度）</translation>
     </message>
     <message>
         <source>Now click a second point or an edge.</source>
-        <translation type="unfinished"></translation>
+        <translation>现在单击第二个点或一条边。</translation>
     </message>
     <message>
         <source>Dimension added. Click the next edge or point — Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>已添加尺寸。单击下一条边或下一个点 — 按 Esc 停止。</translation>
     </message>
     <message>
         <source>Every part seen in that view already has a balloon there.</source>
-        <translation type="unfinished"></translation>
+        <translation>该视图中可见的每个零件都已有序号。</translation>
     </message>
     <message>
         <source>Click on a part inside a view.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击视图中的零件。</translation>
     </message>
     <message>
         <source>This drawing&apos;s model has no parts list (draw an assembly or all the parts of a studio).</source>
-        <translation type="unfinished"></translation>
+        <translation>此工程图的模型没有零件清单（请绘制装配体或零件工作室的所有零件）。</translation>
     </message>
     <message>
         <source>Item {item}: {name} — click where the balloon goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>序号 {item}: {name} — 单击序号的放置位置。</translation>
     </message>
     <message>
         <source>Balloon: click another part, or Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>序号: 单击另一个零件，或按 Esc 停止。</translation>
     </message>
     <message>
         <source>Click in or just beside a view (not an isometric one).</source>
-        <translation type="unfinished"></translation>
+        <translation>在视图内或紧邻视图处单击（不能是等轴测视图）。</translation>
     </message>
     <message>
         <source>Click the other end of the cutting line.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击剖切线的另一端。</translation>
     </message>
     <message>
         <source>Click to set the size of the circle.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击以设置圆的大小。</translation>
     </message>
     <message>
         <source>Click where the view goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>单击视图的放置位置。</translation>
     </message>
     <message>
         <source>DXF (AutoCAD)…</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF (AutoCAD)…</translation>
     </message>
     <message>
         <source>PDF…</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF…</translation>
     </message>
     <message>
         <source>Exported {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>已导出 {path}</translation>
     </message>
     <message>
         <source>Export failed:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>导出失败:
+{error}</translation>
     </message>
     <message>
         <source>Export DXF</source>
-        <translation type="unfinished"></translation>
+        <translation>导出 DXF</translation>
     </message>
     <message>
         <source>How should the drawing be sized in the DXF?</source>
-        <translation type="unfinished"></translation>
+        <translation>工程图在 DXF 中应按什么尺寸输出？</translation>
     </message>
     <message>
         <source>Views at true size (1:1) — everything scaled by {factor}×</source>
-        <translation type="unfinished"></translation>
+        <translation>视图采用实际尺寸 (1:1) — 所有内容缩放 {factor}×</translation>
     </message>
     <message>
         <source>Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.
 Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
-        <translation type="unfinished"></translation>
+        <translation>最适合在 AutoCAD 中处理几何图形: 50 mm 的边测量出来就是 50 mm。
+不勾选则得到与打印完全一致的图纸（纸面毫米）。</translation>
     </message>
     <message>
         <source>AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial text, and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in AutoCAD / AutoCAD LT, DraftSight, LibreCAD and laser-cutter software.</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoCAD 2010 DXF: 真正的 AutoCAD 尺寸（可夹点编辑、可更改样式）、Arial 文字，以及图层 VISIBLE、HIDDEN（虚线）、CENTER、DIM、NOTE、BORDER、TITLE… 可在 AutoCAD / AutoCAD LT、DraftSight、LibreCAD 和激光切割机软件中打开。</translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -5932,19 +5936,19 @@ Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
     </message>
     <message>
         <source>Set a quantity for at least one part</source>
-        <translation type="unfinished"></translation>
+        <translation>请至少为一个零件设置数量</translation>
     </message>
     <message>
         <source>Sheet {n}</source>
-        <translation type="unfinished"></translation>
+        <translation>板料 {n}</translation>
     </message>
     <message>
         <source>Nest for cutting</source>
-        <translation type="unfinished"></translation>
+        <translation>切割排样</translation>
     </message>
     <message>
         <source>Thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>厚度:</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -5952,76 +5956,77 @@ Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
     </message>
     <message>
         <source>Sheet:</source>
-        <translation type="unfinished"></translation>
+        <translation>板料:</translation>
     </message>
     <message>
         <source>Gap between parts:</source>
-        <translation type="unfinished"></translation>
+        <translation>零件间距:</translation>
     </message>
     <message>
         <source>Margin from edge:</source>
-        <translation type="unfinished"></translation>
+        <translation>边距:</translation>
     </message>
     <message>
         <source>Grows each outline by half this (holes shrink), so the cut lands on the line. Leave at 0 if your cutting software already compensates.</source>
-        <translation type="unfinished"></translation>
+        <translation>将每个轮廓向外扩大此值的一半（孔则缩小），使切割正好落在线上。如果切割软件已做补偿，请保持为 0。</translation>
     </message>
     <message>
         <source>Kerf compensation:</source>
-        <translation type="unfinished"></translation>
+        <translation>割缝补偿:</translation>
     </message>
     <message>
         <source>Allow turning parts 90°</source>
-        <translation type="unfinished"></translation>
+        <translation>允许零件旋转 90°</translation>
     </message>
     <message>
         <source>For the weights: the parts&apos; own material (right-click ▸ Material…) when the parts of this thickness are all of one</source>
-        <translation type="unfinished"></translation>
+        <translation>用于计算重量: 当此厚度的零件都是同一种材料时，使用零件自身的材料（右键单击 ▸ 材料…）</translation>
     </message>
     <message>
         <source>Material:</source>
-        <translation type="unfinished"></translation>
+        <translation>材料:</translation>
     </message>
     <message>
         <source>Sheet price:</source>
-        <translation type="unfinished"></translation>
+        <translation>板料价格:</translation>
     </message>
     <message>
         <source>Couldn&apos;t unfold: {parts}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法展开: {parts}</translation>
     </message>
     <message>
         <source>Export DXF…</source>
-        <translation type="unfinished"></translation>
+        <translation>导出 DXF…</translation>
     </message>
     <message>
         <source>{parts} part(s) on {sheets} sheet(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{parts} 个零件，排在 {sheets} 张板料上</translation>
     </message>
     <message>
         <source>of {w} × {h} × {t} mm · material used {use}% · parts {part_kg} kg · sheets {sheet_kg} kg</source>
-        <translation type="unfinished"></translation>
+        <translation>规格 {w} × {h} × {t} mm · 材料利用率 {use}% · 零件 {part_kg} kg · 板料 {sheet_kg} kg</translation>
     </message>
     <message>
         <source>sheet cost {cost}</source>
-        <translation type="unfinished"></translation>
+        <translation>板料成本 {cost}</translation>
     </message>
     <message>
         <source>The last sheet is used up to {x} mm along and {y} mm up (offcut about {w} × {h} mm).</source>
-        <translation type="unfinished"></translation>
+        <translation>最后一张板料沿长度方向用到 {x} mm，向上用到 {y} mm（余料约 {w} × {h} mm）。</translation>
     </message>
     <message>
         <source>Export nested sheets</source>
-        <translation type="unfinished"></translation>
+        <translation>导出排样板料</translation>
     </message>
     <message>
         <source>Couldn&apos;t export:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法导出:
+{error}</translation>
     </message>
     <message>
         <source>Exported {parts} parts on {sheets} sheet(s): {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>已导出 {sheets} 张板料上的 {parts} 个零件: {file}</translation>
     </message>
     <message>
         <source>Major diameter</source>
@@ -7763,171 +7768,171 @@ Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quo
     </message>
     <message>
         <source>Gear</source>
-        <translation type="unfinished"></translation>
+        <translation>齿轮</translation>
     </message>
     <message>
         <source>Two turning mates turn together, by the ratio of their teeth</source>
-        <translation type="unfinished"></translation>
+        <translation>两个旋转配合按齿数比一起转动</translation>
     </message>
     <message>
         <source>Rack and pinion</source>
-        <translation type="unfinished"></translation>
+        <translation>齿轮齿条</translation>
     </message>
     <message>
         <source>A turning mate drives a sliding one: one turn moves 2π × the pinion radius</source>
-        <translation type="unfinished"></translation>
+        <translation>旋转配合驱动滑动配合: 转一圈移动 2π × 小齿轮半径</translation>
     </message>
     <message>
         <source>Screw</source>
-        <translation type="unfinished"></translation>
+        <translation>螺旋</translation>
     </message>
     <message>
         <source>A cylindrical mate moves along by the pitch for each turn</source>
-        <translation type="unfinished"></translation>
+        <translation>圆柱配合每转一圈沿轴移动一个螺距</translation>
     </message>
     <message>
         <source>flat face</source>
-        <translation type="unfinished"></translation>
+        <translation>平整面</translation>
     </message>
     <message>
         <source>round face (middle)</source>
-        <translation type="unfinished"></translation>
+        <translation>回转面（中间）</translation>
     </message>
     <message>
         <source>round face (end)</source>
-        <translation type="unfinished"></translation>
+        <translation>回转面（端部）</translation>
     </message>
     <message>
         <source>sphere centre</source>
-        <translation type="unfinished"></translation>
+        <translation>球心</translation>
     </message>
     <message>
         <source>torus axis</source>
-        <translation type="unfinished"></translation>
+        <translation>圆环轴</translation>
     </message>
     <message>
         <source>face</source>
-        <translation type="unfinished"></translation>
+        <translation>面</translation>
     </message>
     <message>
         <source>circular edge</source>
-        <translation type="unfinished"></translation>
+        <translation>圆形边</translation>
     </message>
     <message>
         <source>straight edge</source>
-        <translation type="unfinished"></translation>
+        <translation>直边</translation>
     </message>
     <message>
         <source>edge</source>
-        <translation type="unfinished"></translation>
+        <translation>边</translation>
     </message>
     <message>
         <source>Mild steel</source>
-        <translation type="unfinished"></translation>
+        <translation>低碳钢</translation>
     </message>
     <message>
         <source>Copper</source>
-        <translation type="unfinished"></translation>
+        <translation>铜</translation>
     </message>
     <message>
         <source>Brass</source>
-        <translation type="unfinished"></translation>
+        <translation>黄铜</translation>
     </message>
     <message>
         <source>Zinc-coated steel</source>
-        <translation type="unfinished"></translation>
+        <translation>镀锌钢</translation>
     </message>
     <message>
         <source>Unknown material {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>未知材料 {name}</translation>
     </message>
     <message>
         <source>density</source>
-        <translation type="unfinished"></translation>
+        <translation>密度</translation>
     </message>
     <message>
         <source>yield or tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>屈服强度或抗拉强度</translation>
     </message>
     <message>
         <source>thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>热导率</translation>
     </message>
     <message>
         <source>{name} can&apos;t be simulated: the material library gives it no {values}</source>
-        <translation type="unfinished"></translation>
+        <translation>无法仿真 {name}: 材料库没有给出其{values}</translation>
     </message>
     <message>
         <source>Face {i} isn&apos;t on this part</source>
-        <translation type="unfinished"></translation>
+        <translation>面 {i} 不在此零件上</translation>
     </message>
     <message>
         <source>Solving ({n} elements)</source>
-        <translation type="unfinished"></translation>
+        <translation>正在求解（{n} 个单元）</translation>
     </message>
     <message>
         <source>Radiation: pass {n}</source>
-        <translation type="unfinished"></translation>
+        <translation>辐射: 第 {n} 轮</translation>
     </message>
     <message>
         <source>The simulation failed: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>仿真失败: {error}</translation>
     </message>
     <message>
         <source>Reading the part</source>
-        <translation type="unfinished"></translation>
+        <translation>正在读取零件</translation>
     </message>
     <message>
         <source>Saving the results</source>
-        <translation type="unfinished"></translation>
+        <translation>正在保存结果</translation>
     </message>
     <message>
         <source>Simulation needs a solid part (this one has no volume)</source>
-        <translation type="unfinished"></translation>
+        <translation>仿真需要实体零件（此零件没有体积）</translation>
     </message>
     <message>
         <source>The part couldn&apos;t be meshed</source>
-        <translation type="unfinished"></translation>
+        <translation>无法为零件划分网格</translation>
     </message>
     <message>
         <source>Fix at least one face, or the part would fly away</source>
-        <translation type="unfinished"></translation>
+        <translation>请至少固定一个面，否则零件会飞走</translation>
     </message>
     <message>
         <source>Add a force or a pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>请添加力或压力</translation>
     </message>
     <message>
         <source>Meshing</source>
-        <translation type="unfinished"></translation>
+        <translation>正在划分网格</translation>
     </message>
     <message>
         <source>A loaded face has no mesh on it</source>
-        <translation type="unfinished"></translation>
+        <translation>某个受载面上没有网格</translation>
     </message>
     <message>
         <source>A fixed face has no mesh on it</source>
-        <translation type="unfinished"></translation>
+        <translation>某个固定面上没有网格</translation>
     </message>
     <message>
         <source>A separate piece of this part is pushed but not held: fix a face on it too</source>
-        <translation type="unfinished"></translation>
+        <translation>此零件的某个独立部分受力但未被固定: 也请固定其上的一个面</translation>
     </message>
     <message>
         <source>The solver didn&apos;t settle on an answer — try a coarser mesh</source>
-        <translation type="unfinished"></translation>
+        <translation>求解器未能收敛 — 请尝试更粗的网格</translation>
     </message>
     <message>
         <source>Put heat into a face (and say how many watts), or hold a face at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>请向某个面输入热量（并给出瓦数），或使某个面保持恒温</translation>
     </message>
     <message>
         <source>The heat has nowhere to go: leave some faces cooled by the air (not insulated), or hold one at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>热量无处散发: 请保留一些由空气冷却的面（不设为绝热），或使某个面保持恒温</translation>
     </message>
     <message>
         <source>The temperatures didn&apos;t settle — check the power and cooling are sensible</source>
-        <translation type="unfinished"></translation>
+        <translation>温度未能收敛 — 请检查功率和冷却设置是否合理</translation>
     </message>
 </context>
 </TS>

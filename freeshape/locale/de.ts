@@ -725,35 +725,35 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>Title</source>
-        <translation type="unfinished"></translation>
+        <translation>Titel</translation>
     </message>
     <message>
         <source>Drawing number</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnungsnummer</translation>
     </message>
     <message>
         <source>Revision</source>
-        <translation type="unfinished"></translation>
+        <translation>Revision</translation>
     </message>
     <message>
         <source>Drawn by</source>
-        <translation type="unfinished"></translation>
+        <translation>Gezeichnet von</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum</translation>
     </message>
     <message>
         <source>Company</source>
-        <translation type="unfinished"></translation>
+        <translation>Firma</translation>
     </message>
     <message>
         <source>General tolerances</source>
-        <translation type="unfinished"></translation>
+        <translation>Allgemeintoleranzen</translation>
     </message>
     <message>
         <source>Sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Blatt</translation>
     </message>
     <message>
         <source>Dimetric</source>
@@ -985,19 +985,19 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>All parts</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Teile</translation>
     </message>
     <message>
         <source>{part} — flat pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>{part} — Abwicklung</translation>
     </message>
     <message>
         <source>Whole assembly</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganze Baugruppe</translation>
     </message>
     <message>
         <source>Make (or open) a part or an assembly first — a drawing shows one of your open Part Studios or Assemblies.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst ein Teil oder eine Baugruppe erstellen (oder öffnen) — eine Zeichnung zeigt eines Ihrer offenen Part Studios oder eine Ihrer offenen Baugruppen.</translation>
     </message>
     <message>
         <source>Zoom to fit</source>
@@ -1225,465 +1225,467 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>Instances</source>
-        <translation type="unfinished"></translation>
+        <translation>Instanzen</translation>
     </message>
     <message>
         <source>Mates</source>
-        <translation type="unfinished"></translation>
+        <translation>Verknüpfungen</translation>
     </message>
     <message>
         <source>Fixed — it won&apos;t move (right-click → Unfix to let it move)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fixiert — es bewegt sich nicht (Rechtsklick → Lösen, damit es sich bewegen kann)</translation>
     </message>
     <message>
         <source>Part of the sub-assembly “{name}” — it moves as one; edit it in its own tab ({tab})</source>
-        <translation type="unfinished"></translation>
+        <translation>Teil der Unterbaugruppe „{name}“ — bewegt sich als Ganzes; in ihrem eigenen Tab bearbeiten ({tab})</translation>
     </message>
     <message>
         <source>From {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus {file}</translation>
     </message>
     <message>
         <source>From Part Studio “{name}”</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus dem Part Studio „{name}“</translation>
     </message>
     <message>
         <source>ratio {ratio}</source>
-        <translation type="unfinished"></translation>
+        <translation>Übersetzung {ratio}</translation>
     </message>
     <message>
         <source>pinion radius {radius} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritzelradius {radius} mm</translation>
     </message>
     <message>
         <source>pitch {pitch} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Steigung {pitch} mm</translation>
     </message>
     <message>
         <source>{n} copies of {parts}</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Kopien von {parts}</translation>
     </message>
     <message>
         <source>Double-click to change the count or spacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelklick, um Anzahl oder Abstand zu ändern</translation>
     </message>
     <message>
         <source>Instances ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>Instanzen ({n})</translation>
     </message>
     <message>
         <source>Mates ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>Verknüpfungen ({n})</translation>
     </message>
     <message>
         <source>Insert parts from your Part Studios (or a STEP file) with the Insert button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile aus Ihren Part Studios (oder einer STEP-Datei) mit der Schaltfläche Einfügen einfügen.</translation>
     </message>
     <message>
         <source>{free} free instance(s) · {dof} degree(s) of freedom left</source>
-        <translation type="unfinished"></translation>
+        <translation>{free} freie Instanz(en) · {dof} Freiheitsgrad(e) übrig</translation>
     </message>
     <message>
         <source>{n} mate(s) failing</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Verknüpfung(en) fehlerhaft</translation>
     </message>
     <message>
         <source>Drag parts to move them through their mates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile ziehen, um sie entlang ihrer Verknüpfungen zu bewegen.</translation>
     </message>
     <message>
         <source>Insert parts</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile einfügen</translation>
     </message>
     <message>
         <source>Close (Esc)</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen (Esc)</translation>
     </message>
     <message>
         <source>Double-click a part to insert it. Pick a Part Studio to insert all its parts as they sit there. Inserted parts stay linked: edit them in their tab and the assembly updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Doppelklick auf ein Teil fügt es ein. Ein Part Studio wählen, um alle seine Teile so einzufügen, wie sie dort liegen. Eingefügte Teile bleiben verbunden: Im eigenen Tab bearbeiten, und die Baugruppe wird aktualisiert.</translation>
     </message>
     <message>
         <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <translation>Einfügen</translation>
     </message>
     <message>
         <source>From file…</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus Datei…</translation>
     </message>
     <message>
         <source>A FreeShape document (.fshape) or a STEP file</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein FreeShape-Dokument (.fshape) oder eine STEP-Datei</translation>
     </message>
     <message>
         <source>Standard parts</source>
-        <translation type="unfinished"></translation>
+        <translation>Normteile</translation>
     </message>
     <message>
         <source>Library…</source>
-        <translation type="unfinished"></translation>
+        <translation>Bibliothek…</translation>
     </message>
     <message>
         <source>The standard parts library: change the size tables, add families of your own, import and export them</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Normteilbibliothek: Größentabellen ändern, eigene Familien hinzufügen, importieren und exportieren</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ:</translation>
     </message>
     <message>
         <source>Size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Größe:</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Länge:</translation>
     </message>
     <message>
         <source>Insert standard part</source>
-        <translation type="unfinished"></translation>
+        <translation>Normteil einfügen</translation>
     </message>
     <message>
         <source>Your standard parts library isn&apos;t used: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ihre Normteilbibliothek wird nicht verwendet: {error}</translation>
     </message>
     <message>
         <source>Inserted {n} × {part}</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} × {part} eingefügt</translation>
     </message>
     <message>
         <source>(no parts yet)</source>
-        <translation type="unfinished"></translation>
+        <translation>(noch keine Teile)</translation>
     </message>
     <message>
         <source>{name}  (as a sub-assembly)</source>
-        <translation type="unfinished"></translation>
+        <translation>{name}  (als Unterbaugruppe)</translation>
     </message>
     <message>
         <source>Insert this assembly as one rigid group. Mate to any of its parts; edits made to it in its own tab show up here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Baugruppe als eine starre Gruppe einfügen. Mit jedem ihrer Teile verknüpfbar; Änderungen in ihrem eigenen Tab erscheinen hier.</translation>
     </message>
     <message>
         <source>No Part Studios open — use “From file…”</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Part Studios offen — „Aus Datei…“ verwenden</translation>
     </message>
     <message>
         <source>Inserted {what}</source>
-        <translation type="unfinished"></translation>
+        <translation>{what} eingefügt</translation>
     </message>
     <message>
         <source>Insert from file</source>
-        <translation type="unfinished"></translation>
+        <translation>Aus Datei einfügen</translation>
     </message>
     <message>
         <source>Parts and assemblies (*.fshape *.fcad *.fasm *.step *.stp)</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile und Baugruppen (*.fshape *.fcad *.fasm *.step *.stp)</translation>
     </message>
     <message>
         <source>All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Dateien (*)</translation>
     </message>
     <message>
         <source>Couldn&apos;t open the assembly:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Baugruppe konnte nicht geöffnet werden:
+{error}</translation>
     </message>
     <message>
         <source>Inserted {name} as a sub-assembly</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} als Unterbaugruppe eingefügt</translation>
     </message>
     <message>
         <source>Inserted {n} part(s) from {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Teil(e) aus {file} eingefügt</translation>
     </message>
     <message>
         <source>Inserted the parts of {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Teile von {name} eingefügt</translation>
     </message>
     <message>
         <source>Exploded view</source>
-        <translation type="unfinished"></translation>
+        <translation>Explosionsansicht</translation>
     </message>
     <message>
         <source>Parts are only moved apart for showing (and drawings); their real positions and mates don&apos;t change.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Teile werden nur für die Anzeige (und Zeichnungen) auseinandergezogen; ihre echten Positionen und Verknüpfungen ändern sich nicht.</translation>
     </message>
     <message>
         <source>Auto explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatische Explosion</translation>
     </message>
     <message>
         <source>Move every part out from the fixed one along its nearest main axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedes Teil vom fixierten Teil weg entlang seiner nächstgelegenen Hauptachse verschieben</translation>
     </message>
     <message>
         <source>&lt;b&gt;Add a step&lt;/b&gt; — select parts, then:</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Schritt hinzufügen&lt;/b&gt; — Teile wählen, dann:</translation>
     </message>
     <message>
         <source>Remove step</source>
-        <translation type="unfinished"></translation>
+        <translation>Schritt entfernen</translation>
     </message>
     <message>
         <source>Clear all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle entfernen</translation>
     </message>
     <message>
         <source>Assembled ↔ exploded</source>
-        <translation type="unfinished"></translation>
+        <translation>Zusammengebaut ↔ explodiert</translation>
     </message>
     <message>
         <source>Drawing of this exploded view…</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnung dieser Explosionsansicht…</translation>
     </message>
     <message>
         <source>along {direction}</source>
-        <translation type="unfinished"></translation>
+        <translation>entlang {direction}</translation>
     </message>
     <message>
         <source>{n} part(s) moved apart — adjust or add steps below</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Teil(e) auseinandergezogen — unten anpassen oder Schritte hinzufügen</translation>
     </message>
     <message>
         <source>Moved {n} part(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Teil(e) verschoben</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Leeren</translation>
     </message>
     <message>
         <source>First mate connector</source>
-        <translation type="unfinished"></translation>
+        <translation>Erster Verknüpfungspunkt</translation>
     </message>
     <message>
         <source>Second mate connector</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiter Verknüpfungspunkt</translation>
     </message>
     <message>
         <source>Click a flat face, a round face (picks the end nearest the click), a circular edge or a straight edge on each part.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf jedem Teil eine ebene Fläche, eine runde Fläche (wählt das dem Klick nähere Ende), eine Kreiskante oder eine gerade Kante anklicken.</translation>
     </message>
     <message>
         <source>Flip the primary (Z) axis — e.g. put a pin in the other way round</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Hauptachse (Z) umkehren — z. B. einen Stift andersherum einsetzen</translation>
     </message>
     <message>
         <source>Turn the second part 90° about the Z axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Das zweite Teil um 90° um die Z-Achse drehen</translation>
     </message>
     <message>
         <source>Click to select</source>
-        <translation type="unfinished"></translation>
+        <translation>Zum Auswählen klicken</translation>
     </message>
     <message>
         <source>Can&apos;t use that: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht verwendbar: {error}</translation>
     </message>
     <message>
         <source>Pick the second connector on a different part.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den zweiten Verknüpfungspunkt auf einem anderen Teil wählen.</translation>
     </message>
     <message>
         <source>Pick a mate connector on each of the two parts first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst auf jedem der beiden Teile einen Verknüpfungspunkt wählen.</translation>
     </message>
     <message>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschieben</translation>
     </message>
     <message>
         <source>about {axis}</source>
-        <translation type="unfinished"></translation>
+        <translation>um {axis}</translation>
     </message>
     <message>
         <source>Rotation is about the part&apos;s centre. Mated parts follow their mates afterwards.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gedreht wird um die Mitte des Teils. Verknüpfte Teile folgen danach ihren Verknüpfungen.</translation>
     </message>
     <message>
         <source>Item</source>
-        <translation type="unfinished"></translation>
+        <translation>Pos.</translation>
     </message>
     <message>
         <source>Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation>Menge</translation>
     </message>
     <message>
         <source>From</source>
-        <translation type="unfinished"></translation>
+        <translation>Herkunft</translation>
     </message>
     <message>
         <source>Volume (mm³)</source>
-        <translation type="unfinished"></translation>
+        <translation>Volumen (mm³)</translation>
     </message>
     <message>
         <source>Mass (g)</source>
-        <translation type="unfinished"></translation>
+        <translation>Masse (g)</translation>
     </message>
     <message>
         <source>Total mass (g)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesamtmasse (g)</translation>
     </message>
     <message>
         <source>Bill of materials — {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Stückliste — {name}</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · total mass {mass} — without {parts}, which have no material</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} verschiedene Teil(e), {total} insgesamt · Gesamtmasse {mass} — ohne {parts}, die kein Material haben</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · total mass {mass}</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} verschiedene Teil(e), {total} insgesamt · Gesamtmasse {mass}</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total · no material given yet (right-click a part in its Part Studio ▸ Material…)</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} verschiedene Teil(e), {total} insgesamt · noch kein Material angegeben (Rechtsklick auf ein Teil in seinem Part Studio ▸ Material…)</translation>
     </message>
     <message>
         <source>{n} different part(s), {total} in total</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} verschiedene Teil(e), {total} insgesamt</translation>
     </message>
     <message>
         <source>Export bill of materials</source>
-        <translation type="unfinished"></translation>
+        <translation>Stückliste exportieren</translation>
     </message>
     <message>
         <source>Inserted {n} instance(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Instanz(en) eingefügt</translation>
     </message>
     <message>
         <source>That assembly isn&apos;t open and its file wasn&apos;t found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Baugruppe ist nicht offen und ihre Datei wurde nicht gefunden.</translation>
     </message>
     <message>
         <source>Inserted {n} standard part(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Normteil(e) eingefügt</translation>
     </message>
     <message>
         <source>Inserting {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} wird eingefügt</translation>
     </message>
     <message>
         <source>Building the parts…</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile werden erzeugt…</translation>
     </message>
     <message>
         <source>Couldn&apos;t read {file}:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>{file} konnte nicht gelesen werden:
+{error}</translation>
     </message>
     <message>
         <source>Insert at least two parts before adding a mate</source>
-        <translation type="unfinished"></translation>
+        <translation>Vor dem Hinzufügen einer Verknüpfung mindestens zwei Teile einfügen</translation>
     </message>
     <message>
         <source>Edit relation</source>
-        <translation type="unfinished"></translation>
+        <translation>Beziehung bearbeiten</translation>
     </message>
     <message>
         <source>Relation</source>
-        <translation type="unfinished"></translation>
+        <translation>Beziehung</translation>
     </message>
     <message>
         <source>Driving mate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Treibende Verknüpfung:</translation>
     </message>
     <message>
         <source>Driven mate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Getriebene Verknüpfung:</translation>
     </message>
     <message>
         <source>Teeth (driving):</source>
-        <translation type="unfinished"></translation>
+        <translation>Zähne (treibend):</translation>
     </message>
     <message>
         <source>Teeth (driven):</source>
-        <translation type="unfinished"></translation>
+        <translation>Zähne (getrieben):</translation>
     </message>
     <message>
         <source>Pinion radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritzelradius:</translation>
     </message>
     <message>
         <source>Pitch (per turn):</source>
-        <translation type="unfinished"></translation>
+        <translation>Steigung (je Umdrehung):</translation>
     </message>
     <message>
         <source>Same direction (inside gear)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gleiche Richtung (Hohlrad)</translation>
     </message>
     <message>
         <source>{relation}. The parts keep the position they have now as the start.</source>
-        <translation type="unfinished"></translation>
+        <translation>{relation}. Die Teile behalten ihre jetzige Position als Ausgangslage.</translation>
     </message>
     <message>
         <source>Make the mates first: revolute mates for gears, a revolute and a slider for rack and pinion, a cylindrical mate for a screw.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst die Verknüpfungen erstellen: Drehverknüpfungen für Zahnräder, eine Dreh- und eine Schubverknüpfung für Zahnstange und Ritzel, eine zylindrische Verknüpfung für eine Schraube.</translation>
     </message>
     <message>
         <source>Select the parts to pattern first (in the list or the view).</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst die Teile für das Muster wählen (in der Liste oder der Ansicht).</translation>
     </message>
     <message>
         <source>Axis of {mate}</source>
-        <translation type="unfinished"></translation>
+        <translation>Achse von {mate}</translation>
     </message>
     <message>
         <source>Direction:</source>
-        <translation type="unfinished"></translation>
+        <translation>Richtung:</translation>
     </message>
     <message>
         <source>Round:</source>
-        <translation type="unfinished"></translation>
+        <translation>Drehachse:</translation>
     </message>
     <message>
         <source>Count (with the original):</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl (mit dem Original):</translation>
     </message>
     <message>
         <source>Spacing:</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand:</translation>
     </message>
     <message>
         <source>Angle (360 = all the way round):</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel (360 = einmal ganz herum):</translation>
     </message>
     <message>
         <source>{name} added</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} hinzugefügt</translation>
     </message>
     <message>
         <source>{name} updated</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} aktualisiert</translation>
     </message>
     <message>
         <source>Select a part (in the list or the graphics area) to move it</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Teil wählen (in der Liste oder im Grafikbereich), um es zu verschieben</translation>
     </message>
     <message>
         <source>This part is fixed — right-click it and choose Unfix to move it</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieses Teil ist fixiert — Rechtsklick darauf und Lösen wählen, um es zu verschieben</translation>
     </message>
     <message>
         <source>This part is fixed — right-click it and choose Unfix to drag it</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieses Teil ist fixiert — Rechtsklick darauf und Lösen wählen, um es zu ziehen</translation>
     </message>
     <message>
         <source>Unfix</source>
-        <translation type="unfinished"></translation>
+        <translation>Lösen</translation>
     </message>
     <message>
         <source>Use the part&apos;s colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Farbe des Teils verwenden</translation>
     </message>
     <message>
         <source>Move / rotate…</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschieben / drehen…</translation>
     </message>
     <message>
         <source>Open Part Studio</source>
-        <translation type="unfinished"></translation>
+        <translation>Part Studio öffnen</translation>
     </message>
     <message>
         <source>Mass properties</source>
@@ -1691,75 +1693,75 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>Degrees of freedom: {dof} (fixed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Freiheitsgrade: {dof} (fixiert)</translation>
     </message>
     <message>
         <source>Degrees of freedom: {dof}</source>
-        <translation type="unfinished"></translation>
+        <translation>Freiheitsgrade: {dof}</translation>
     </message>
     <message>
         <source>Gear / rack / screw relation…</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahnrad- / Zahnstangen- / Schraubenbeziehung…</translation>
     </message>
     <message>
         <source>Insert parts…</source>
-        <translation type="unfinished"></translation>
+        <translation>Teile einfügen…</translation>
     </message>
     <message>
         <source>Show all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle einblenden</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Umbenennen</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Instance colour</source>
-        <translation type="unfinished"></translation>
+        <translation>Farbe der Instanz</translation>
     </message>
     <message>
         <source>Delete {names}?</source>
-        <translation type="unfinished"></translation>
+        <translation>{names} löschen?</translation>
     </message>
     <message>
         <source>{n} mate(s) on them will be deleted too.</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Verknüpfung(en) daran werden ebenfalls gelöscht.</translation>
     </message>
     <message>
         <source>This part came from a STEP file — there&apos;s no Part Studio to open</source>
-        <translation type="unfinished"></translation>
+        <translation>Dieses Teil stammt aus einer STEP-Datei — es gibt kein Part Studio zum Öffnen</translation>
     </message>
     <message>
         <source>The Part Studio for this part isn&apos;t open and its file can&apos;t be found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Part Studio dieses Teils ist nicht offen und seine Datei wurde nicht gefunden.</translation>
     </message>
     <message>
         <source>Checking for interference…</source>
-        <translation type="unfinished"></translation>
+        <translation>Kollisionen werden geprüft…</translation>
     </message>
     <message>
         <source>Interference</source>
-        <translation type="unfinished"></translation>
+        <translation>Kollision</translation>
     </message>
     <message>
         <source>No interference — no parts overlap.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Kollision — keine Teile überschneiden sich.</translation>
     </message>
     <message>
         <source>{n} interference(s) found — shown in red. Click the button again to clear.</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Kollision(en) gefunden — rot dargestellt. Zum Ausblenden die Schaltfläche erneut anklicken.</translation>
     </message>
     <message>
         <source>{n} pair(s) of parts overlap (shown in red):</source>
-        <translation type="unfinished"></translation>
+        <translation>{n} Teilepaar(e) überschneiden sich (rot dargestellt):</translation>
     </message>
     <message>
         <source>Insert some parts first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zuerst einige Teile einfügen.</translation>
     </message>
     <message>
         <source>Shape info…</source>
@@ -2140,297 +2142,297 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>Part&apos;s material</source>
-        <translation type="unfinished"></translation>
+        <translation>Material des Teils</translation>
     </message>
     <message>
         <source>Coarse</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>Grob</translation>
     </message>
     <message>
         <source>Medium</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mittel</translation>
     </message>
     <message>
         <source>Fine</source>
         <comment>a mesh</comment>
-        <translation type="unfinished"></translation>
+        <translation>Fein</translation>
     </message>
     <message>
         <source>Still air</source>
-        <translation type="unfinished"></translation>
+        <translation>Ruhende Luft</translation>
     </message>
     <message>
         <source>Slow fan</source>
-        <translation type="unfinished"></translation>
+        <translation>Langsamer Lüfter</translation>
     </message>
     <message>
         <source>Strong fan</source>
-        <translation type="unfinished"></translation>
+        <translation>Starker Lüfter</translation>
     </message>
     <message>
         <source>Water</source>
-        <translation type="unfinished"></translation>
+        <translation>Wasser</translation>
     </message>
     <message>
         <source>Anodised or painted</source>
-        <translation type="unfinished"></translation>
+        <translation>Eloxiert oder lackiert</translation>
     </message>
     <message>
         <source>Bare metal</source>
-        <translation type="unfinished"></translation>
+        <translation>Blankes Metall</translation>
     </message>
     <message>
         <source>Polished metal</source>
-        <translation type="unfinished"></translation>
+        <translation>Poliertes Metall</translation>
     </message>
     <message>
         <source>Plastic</source>
         <comment>a surface finish</comment>
-        <translation type="unfinished"></translation>
+        <translation>Kunststoff</translation>
     </message>
     <message>
         <source>No radiation</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Strahlung</translation>
     </message>
     <message>
         <source>Down (−Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach unten (−Z)</translation>
     </message>
     <message>
         <source>Up (+Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach oben (+Z)</translation>
     </message>
     <message>
         <source>Into the faces</source>
-        <translation type="unfinished"></translation>
+        <translation>In die Flächen</translation>
     </message>
     <message>
         <source>The simulation stopped without a result</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Simulation wurde ohne Ergebnis beendet</translation>
     </message>
     <message>
         <source>Couldn&apos;t read the results: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Ergebnisse konnten nicht gelesen werden: {error}</translation>
     </message>
     <message>
         <source>Simulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Simulation</translation>
     </message>
     <message>
         <source>Close (the setup is kept with the document)</source>
-        <translation type="unfinished"></translation>
+        <translation>Schließen (die Einstellungen bleiben beim Dokument)</translation>
     </message>
     <message>
         <source>Stress</source>
-        <translation type="unfinished"></translation>
+        <translation>Spannung</translation>
     </message>
     <message>
         <source>Stress and deflection under forces and pressures</source>
-        <translation type="unfinished"></translation>
+        <translation>Spannung und Durchbiegung unter Kräften und Drücken</translation>
     </message>
     <message>
         <source>Heat</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärme</translation>
     </message>
     <message>
         <source>Temperatures with heat going in and the part cooled (a heatsink)</source>
-        <translation type="unfinished"></translation>
+        <translation>Temperaturen bei Wärmezufuhr und gekühltem Teil (ein Kühlkörper)</translation>
     </message>
     <message>
         <source>The part&apos;s material: its stiffness and yield strength (stress), its conductivity (heat). The part&apos;s own is the one given it with right-click ▸ Material…</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Material des Teils: seine Steifigkeit und Streckgrenze (Spannung), seine Wärmeleitfähigkeit (Wärme). Das eigene ist das per Rechtsklick ▸ Material… zugewiesene.</translation>
     </message>
     <message>
         <source>Fixed faces — held in place</source>
-        <translation type="unfinished"></translation>
+        <translation>Fixierte Flächen — festgehalten</translation>
     </message>
     <message>
         <source>Force on faces</source>
-        <translation type="unfinished"></translation>
+        <translation>Kraft auf Flächen</translation>
     </message>
     <message>
         <source>newtons</source>
-        <translation type="unfinished"></translation>
+        <translation>Newton</translation>
     </message>
     <message>
         <source>The total force, newtons, shared over the faces</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Gesamtkraft in Newton, auf die Flächen verteilt</translation>
     </message>
     <message>
         <source>Which way the force pushes (Into the faces: square to each face)</source>
-        <translation type="unfinished"></translation>
+        <translation>In welche Richtung die Kraft drückt (In die Flächen: senkrecht zu jeder Fläche)</translation>
     </message>
     <message>
         <source>Pressure on faces</source>
-        <translation type="unfinished"></translation>
+        <translation>Druck auf Flächen</translation>
     </message>
     <message>
         <source>Pressure pushing into the faces, MPa (1 MPa = 1 N/mm² = 10 bar)</source>
-        <translation type="unfinished"></translation>
+        <translation>Druck in die Flächen hinein, MPa (1 MPa = 1 N/mm² = 10 bar)</translation>
     </message>
     <message>
         <source>Pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>Druck</translation>
     </message>
     <message>
         <source>Heat in — faces the heat enters</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärmezufuhr — Flächen, durch die die Wärme eintritt</translation>
     </message>
     <message>
         <source>watts</source>
-        <translation type="unfinished"></translation>
+        <translation>Watt</translation>
     </message>
     <message>
         <source>The heat going in, watts, shared over the faces (a chip&apos;s power, say)</source>
-        <translation type="unfinished"></translation>
+        <translation>Die zugeführte Wärme in Watt, auf die Flächen verteilt (etwa die Leistung eines Chips)</translation>
     </message>
     <message>
         <source>Power</source>
-        <translation type="unfinished"></translation>
+        <translation>Leistung</translation>
     </message>
     <message>
         <source>Held at a temperature (a cold plate)</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf einer Temperatur gehalten (eine Kühlplatte)</translation>
     </message>
     <message>
         <source>At</source>
         <comment>held at a temperature</comment>
-        <translation type="unfinished"></translation>
+        <translation>Bei</translation>
     </message>
     <message>
         <source>Insulated faces — no heat crosses them</source>
-        <translation type="unfinished"></translation>
+        <translation>Isolierte Flächen — keine Wärme geht durch sie hindurch</translation>
     </message>
     <message>
         <source>How the other faces are cooled: it sets the convection coefficient beside it</source>
-        <translation type="unfinished"></translation>
+        <translation>Wie die übrigen Flächen gekühlt werden: legt den Wärmeübergangskoeffizienten daneben fest</translation>
     </message>
     <message>
         <source>Convection coefficient, W/(m²·K): about 5–10 in still air, 20–100 with a fan, hundreds or more in water</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärmeübergangskoeffizient, W/(m²·K): etwa 5–10 in ruhender Luft, 20–100 mit Lüfter, Hunderte oder mehr in Wasser</translation>
     </message>
     <message>
         <source>Cooling</source>
-        <translation type="unfinished"></translation>
+        <translation>Kühlung</translation>
     </message>
     <message>
         <source>How well the surface radiates heat: anodised or painted well, bare shiny metal hardly at all</source>
-        <translation type="unfinished"></translation>
+        <translation>Wie gut die Oberfläche Wärme abstrahlt: eloxiert oder lackiert gut, blankes glänzendes Metall kaum</translation>
     </message>
     <message>
         <source>Finish</source>
         <comment>a surface finish</comment>
-        <translation type="unfinished"></translation>
+        <translation>Oberfläche</translation>
     </message>
     <message>
         <source>The air and surroundings, °C</source>
-        <translation type="unfinished"></translation>
+        <translation>Luft und Umgebung, °C</translation>
     </message>
     <message>
         <source>Air</source>
-        <translation type="unfinished"></translation>
+        <translation>Luft</translation>
     </message>
     <message>
         <source>Finer is more accurate (especially round small fillets and holes) and slower</source>
-        <translation type="unfinished"></translation>
+        <translation>Feiner ist genauer (besonders an kleinen Verrundungen und Bohrungen) und langsamer</translation>
     </message>
     <message>
         <source>Mesh</source>
-        <translation type="unfinished"></translation>
+        <translation>Netz</translation>
     </message>
     <message>
         <source>Run</source>
-        <translation type="unfinished"></translation>
+        <translation>Starten</translation>
     </message>
     <message>
         <source>Stress (von Mises)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spannung (von Mises)</translation>
     </message>
     <message>
         <source>Deflection</source>
-        <translation type="unfinished"></translation>
+        <translation>Durchbiegung</translation>
     </message>
     <message>
         <source>Exaggerate the deformation</source>
-        <translation type="unfinished"></translation>
+        <translation>Verformung überhöht darstellen</translation>
     </message>
     <message>
         <source>Ready to run</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereit zum Starten</translation>
     </message>
     <message>
         <source>Pick the faces held fixed (where the part is bolted, glued or clamped)</source>
-        <translation type="unfinished"></translation>
+        <translation>Die fixierten Flächen wählen (wo das Teil verschraubt, verklebt oder eingespannt ist)</translation>
     </message>
     <message>
         <source>The force isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Kraft ist keine Zahl</translation>
     </message>
     <message>
         <source>The pressure isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Druck ist keine Zahl</translation>
     </message>
     <message>
         <source>Pick faces for a force (and type how many newtons) or for a pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>Flächen für eine Kraft (und die Newton eingeben) oder für einen Druck wählen</translation>
     </message>
     <message>
         <source>The power isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Leistung ist keine Zahl</translation>
     </message>
     <message>
         <source>Type the temperature the faces are held at</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Temperatur eingeben, auf der die Flächen gehalten werden</translation>
     </message>
     <message>
         <source>Pick the faces the heat goes into (and type how many watts), or faces held at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Flächen wählen, in die die Wärme geht (und die Watt eingeben), oder Flächen, die auf einer Temperatur gehalten werden</translation>
     </message>
     <message>
         <source>The cooling coefficient isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Kühlkoeffizient ist keine Zahl</translation>
     </message>
     <message>
         <source>The air temperature isn&apos;t a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Lufttemperatur ist keine Zahl</translation>
     </message>
     <message>
         <source>A picked face can&apos;t be found on the model any more (red): take it out and pick again</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine gewählte Fläche ist am Modell nicht mehr zu finden (rot): entfernen und neu wählen</translation>
     </message>
     <message>
         <source>Simulation works on one part at a time: pick faces of the same part</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Simulation arbeitet mit einem Teil auf einmal: Flächen desselben Teils wählen</translation>
     </message>
     <message>
         <source>The picked part&apos;s own material ({default} if it has none)</source>
-        <translation type="unfinished"></translation>
+        <translation>Das eigene Material des gewählten Teils ({default}, wenn es keines hat)</translation>
     </message>
     <message>
         <source>The part has no material (right-click it ▸ Material…): {default} is used</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Teil hat kein Material (Rechtsklick darauf ▸ Material…): {default} wird verwendet</translation>
     </message>
     <message>
         <source>The part&apos;s material {material} isn&apos;t in your material library: {default} is used</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Material {material} des Teils ist nicht in Ihrer Materialbibliothek: {default} wird verwendet</translation>
     </message>
     <message>
         <source>{material}, the part&apos;s material</source>
-        <translation type="unfinished"></translation>
+        <translation>{material}, das Material des Teils</translation>
     </message>
     <message>
         <source>Pick faces of a part</source>
-        <translation type="unfinished"></translation>
+        <translation>Flächen eines Teils wählen</translation>
     </message>
     <message>
         <source>A picked face isn&apos;t on the part any more — pick it again</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine gewählte Fläche ist nicht mehr am Teil — neu wählen</translation>
     </message>
     <message>
         <source>Cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>Abgebrochen</translation>
     </message>
     <message>
         <source>Starting…</source>
@@ -2438,73 +2440,73 @@ Umriss: der Querschnitt, wie er jetzt ist.</translation>
     </message>
     <message>
         <source>{nodes} nodes, {elements} elements</source>
-        <translation type="unfinished"></translation>
+        <translation>{nodes} Knoten, {elements} Elemente</translation>
     </message>
     <message>
         <source>Hottest {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Höchsttemperatur {value}</translation>
     </message>
     <message>
         <source>(air {temperature} °C)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Luft {temperature} °C)</translation>
     </message>
     <message>
         <source>Heated faces {value} on average</source>
-        <translation type="unfinished"></translation>
+        <translation>Beheizte Flächen im Mittel {value}</translation>
     </message>
     <message>
         <source>Coolest {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiefsttemperatur {value}</translation>
     </message>
     <message>
         <source>Thermal resistance {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärmewiderstand {value}</translation>
     </message>
     <message>
         <source>(to the air)</source>
-        <translation type="unfinished"></translation>
+        <translation>(zur Luft)</translation>
     </message>
     <message>
         <source>Heat given off {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Abgegebene Wärme {value}</translation>
     </message>
     <message>
         <source>Exaggerate the deformation (×{scale})</source>
-        <translation type="unfinished"></translation>
+        <translation>Verformung überhöht darstellen (×{scale})</translation>
     </message>
     <message>
         <source>Max stress {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Max. Spannung {value}</translation>
     </message>
     <message>
         <source>(yield {strength})</source>
-        <translation type="unfinished"></translation>
+        <translation>(Streckgrenze {strength})</translation>
     </message>
     <message>
         <source>(tensile {strength})</source>
-        <translation type="unfinished"></translation>
+        <translation>(Zugfestigkeit {strength})</translation>
     </message>
     <message>
         <source>Max deflection {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Max. Durchbiegung {value}</translation>
     </message>
     <message>
         <source>yields — too weak</source>
-        <translation type="unfinished"></translation>
+        <translation>fließt — zu schwach</translation>
     </message>
     <message>
         <source>low</source>
         <comment>a safety factor</comment>
-        <translation type="unfinished"></translation>
+        <translation>niedrig</translation>
     </message>
     <message>
         <source>OK</source>
         <comment>a safety factor</comment>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Safety factor {value}</source>
-        <translation type="unfinished"></translation>
+        <translation>Sicherheitsfaktor {value}</translation>
     </message>
     <message>
         <source>Ready</source>
@@ -4402,219 +4404,219 @@ Eine Größe, die eine Grenze verletzt, wird nicht gespeichert, und eine eigene 
     </message>
     <message>
         <source>Working out the exact views…</source>
-        <translation type="unfinished"></translation>
+        <translation>Exakte Ansichten werden berechnet…</translation>
     </message>
     <message>
         <source>Shows: {what}</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeigt: {what}</translation>
     </message>
     <message>
         <source>Sheet  {size} · {scale} · first angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Blatt  {size} · {scale} · Projektionsmethode 1</translation>
     </message>
     <message>
         <source>Sheet  {size} · {scale} · third angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Blatt  {size} · {scale} · Projektionsmethode 3</translation>
     </message>
     <message>
         <source>Views ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansichten ({n})</translation>
     </message>
     <message>
         <source>Base view</source>
-        <translation type="unfinished"></translation>
+        <translation>Basisansicht</translation>
     </message>
     <message>
         <source>Projected view</source>
-        <translation type="unfinished"></translation>
+        <translation>Projizierte Ansicht</translation>
     </message>
     <message>
         <source>{view} — {direction}</source>
-        <translation type="unfinished"></translation>
+        <translation>{view} — {direction}</translation>
     </message>
     <message>
         <source>Named view — {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Benannte Ansicht — {name}</translation>
     </message>
     <message>
         <source>Dimensions &amp; notes ({n})</source>
-        <translation type="unfinished"></translation>
+        <translation>Maße &amp; Notizen ({n})</translation>
     </message>
     <message>
         <source>Note: {text}</source>
-        <translation type="unfinished"></translation>
+        <translation>Notiz: {text}</translation>
     </message>
     <message>
         <source>Parts list ({n} rows)</source>
-        <translation type="unfinished"></translation>
+        <translation>Teileliste ({n} Zeilen)</translation>
     </message>
     <message>
         <source>Balloon {item}</source>
-        <translation type="unfinished"></translation>
+        <translation>Positionsnummer {item}</translation>
     </message>
     <message>
         <source>{dimension}  (lost its edge)</source>
-        <translation type="unfinished"></translation>
+        <translation>{dimension}  (Kante verloren)</translation>
     </message>
     <message>
         <source>Working out the exact views in the background — round edges look a little faceted until then.</source>
-        <translation type="unfinished"></translation>
+        <translation>Exakte Ansichten werden im Hintergrund berechnet — runde Kanten wirken bis dahin etwas facettiert.</translation>
     </message>
     <message>
         <source>Drag views to move them · right-click for options · D dimension · N note · F fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansichten ziehen, um sie zu verschieben · Rechtsklick für Optionen · D Maß · N Notiz · F einpassen</translation>
     </message>
     <message>
         <source>Assembly “{name}”</source>
-        <translation type="unfinished"></translation>
+        <translation>Baugruppe „{name}“</translation>
     </message>
     <message>
         <source>{studio} · all parts</source>
-        <translation type="unfinished"></translation>
+        <translation>{studio} · alle Teile</translation>
     </message>
     <message>
         <source>{studio} · {part} (flat pattern)</source>
-        <translation type="unfinished"></translation>
+        <translation>{studio} · {part} (Abwicklung)</translation>
     </message>
     <message>
         <source>Same as the sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Wie das Blatt</translation>
     </message>
     <message>
         <source>New drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Neue Zeichnung</translation>
     </message>
     <message>
         <source>What should the drawing show?</source>
-        <translation type="unfinished"></translation>
+        <translation>Was soll die Zeichnung zeigen?</translation>
     </message>
     <message>
         <source>Landscape</source>
-        <translation type="unfinished"></translation>
+        <translation>Querformat</translation>
     </message>
     <message>
         <source>Portrait</source>
-        <translation type="unfinished"></translation>
+        <translation>Hochformat</translation>
     </message>
     <message>
         <source>First angle (ISO / BS 8888 — UK &amp; Europe)</source>
-        <translation type="unfinished"></translation>
+        <translation>Projektionsmethode 1 (ISO / BS 8888 — UK &amp; Europa)</translation>
     </message>
     <message>
         <source>Third angle (ANSI — USA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Projektionsmethode 3 (ANSI — USA)</translation>
     </message>
     <message>
         <source>Add the standard views (front, plan, side and isometric) at a scale that fits</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Standardansichten (Vorderansicht, Draufsicht, Seitenansicht und isometrisch) in einem passenden Maßstab hinzufügen</translation>
     </message>
     <message>
         <source>Your name or initials</source>
-        <translation type="unfinished"></translation>
+        <translation>Ihr Name oder Ihre Initialen</translation>
     </message>
     <message>
         <source>Projection</source>
-        <translation type="unfinished"></translation>
+        <translation>Projektion</translation>
     </message>
     <message>
         <source>Create drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnung erstellen</translation>
     </message>
     <message>
         <source>Sheet and title block</source>
-        <translation type="unfinished"></translation>
+        <translation>Blatt und Schriftfeld</translation>
     </message>
     <message>
         <source>First angle (ISO)</source>
-        <translation type="unfinished"></translation>
+        <translation>Projektionsmethode 1 (ISO)</translation>
     </message>
     <message>
         <source>Third angle (ANSI)</source>
-        <translation type="unfinished"></translation>
+        <translation>Projektionsmethode 3 (ANSI)</translation>
     </message>
     <message>
         <source>Title block</source>
-        <translation type="unfinished"></translation>
+        <translation>Schriftfeld</translation>
     </message>
     <message>
         <source>Changing the projection re-points the projected views. Changing the scale resizes every view that uses the sheet scale.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Änderung der Projektion richtet die projizierten Ansichten neu aus. Eine Änderung des Maßstabs passt die Größe jeder Ansicht an, die den Blattmaßstab verwendet.</translation>
     </message>
     <message>
         <source>Insert a view</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansicht einfügen</translation>
     </message>
     <message>
         <source>View properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansichtseigenschaften</translation>
     </message>
     <message>
         <source>(as it is)</source>
-        <translation type="unfinished"></translation>
+        <translation>(unverändert)</translation>
     </message>
     <message>
         <source>Show hidden edges (dashed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Verdeckte Kanten zeigen (gestrichelt)</translation>
     </message>
     <message>
         <source>Show tangent edges (where rounded faces meet)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangentiale Kanten zeigen (wo runde Flächen ineinander übergehen)</translation>
     </message>
     <message>
         <source>Centre marks on holes and round edges</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelkreuze an Bohrungen und runden Kanten</translation>
     </message>
     <message>
         <source>e.g. VIEW A  (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>z. B. ANSICHT A  (optional)</translation>
     </message>
     <message>
         <source>Looking from</source>
-        <translation type="unfinished"></translation>
+        <translation>Blick von</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Beschriftung</translation>
     </message>
     <message>
         <source>Place on the sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf dem Blatt platzieren</translation>
     </message>
     <message>
         <source>Dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Maß</translation>
     </message>
     <message>
         <source>Measured: {value} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>Gemessen: {value} mm</translation>
     </message>
     <message>
         <source>e.g. 4×  </source>
-        <translation type="unfinished"></translation>
+        <translation>z. B. 4×  </translation>
     </message>
     <message>
         <source>e.g.  ±0.1  or  THRU</source>
-        <translation type="unfinished"></translation>
+        <translation>z. B.  ±0.1  oder  THRU</translation>
     </message>
     <message>
         <source>Leave empty to show the measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>Leer lassen, um den gemessenen Wert zu zeigen</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachkommastellen</translation>
     </message>
     <message>
         <source>Before the value</source>
-        <translation type="unfinished"></translation>
+        <translation>Vor dem Wert</translation>
     </message>
     <message>
         <source>After the value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach dem Wert</translation>
     </message>
     <message>
         <source>Replace the text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text ersetzen</translation>
     </message>
     <message>
         <source>Horizontal</source>
@@ -4622,7 +4624,7 @@ Eine Größe, die eine Grenze verletzt, wird nicht gespeichert, und eine eigene 
     </message>
     <message>
         <source>Aligned with the points</source>
-        <translation type="unfinished"></translation>
+        <translation>An den Punkten ausgerichtet</translation>
     </message>
     <message>
         <source>Vertical</source>
@@ -4630,185 +4632,187 @@ Eine Größe, die eine Grenze verletzt, wird nicht gespeichert, und eine eigene 
     </message>
     <message>
         <source>Dimension: click an edge, a circle, or two points (corners / hole centres) — then click where it should go. Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maß: eine Kante, einen Kreis oder zwei Punkte (Ecken / Bohrungsmitten) anklicken — dann die Stelle für das Maß anklicken. Esc zum Beenden.</translation>
     </message>
     <message>
         <source>Note: click where the note should go.</source>
-        <translation type="unfinished"></translation>
+        <translation>Notiz: die Stelle für die Notiz anklicken.</translation>
     </message>
     <message>
         <source>Projected view: click the view to project from.</source>
-        <translation type="unfinished"></translation>
+        <translation>Projizierte Ansicht: die Ansicht anklicken, von der aus projiziert wird.</translation>
     </message>
     <message>
         <source>Click on the sheet to place the view. Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Auf das Blatt klicken, um die Ansicht zu platzieren. Esc zum Abbrechen.</translation>
     </message>
     <message>
         <source>Section view: click two points on a view for the cutting line (it snaps level / upright), then click beside it to place the section — you look from that side.</source>
-        <translation type="unfinished"></translation>
+        <translation>Schnittansicht: zwei Punkte auf einer Ansicht für die Schnittlinie anklicken (sie rastet waagerecht / senkrecht ein), dann daneben klicken, um den Schnitt zu platzieren — der Blick geht von dieser Seite aus.</translation>
     </message>
     <message>
         <source>Detail view: click the middle of the area to enlarge, click again for the circle&apos;s size, then click where the enlarged view goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Detailansicht: die Mitte des zu vergrößernden Bereichs anklicken, erneut klicken für die Größe des Kreises, dann die Stelle für die vergrößerte Ansicht anklicken.</translation>
     </message>
     <message>
         <source>Balloon: click a part in a view, then click where its numbered balloon goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Positionsnummer: ein Teil in einer Ansicht anklicken, dann die Stelle für seine Positionsnummer.</translation>
     </message>
     <message>
         <source>Move to the side of the view and click to place the projected view (off a corner gives an isometric view). Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zur Seite der Ansicht bewegen und klicken, um die projizierte Ansicht zu platzieren (über Eck ergibt eine isometrische Ansicht). Esc zum Abbrechen.</translation>
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Notiz</translation>
     </message>
     <message>
         <source>Text:</source>
-        <translation type="unfinished"></translation>
+        <translation>Text:</translation>
     </message>
     <message>
         <source>Move to the side of the view and click to place it (off a corner gives an isometric view). Esc to cancel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zur Seite der Ansicht bewegen und klicken, um sie zu platzieren (über Eck ergibt eine isometrische Ansicht). Esc zum Abbrechen.</translation>
     </message>
     <message>
         <source>View properties…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansichtseigenschaften…</translation>
     </message>
     <message>
         <source>Projected view from this…</source>
-        <translation type="unfinished"></translation>
+        <translation>Projizierte Ansicht hiervon…</translation>
     </message>
     <message>
         <source>Detail view…</source>
-        <translation type="unfinished"></translation>
+        <translation>Detailansicht…</translation>
     </message>
     <message>
         <source>Auto balloon this view</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatische Positionsnummern für diese Ansicht</translation>
     </message>
     <message>
         <source>Centre marks</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelkreuze</translation>
     </message>
     <message>
         <source>Delete view</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansicht löschen</translation>
     </message>
     <message>
         <source>Insert view…</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansicht einfügen…</translation>
     </message>
     <message>
         <source>Note here…</source>
-        <translation type="unfinished"></translation>
+        <translation>Notiz hier…</translation>
     </message>
     <message>
         <source>Sheet and title block…</source>
-        <translation type="unfinished"></translation>
+        <translation>Blatt und Schriftfeld…</translation>
     </message>
     <message>
         <source>Both ends of a dimension have to be in the same view</source>
-        <translation type="unfinished"></translation>
+        <translation>Beide Enden eines Maßes müssen in derselben Ansicht liegen</translation>
     </message>
     <message>
         <source>Click where the dimension should go.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Stelle für das Maß anklicken.</translation>
     </message>
     <message>
         <source>That curve isn&apos;t a circle facing this view — pick its centre or edges instead</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Kurve ist kein Kreis, der dieser Ansicht zugewandt ist — stattdessen ihre Mitte oder Kanten wählen</translation>
     </message>
     <message>
         <source>Click where the length should go — or click another edge (distance between them) or a point.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Stelle für die Länge anklicken — oder eine weitere Kante (Abstand dazwischen) oder einen Punkt anklicken.</translation>
     </message>
     <message>
         <source>Those edges aren&apos;t parallel — pick parallel edges (angles aren&apos;t supported yet)</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Kanten sind nicht parallel — parallele Kanten wählen (Winkel werden noch nicht unterstützt)</translation>
     </message>
     <message>
         <source>Now click a second point or an edge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jetzt einen zweiten Punkt oder eine Kante anklicken.</translation>
     </message>
     <message>
         <source>Dimension added. Click the next edge or point — Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maß hinzugefügt. Die nächste Kante oder den nächsten Punkt anklicken — Esc zum Beenden.</translation>
     </message>
     <message>
         <source>Every part seen in that view already has a balloon there.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedes in dieser Ansicht sichtbare Teil hat dort bereits eine Positionsnummer.</translation>
     </message>
     <message>
         <source>Click on a part inside a view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Teil innerhalb einer Ansicht anklicken.</translation>
     </message>
     <message>
         <source>This drawing&apos;s model has no parts list (draw an assembly or all the parts of a studio).</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Modell dieser Zeichnung hat keine Teileliste (eine Baugruppe oder alle Teile eines Studios zeichnen).</translation>
     </message>
     <message>
         <source>Item {item}: {name} — click where the balloon goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Position {item}: {name} — die Stelle für die Positionsnummer anklicken.</translation>
     </message>
     <message>
         <source>Balloon: click another part, or Esc to stop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Positionsnummer: ein weiteres Teil anklicken, oder Esc zum Beenden.</translation>
     </message>
     <message>
         <source>Click in or just beside a view (not an isometric one).</source>
-        <translation type="unfinished"></translation>
+        <translation>In oder direkt neben eine Ansicht klicken (keine isometrische).</translation>
     </message>
     <message>
         <source>Click the other end of the cutting line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das andere Ende der Schnittlinie anklicken.</translation>
     </message>
     <message>
         <source>Click to set the size of the circle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Klicken, um die Größe des Kreises festzulegen.</translation>
     </message>
     <message>
         <source>Click where the view goes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Stelle für die Ansicht anklicken.</translation>
     </message>
     <message>
         <source>DXF (AutoCAD)…</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF (AutoCAD)…</translation>
     </message>
     <message>
         <source>PDF…</source>
-        <translation type="unfinished"></translation>
+        <translation>PDF…</translation>
     </message>
     <message>
         <source>Exported {path}</source>
-        <translation type="unfinished"></translation>
+        <translation>{path} exportiert</translation>
     </message>
     <message>
         <source>Export failed:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Export fehlgeschlagen:
+{error}</translation>
     </message>
     <message>
         <source>Export DXF</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF exportieren</translation>
     </message>
     <message>
         <source>How should the drawing be sized in the DXF?</source>
-        <translation type="unfinished"></translation>
+        <translation>Wie soll die Zeichnung in der DXF skaliert werden?</translation>
     </message>
     <message>
         <source>Views at true size (1:1) — everything scaled by {factor}×</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansichten in wahrer Größe (1:1) — alles um {factor}× skaliert</translation>
     </message>
     <message>
         <source>Best for working on the geometry in AutoCAD: a 50 mm edge measures 50 mm.
 Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
-        <translation type="unfinished"></translation>
+        <translation>Am besten, um in AutoCAD an der Geometrie zu arbeiten: eine Kante von 50 mm misst 50 mm.
+Ausgeschaltet lassen, um das Blatt genau wie gedruckt zu erhalten (Papiermillimeter).</translation>
     </message>
     <message>
         <source>AutoCAD 2010 DXF: real AutoCAD dimensions (grip-edit them, change their style), Arial text, and layers VISIBLE, HIDDEN (dashed), CENTER, DIM, NOTE, BORDER, TITLE… Opens in AutoCAD / AutoCAD LT, DraftSight, LibreCAD and laser-cutter software.</source>
-        <translation type="unfinished"></translation>
+        <translation>AutoCAD-2010-DXF: echte AutoCAD-Bemaßungen (mit Griffen bearbeiten, Stil ändern), Arial-Text und die Layer VISIBLE, HIDDEN (gestrichelt), CENTER, DIM, NOTE, BORDER, TITLE… Öffnet in AutoCAD / AutoCAD LT, DraftSight, LibreCAD und Laserschneid-Software.</translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -5932,19 +5936,19 @@ Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
     </message>
     <message>
         <source>Set a quantity for at least one part</source>
-        <translation type="unfinished"></translation>
+        <translation>Für mindestens ein Teil eine Menge angeben</translation>
     </message>
     <message>
         <source>Sheet {n}</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafel {n}</translation>
     </message>
     <message>
         <source>Nest for cutting</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschachteln zum Schneiden</translation>
     </message>
     <message>
         <source>Thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>Dicke:</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -5952,76 +5956,77 @@ Leave it off to get the sheet exactly as it prints (paper millimetres).</source>
     </message>
     <message>
         <source>Sheet:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafel:</translation>
     </message>
     <message>
         <source>Gap between parts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand zwischen Teilen:</translation>
     </message>
     <message>
         <source>Margin from edge:</source>
-        <translation type="unfinished"></translation>
+        <translation>Randabstand:</translation>
     </message>
     <message>
         <source>Grows each outline by half this (holes shrink), so the cut lands on the line. Leave at 0 if your cutting software already compensates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vergrößert jeden Umriss um die Hälfte davon (Bohrungen werden kleiner), damit der Schnitt auf der Linie liegt. Auf 0 lassen, wenn Ihre Schneidsoftware bereits kompensiert.</translation>
     </message>
     <message>
         <source>Kerf compensation:</source>
-        <translation type="unfinished"></translation>
+        <translation>Schnittspaltausgleich:</translation>
     </message>
     <message>
         <source>Allow turning parts 90°</source>
-        <translation type="unfinished"></translation>
+        <translation>Drehen der Teile um 90° erlauben</translation>
     </message>
     <message>
         <source>For the weights: the parts&apos; own material (right-click ▸ Material…) when the parts of this thickness are all of one</source>
-        <translation type="unfinished"></translation>
+        <translation>Für die Gewichte: das eigene Material der Teile (Rechtsklick ▸ Material…), wenn die Teile dieser Dicke alle aus demselben bestehen</translation>
     </message>
     <message>
         <source>Material:</source>
-        <translation type="unfinished"></translation>
+        <translation>Material:</translation>
     </message>
     <message>
         <source>Sheet price:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafelpreis:</translation>
     </message>
     <message>
         <source>Couldn&apos;t unfold: {parts}</source>
-        <translation type="unfinished"></translation>
+        <translation>Abwicklung nicht möglich: {parts}</translation>
     </message>
     <message>
         <source>Export DXF…</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF exportieren…</translation>
     </message>
     <message>
         <source>{parts} part(s) on {sheets} sheet(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>{parts} Teil(e) auf {sheets} Tafel(n)</translation>
     </message>
     <message>
         <source>of {w} × {h} × {t} mm · material used {use}% · parts {part_kg} kg · sheets {sheet_kg} kg</source>
-        <translation type="unfinished"></translation>
+        <translation>von {w} × {h} × {t} mm · Materialausnutzung {use}% · Teile {part_kg} kg · Tafeln {sheet_kg} kg</translation>
     </message>
     <message>
         <source>sheet cost {cost}</source>
-        <translation type="unfinished"></translation>
+        <translation>Tafelkosten {cost}</translation>
     </message>
     <message>
         <source>The last sheet is used up to {x} mm along and {y} mm up (offcut about {w} × {h} mm).</source>
-        <translation type="unfinished"></translation>
+        <translation>Die letzte Tafel ist bis {x} mm in der Länge und {y} mm in der Höhe belegt (Reststück etwa {w} × {h} mm).</translation>
     </message>
     <message>
         <source>Export nested sheets</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschachtelte Tafeln exportieren</translation>
     </message>
     <message>
         <source>Couldn&apos;t export:
 {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Export nicht möglich:
+{error}</translation>
     </message>
     <message>
         <source>Exported {parts} parts on {sheets} sheet(s): {file}</source>
-        <translation type="unfinished"></translation>
+        <translation>{parts} Teile auf {sheets} Tafel(n) exportiert: {file}</translation>
     </message>
     <message>
         <source>Major diameter</source>
@@ -7763,171 +7768,171 @@ Leer: „{standard} {size} × {length}“ oder „{standard} {size}“ für Teil
     </message>
     <message>
         <source>Gear</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahnrad</translation>
     </message>
     <message>
         <source>Two turning mates turn together, by the ratio of their teeth</source>
-        <translation type="unfinished"></translation>
+        <translation>Zwei Drehverknüpfungen drehen sich gemeinsam, im Verhältnis ihrer Zähne</translation>
     </message>
     <message>
         <source>Rack and pinion</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahnstange und Ritzel</translation>
     </message>
     <message>
         <source>A turning mate drives a sliding one: one turn moves 2π × the pinion radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Drehverknüpfung treibt eine Schubverknüpfung an: eine Umdrehung bewegt um 2π × den Ritzelradius</translation>
     </message>
     <message>
         <source>Screw</source>
-        <translation type="unfinished"></translation>
+        <translation>Schraube</translation>
     </message>
     <message>
         <source>A cylindrical mate moves along by the pitch for each turn</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine zylindrische Verknüpfung bewegt sich je Umdrehung um die Steigung weiter</translation>
     </message>
     <message>
         <source>flat face</source>
-        <translation type="unfinished"></translation>
+        <translation>ebene Fläche</translation>
     </message>
     <message>
         <source>round face (middle)</source>
-        <translation type="unfinished"></translation>
+        <translation>runde Fläche (Mitte)</translation>
     </message>
     <message>
         <source>round face (end)</source>
-        <translation type="unfinished"></translation>
+        <translation>runde Fläche (Ende)</translation>
     </message>
     <message>
         <source>sphere centre</source>
-        <translation type="unfinished"></translation>
+        <translation>Kugelmittelpunkt</translation>
     </message>
     <message>
         <source>torus axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Torusachse</translation>
     </message>
     <message>
         <source>face</source>
-        <translation type="unfinished"></translation>
+        <translation>Fläche</translation>
     </message>
     <message>
         <source>circular edge</source>
-        <translation type="unfinished"></translation>
+        <translation>Kreiskante</translation>
     </message>
     <message>
         <source>straight edge</source>
-        <translation type="unfinished"></translation>
+        <translation>gerade Kante</translation>
     </message>
     <message>
         <source>edge</source>
-        <translation type="unfinished"></translation>
+        <translation>Kante</translation>
     </message>
     <message>
         <source>Mild steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Baustahl</translation>
     </message>
     <message>
         <source>Copper</source>
-        <translation type="unfinished"></translation>
+        <translation>Kupfer</translation>
     </message>
     <message>
         <source>Brass</source>
-        <translation type="unfinished"></translation>
+        <translation>Messing</translation>
     </message>
     <message>
         <source>Zinc-coated steel</source>
-        <translation type="unfinished"></translation>
+        <translation>Verzinkter Stahl</translation>
     </message>
     <message>
         <source>Unknown material {name}</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekanntes Material {name}</translation>
     </message>
     <message>
         <source>density</source>
-        <translation type="unfinished"></translation>
+        <translation>Dichte</translation>
     </message>
     <message>
         <source>yield or tensile strength</source>
-        <translation type="unfinished"></translation>
+        <translation>Streck- oder Zugfestigkeit</translation>
     </message>
     <message>
         <source>thermal conductivity</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärmeleitfähigkeit</translation>
     </message>
     <message>
         <source>{name} can&apos;t be simulated: the material library gives it no {values}</source>
-        <translation type="unfinished"></translation>
+        <translation>{name} kann nicht simuliert werden: die Materialbibliothek gibt dafür keine {values} an</translation>
     </message>
     <message>
         <source>Face {i} isn&apos;t on this part</source>
-        <translation type="unfinished"></translation>
+        <translation>Fläche {i} ist nicht auf diesem Teil</translation>
     </message>
     <message>
         <source>Solving ({n} elements)</source>
-        <translation type="unfinished"></translation>
+        <translation>Berechnung ({n} Elemente)</translation>
     </message>
     <message>
         <source>Radiation: pass {n}</source>
-        <translation type="unfinished"></translation>
+        <translation>Strahlung: Durchlauf {n}</translation>
     </message>
     <message>
         <source>The simulation failed: {error}</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Simulation ist fehlgeschlagen: {error}</translation>
     </message>
     <message>
         <source>Reading the part</source>
-        <translation type="unfinished"></translation>
+        <translation>Teil wird gelesen</translation>
     </message>
     <message>
         <source>Saving the results</source>
-        <translation type="unfinished"></translation>
+        <translation>Ergebnisse werden gespeichert</translation>
     </message>
     <message>
         <source>Simulation needs a solid part (this one has no volume)</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Simulation braucht ein Volumenteil (dieses hat kein Volumen)</translation>
     </message>
     <message>
         <source>The part couldn&apos;t be meshed</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Teil konnte nicht vernetzt werden</translation>
     </message>
     <message>
         <source>Fix at least one face, or the part would fly away</source>
-        <translation type="unfinished"></translation>
+        <translation>Mindestens eine Fläche fixieren, sonst würde das Teil davonfliegen</translation>
     </message>
     <message>
         <source>Add a force or a pressure</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Kraft oder einen Druck hinzufügen</translation>
     </message>
     <message>
         <source>Meshing</source>
-        <translation type="unfinished"></translation>
+        <translation>Vernetzen</translation>
     </message>
     <message>
         <source>A loaded face has no mesh on it</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine belastete Fläche hat kein Netz</translation>
     </message>
     <message>
         <source>A fixed face has no mesh on it</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine fixierte Fläche hat kein Netz</translation>
     </message>
     <message>
         <source>A separate piece of this part is pushed but not held: fix a face on it too</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein separates Stück dieses Teils wird belastet, aber nicht gehalten: auch an ihm eine Fläche fixieren</translation>
     </message>
     <message>
         <source>The solver didn&apos;t settle on an answer — try a coarser mesh</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Löser ist zu keiner Lösung gekommen — ein gröberes Netz versuchen</translation>
     </message>
     <message>
         <source>Put heat into a face (and say how many watts), or hold a face at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>Wärme in eine Fläche einbringen (und die Watt angeben) oder eine Fläche auf einer Temperatur halten</translation>
     </message>
     <message>
         <source>The heat has nowhere to go: leave some faces cooled by the air (not insulated), or hold one at a temperature</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Wärme kann nirgendwohin: einige Flächen von der Luft kühlen lassen (nicht isoliert) oder eine auf einer Temperatur halten</translation>
     </message>
     <message>
         <source>The temperatures didn&apos;t settle — check the power and cooling are sensible</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Temperaturen haben sich nicht eingependelt — prüfen, ob Leistung und Kühlung sinnvoll sind</translation>
     </message>
 </context>
 </TS>
