@@ -1348,6 +1348,22 @@ def draw(name: str, p: QPainter):
                    for a in range(0, 360, 60)]
         p.drawPolygon(QPolygonF(hexagon))
         p.drawEllipse(QPointF(22.2, 16), 2, 2)
+    elif name == "materials_library":
+        # the materials to choose from, on a sheet: a bar of metal and a block of wood, with their density
+        _sheet(p, 3, 5, 26, 22)
+        p.setPen(_pen(INK, 1.2))
+        p.setBrush(_tones("blue")[0])
+        p.drawPolygon(QPolygonF([QPointF(6, 12), QPointF(10, 9), QPointF(17, 9), QPointF(13, 12)]))
+        p.drawRect(QRectF(6, 12, 7, 4))
+        p.drawPolygon(QPolygonF([QPointF(13, 12), QPointF(17, 9), QPointF(17, 13), QPointF(13, 16)]))
+        p.setBrush(QColor("#d9a066"))
+        p.drawRect(QRectF(6, 18.5, 11, 5))
+        p.setPen(_pen(INK, 0.8))
+        p.drawLine(QPointF(7, 20.2), QPointF(16, 20.6))
+        p.drawLine(QPointF(7, 22), QPointF(16, 21.8))
+        p.setPen(_pen(BLUE, 1.6))
+        for y in (11, 15.5, 20, 24):
+            p.drawLine(QPointF(19.5, y), QPointF(26, y))
     elif name == "profile_library":
         # the sections to choose from, on a sheet: an I-beam's and a square tube's
         _sheet(p, 3, 5, 26, 22)
@@ -1567,6 +1583,7 @@ BUILTIN_NAMES = (
     "ellipse_arc", "enclose", "end_cap", "error", "explode", "explode_part", "export", "extrude", "fill", "fillet",
     "finish_sketch", "fit", "fix", "flat", "flat_dxf", "folder", "frame", "frame_trim", "gusset", "helix",
     "hexagon", "history", "hole", "cut_list", "cut_list_table", "tag_profile", "profile_library", "stdparts_library",
+    "materials_library",
     "import", "insert", "insert_dxf", "insert_image", "instance", "interference", "iso", "iso_view", "line",
     "line_mid", "linear_pattern", "loft", "m_ball", "m_cylindrical", "m_fastened", "m_planar", "m_revolute",
     "m_slider", "mate", "mate_connector", "measure", "measure_value", "mirror", "move", "move_face", "nest",

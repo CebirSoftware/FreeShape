@@ -3,6 +3,37 @@
 
 ## Unreleased
 
+- **More alloys in the material library** (77 materials): nickel alloys 625, 718, 400, C-276 and 600 (Special
+  Metals and VDM sheets); tool steels 1.2379, 1.2842, 1.2344 and 1.2312, spring steel 51CrV4 and case-hardening
+  steel 16MnCr5 as delivered and case hardened; zinc die-casting alloys Zamak 3 and 5; magnesium AZ31B-H24 and
+  AZ91D; nickel aluminium bronzes CuAl10Ni5Fe4 (CW307G) and CuAl10Fe5Ni5-C (CC333G). New groups: magnesium, zinc
+  alloys and nickel alloys; nickel + chromium plating is for zinc alloys too. Hardened tool steels have no tensile
+  or yield strength (their producers give hardness), and the tool steels take EN 1993-1-1's Poisson's ratio for
+  steel, marked typical.
+- **Material library window** (Part Studio toolbar, next to Simulation, or the command search): the materials by
+  group and the coatings, each property in a table with its value (a range as 360 – 510), its kind (nominal,
+  minimum, typical, range, derived), the condition it holds for and its source; the source's own words are in the
+  row's tip. A coating also shows the materials it is for, whether it keeps the part's colour, and its standard's
+  classes. Find narrows the list. Duplicate starts one of your own; a built-in one can be changed and restored. A
+  changed value drops the quote that went with the old one. Save writes your own library file, a file that can't
+  be read is kept as .bak, and materials and coatings go in and out as library files (JSON). The materials' other
+  names are now plain names (St 37-2, UNS C11000 …), without notes on where they come from.
+- **Coatings in the material library** — 15 surface treatments with a published standard: hot-dip galvanizing
+  (ISO 1461, and ISO 10684 for fasteners), zinc plating (ISO 2081, ISO 4042), zinc flake (ISO 10683), electroless
+  nickel (ISO 4527), nickel + chromium (ISO 1456), hard chromium (ISO 6158), black oxide (ISO 11408), phosphating
+  (ISO 9717), stainless passivation (ASTM A967), anodizing (ISO 7599) and hard anodizing (ISO 10074), powder
+  coating on aluminium (QUALICOAT / GSB) and paint systems for steel (ISO 12944-5). Each says which materials it is
+  for, its colour, thickness, density and mass per area, and its standard's classes (Fe/Zn 8, AA 15, QUALICOAT
+  Class 1 …), each value with its source; a coating's mass on a part comes from them.
+- **Material library** — 59 materials with their properties and where each comes from: structural, sheet and
+  engineering steels, cast irons, stainless steels, aluminium alloys, copper alloys, titanium, softwood timber,
+  engineering plastics and 3D-printing materials (assets/materials.json, read by freeshape/materials.py). Density,
+  Young's modulus, Poisson's ratio, yield and tensile strength, elongation, thermal conductivity and expansion,
+  specific heat and melting point; each value says whether it is a standard's nominal or minimum value, a
+  producer's typical one, a range or derived from published values, and carries its source and a quote from it.
+  Metals are from the standards (EN 1993-1-1, EN 10025-2, EN 10088, EN 485-2, EN 755-2 …) and producers' sheets;
+  plastics from producers' sheets, with typical Poisson's ratios from reference works where they give none. Your
+  own materials go in materials.json in FreeShape's data folder, as with the other libraries.
 - **See the standard part before you insert it** — the Insert panel's Standard parts box shows the part of the type,
   size and length chosen, drawn from above at an angle, with its name and sizes under it (ISO 4014 M8 × 55 · d 8,
   s 13, k 5.3), and follows each change of the choice.
