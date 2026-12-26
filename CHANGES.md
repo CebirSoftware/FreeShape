@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+- **Nesting and Part weights with the material library**: Nest for cutting lists the material library's materials
+  (3D printing filaments left out) and starts with the one the parts of that thickness are all made of, else
+  S235JR. The Part weights example plugin gives each part's weight in its own material and the total, and what
+  they would weigh in common library materials.
 - **Simulation with the material library**: the Simulation panel's Material is the part's own by default (right-click
   ▸ Material…; Steel S235 while it has none, as the note under it says), and lists the material library's materials
   after its own. A material the library gives no yield strength is judged against its tensile strength, and the

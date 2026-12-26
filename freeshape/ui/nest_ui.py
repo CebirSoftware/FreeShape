@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QComboBox, QCheckBox, QLabel, QPushButton, QWidget, QFileDialog, QMessageBox, QHeaderView, QSizePolicy,
 )
 
+from .. import materials as M
 from .. import nesting as N
 from . import filedlg
 from .valuebox import select_on_click
@@ -137,8 +138,9 @@ class NestDialog(QDialog):
         self.turn.setChecked(True)
         form.addRow("", self.turn)
         self.mat = QComboBox()
-        for name, rho in N.MATERIALS:
-            self.mat.addItem(f"{name} ({rho:g} g/cm³)", rho)
+        self._fill_materials()
+        self.mat.setToolTip("For the weights: the parts' own material (right-click ▸ Material…) when the parts of "
+                            "this thickness are all of one")
         form.addRow("Material:", self.mat)
         self.price = select_on_click(QDoubleSpinBox())
         self.price.setRange(0, 10000)
@@ -201,11 +203,50 @@ class NestDialog(QDialog):
                 s.blockSignals(False)
         self.schedule()
 
+    def _fill_materials(self):
+        """The material library's materials with a density, grouped (3D printing filaments left out: no sheets);
+        N.MATERIALS if the library has none. Item data: the density, g/cm³."""
+        from PySide6.QtGui import QFont
+        box = self.mat
+        self._mat_ids = {}
+        group = None
+        for mid, mat in M.materials().items():
+            rho = M.density(mat)
+            if rho is None or mat["group"] == "printing":
+                continue
+            if mat["group"] != group:
+                group = mat["group"]
+                box.addItem(M.GROUPS.get(group, group), None)
+                head = box.model().item(box.count() - 1)
+                head.setFlags(Qt.NoItemFlags)
+                f = QFont(head.font())
+                f.setBold(True)
+                head.setFont(f)
+            box.addItem(f"    {M.shown_name(mat)} ({rho:g} g/cm³)", float(rho))
+            self._mat_ids[mid] = box.count() - 1
+        if not self._mat_ids:
+            for name, rho in N.MATERIALS:
+                box.addItem(f"{name} ({rho:g} g/cm³)", rho)
+        self._pick_material()
+
+    def _pick_material(self):
+        """Choose the material the parts listed are all made of (the first steel without one): called when the
+        thickness, so the parts, change."""
+        if not self._mat_ids:
+            return
+        chosen = {(self.doc.part_material(pid).get("material") if hasattr(self.doc, "part_material") else None)
+                  for pid, *_ in getattr(self, "_rows", [])}
+        mid = chosen.pop() if len(chosen) == 1 else None
+        if mid not in self._mat_ids:
+            mid = "s235jr" if "s235jr" in self._mat_ids else next(iter(self._mat_ids))
+        self.mat.setCurrentIndex(self._mat_ids[mid])
+
     def _fill_table(self):
         t = self.thick.currentData()
         rows = [x for x in self.parts if t is None or abs(x[2] - t) < 1e-9]
         self.table.setRowCount(len(rows))
         self._rows = rows
+        self._pick_material()
         for i, (_pid, name, _t, _fp) in enumerate(rows):
             self.table.setItem(i, 0, QTableWidgetItem(name))
             q = select_on_click(QSpinBox())
@@ -243,7 +284,7 @@ class NestDialog(QDialog):
             return
         self.preview.res = self.res
         self.preview.update()
-        s = N.summary(self.res, self.mat.currentData(), self.price.value() or None)
+        s = N.summary(self.res, self.mat.currentData() or 7.85, self.price.value() or None)
         txt = (f"<b>{s['parts']} part(s) on {s['sheets']} sheet(s)</b> of {self.sw.value():g} × {self.sh.value():g} × "
                f"{s['thickness']:g} mm · material used {s['use'] * 100:.0f}% · parts {s['part_kg']:.2f} kg · "
                f"sheets {s['sheet_kg']:.2f} kg")
