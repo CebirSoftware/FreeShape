@@ -2048,6 +2048,10 @@ Outline: the section as it is now.</source>
         <translation>Einfügen — Teile aus Part Studios oder einer Datei hinzufügen (I)</translation>
     </message>
     <message>
+        <source>Standard parts library — the screws, nuts and washers Insert offers: your own sizes and families</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Move / rotate the selected parts by exact amounts</source>
         <translation>Gewählte Teile um genaue Werte verschieben / drehen</translation>
     </message>
@@ -2476,7 +2480,214 @@ Outline: the section as it is now.</source>
         <translation>Die Zuschnitttabelle öffnen: Spalten verschieben oder ausblenden, kopieren oder als CSV exportieren.</translation>
     </message>
     <message>
+        <source>its outline can&apos;t be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No size to show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A family of your own that starts as a copy of this one: the same sketch, with a size table of its own.
+A family of another shape comes from a sketch: draw it, use it as a Frame&apos;s profile and Save to library there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The family&apos;s name in the Frame tool&apos;s Type list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What a frame part&apos;s name starts with: &quot;SHS&quot; gives &quot;SHS 40x40x3 - 500 mm&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The standard the sizes are from; the cut list&apos;s Standard column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What frames and scripts know the family by. Frames made with another id keep the sizes they were made with.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The size a new frame of this family starts with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In part names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A size to a row: its name and the sketch&apos;s variables (lengths in mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limits the sizes must keep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A limit to a line: two expressions of the sketch&apos;s variables with &lt; or &gt; between them and, after a colon, what to say of a size that doesn&apos;t keep it.
+    #t &lt; #w / 2 : The wall must be less than half the width
+A size that breaks a limit isn&apos;t saved, and a custom size in the Frame dialog is refused with the same words.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take out the rows selected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Families from a library file (JSON)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This family&apos;s sizes from a spreadsheet (CSV)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This family&apos;s sizes for a spreadsheet (CSV)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This family as a library file (JSON)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your library as a library file (JSON)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write your library; the Frame tool offers it straight away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sketch&apos;s variable #{name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sections saved from sketches (the Frame dialog&apos;s Save to library). They can be renamed and removed here; a new one comes from a sketch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The columns are the variables of the family&apos;s sketch: {names}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Put the built-in family back as FreeShape has it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take this family out of your library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your library file can&apos;t be used ({why}). Saving here starts a new one; the old file is kept as {name}.bak.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changes not saved yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your library: {path}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save the changes to your profile library?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import a profile library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Profile library (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} families from {file}: {new} new, {old} in place of the ones here. Not saved yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{why}: they go in and out as library files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import a size table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size table (*.csv *.txt)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{file} can&apos;t be read: {why}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{n} sizes from {file}. Not saved yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Written: {path}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export the size table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size table (*.csv)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export the family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your library has no families of its own yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export your profile library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4564,12 +4775,353 @@ Outline: the section as it is now.</source>
         <translation>Ohne</translation>
     </message>
     <message>
+        <source>Socket head cap screw — ISO 4762</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countersunk socket screw — ISO 10642</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Button head socket screw — ISO 7380</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pan head screw, cross recess — ISO 7045</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countersunk screw, cross recess — ISO 7046-1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cheese head screw, hexalobular socket — ISO 14580</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex head screw — ISO 4017</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex head bolt — ISO 4014</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, flat point — ISO 4026</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, cone point — ISO 4027</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, cup point — ISO 4029</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Threaded rod — DIN 975</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex nut — ISO 4032</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thin hex nut — ISO 4035</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nylon insert lock nut — DIN 985</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex flange nut — ISO 4161</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cap nut — DIN 1587</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Square nut — DIN 557</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain washer — ISO 7089</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Small washer — ISO 7092</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Large washer — ISO 7093</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spring lock washer — DIN 127 B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dowel pin — ISO 8734</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parallel pin — ISO 2338</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slotted spring pin — ISO 8752</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retaining ring for shafts — DIN 471</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retaining ring for bores — DIN 472</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parallel key, round ends — DIN 6885 A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Split pin — ISO 1234</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deep groove ball bearing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat-set threaded insert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The lengths offered for a part of this family (mm). A size&apos;s own range — the Shortest and Longest columns — narrows them; a size without one gets those from 1.5 to 12 times its d.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Socket head screw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countersunk screw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Button head screw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pan head screw, cross recess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countersunk screw, cross recess</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cheese head screw, hexalobular socket</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, flat point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, cone point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set screw, cup point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex head screw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hex head bolt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Hex nut</source>
         <translation>Sechskantmutter</translation>
     </message>
     <message>
+        <source>Nylon insert lock nut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Square nut</source>
         <translation>Vierkantmutter</translation>
+    </message>
+    <message>
+        <source>Hex flange nut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cap nut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Washer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spring lock washer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retaining ring for shafts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retaining ring for bores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parallel key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Split pin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slotted spring pin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ball bearing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Threaded insert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{size}: {name} is missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{size}: {name} must be a number, not {cell}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lengths: {cell} isn&apos;t a length in mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lengths: give the lengths offered, in mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A size needs a name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>{size}: give both the shortest and the longest length, or neither</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard parts library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A family of your own that starts as a copy of this one: the same kind of part, with a size table of its own.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The family&apos;s name in the Insert panel&apos;s Type list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The standard the sizes are from; it goes in the part&apos;s name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What assemblies and scripts know the family by. Parts already inserted keep the size they were inserted with.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How a part is named: {standard}, {size}, {length}, {label} and the size table&apos;s columns can be used.
+Empty: &quot;{standard} {size} × {length}&quot;, or &quot;{standard} {size}&quot; for parts without a length.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The colour of the parts of this family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The size the Insert panel offers first for this family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lengths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A size to a row: its name and the numbers its kind of part is drawn from (mm). Paste rows copied from a spreadsheet with Ctrl+V.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Write your library; the Insert panel offers it straight away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shortest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Longest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The size&apos;s length range: only the lengths from the shortest to the longest are offered. Empty: from 1.5 to 12 times d.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The columns are what the part is drawn from, in mm, as the standard names them: {names}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shortest and longest: the size&apos;s length range (empty: from 1.5 to 12 times d).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Colour of the parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save the changes to your standard parts library?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import a standard parts library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard parts library (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export your standard parts library</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Own nut size</source>
@@ -5006,6 +5558,14 @@ Outline: the section as it is now.</source>
     <message>
         <source>A driven (reference) dimension only shows the size. Right-click it to make it driving</source>
         <translation>Eine getriebene Bemaßung (Referenz) zeigt nur das Maß. Rechtsklick, um sie steuernd zu machen</translation>
+    </message>
+    <message>
+        <source>Parametric sketch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sketched outlines</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

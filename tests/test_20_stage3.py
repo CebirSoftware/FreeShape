@@ -21,8 +21,8 @@ def T(x, y, z):
 # ------------------------------------------------------------------ standard parts
 def test_every_standard_part_builds_as_one_valid_solid():
     n = 0
-    for fam, (_label, sizes, _lens, _col) in SP.FAMILIES.items():
-        for size in sizes:
+    for fam, f in SP.families().items():
+        for size in f["sizes"]:
             lens = SP.lengths_for(fam, size) or [None]
             for L in {lens[0], lens[-1]}:
                 shp = SP.build({"family": fam, "size": size, "length": L})
@@ -34,7 +34,7 @@ def test_every_standard_part_builds_as_one_valid_solid():
 def test_standard_part_sizes_and_placement():
     lo, hi = K.bbox(SP.build({"family": "iso4762", "size": "M5", "length": 16}))
     assert abs(lo[2] + 16) < 1e-5 and abs(hi[2] - 5) < 1e-5 and abs(hi[0] - 4.25) < 1e-5    # head Ø8.5 × 5
-    d, D, B = SP.BEARINGS["608"]
+    D, B = SP.families()["bearing"]["sizes"]["608"]["D"], SP.families()["bearing"]["sizes"]["608"]["B"]
     lo, hi = K.bbox(SP.build({"family": "bearing", "size": "608"}))
     assert abs(hi[0] - D / 2) < 1e-5 and abs(hi[2] - B) < 1e-5
     nut = SP.build({"family": "iso4032", "size": "M8"})

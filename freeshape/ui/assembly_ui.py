@@ -284,16 +284,23 @@ class InsertPanel(QFrame):
 
     def _std_box(self):
         """Standard parts: family, size and length, made from ISO size tables (no download needed)."""
-        from .. import stdparts as SP
         from PySide6.QtWidgets import QComboBox, QFormLayout, QSpinBox, QWidget as _W
         box = _W()
         form = QFormLayout(box)
         form.setContentsMargins(0, 0, 0, 0)
-        title = QLabel("<b>Standard parts</b>")
-        form.addRow(title)
+        head = QHBoxLayout()
+        head.addWidget(QLabel("<b>Standard parts</b>"), 1)
+        lib = QPushButton("Library…")
+        lib.setToolTip("The standard parts library: change the size tables, add families of your own, import and "
+                       "export them")
+        lib.clicked.connect(lambda: self.ctl.w.show_stdparts_library())
+        head.addWidget(lib)
+        form.addRow(head)
+        self.std_bad = QLabel("")                       # your own stdparts.json can't be used: why
+        self.std_bad.setWordWrap(True)
+        self.std_bad.setObjectName("muted")
+        form.addRow(self.std_bad)
         self.std_family = QComboBox()
-        for key, (label, *_rest) in SP.FAMILIES.items():
-            self.std_family.addItem(label, key)
         self.std_size = QComboBox()
         self.std_len = QComboBox()
         form.addRow("Type:", self.std_family)
@@ -309,38 +316,59 @@ class InsertPanel(QFrame):
         b.clicked.connect(self._insert_std)
         row.addWidget(b, 1)
         form.addRow(row)
-
-        def sizes():
-            fam = self.std_family.currentData()
-            self.std_size.blockSignals(True)
-            self.std_size.clear()
-            self.std_size.addItems(SP.FAMILIES[fam][1])
-            pick = {"bearing": "608", "iso8734": "4"}.get(fam, "M3")
-            if self.std_size.findText(pick) >= 0:
-                self.std_size.setCurrentText(pick)
-            self.std_size.blockSignals(False)
-            lengths()
-
-        def lengths():
-            fam, size = self.std_family.currentData(), self.std_size.currentText()
-            ls = SP.lengths_for(fam, size) if size else None
-            self.std_len.clear()
-            self.std_len.setVisible(ls is not None)
-            self.std_len_label.setVisible(ls is not None)
-            for L in ls or []:
-                self.std_len.addItem(f"{L:g} mm", L)
-            if ls:
-                self.std_len.setCurrentIndex(min(len(ls) - 1, 3))
-        self.std_family.currentIndexChanged.connect(sizes)
-        self.std_size.currentIndexChanged.connect(lengths)
-        sizes()
+        self.std_family.currentIndexChanged.connect(lambda _i: self._std_sizes())
+        self.std_size.currentIndexChanged.connect(lambda _i: self._std_lengths())
+        self.refresh_std()
         return box
+
+    def refresh_std(self):
+        """Offer the standard parts library as it is now (after it was changed in its window), keeping the family,
+        size and length chosen where they still are."""
+        from .. import stdparts as SP
+        fams = SP.families()
+        bad = SP.user_error()
+        self.std_bad.setText(f"Your standard parts library isn't used: {bad}" if bad else "")
+        self.std_bad.setVisible(bool(bad))
+        was = (self.std_family.currentData(), self.std_size.currentText(), self.std_len.currentData())
+        self.std_family.blockSignals(True)
+        self.std_family.clear()
+        for key, fam in fams.items():
+            self.std_family.addItem(SP.shown_label(fam), key)
+        self.std_family.setCurrentIndex(max(0, self.std_family.findData(was[0])))
+        self.std_family.blockSignals(False)
+        self._std_sizes(keep=was[1:])
+
+    def _std_sizes(self, keep=None):
+        from .. import stdparts as SP
+        fam = SP.families().get(self.std_family.currentData())
+        self.std_size.blockSignals(True)
+        self.std_size.clear()
+        if fam is not None:
+            self.std_size.addItems(list(fam["sizes"]))
+            self.std_size.setCurrentText(keep[0] if keep and keep[0] in fam["sizes"] else fam["default"])
+        self.std_size.blockSignals(False)
+        self._std_lengths(keep=keep[1] if keep else None)
+
+    def _std_lengths(self, keep=None):
+        from .. import stdparts as SP
+        fam, size = self.std_family.currentData(), self.std_size.currentText()
+        ls = SP.lengths_for(fam, size) if size in SP.families().get(fam, {}).get("sizes", {}) else None
+        self.std_len.clear()
+        self.std_len.setVisible(ls is not None)
+        self.std_len_label.setVisible(ls is not None)
+        for L in ls or []:
+            self.std_len.addItem(f"{L:g} mm", L)
+        if ls:
+            self.std_len.setCurrentIndex(ls.index(keep) if keep in ls else min(len(ls) - 1, 3))
 
     def _insert_std(self):
         from .. import stdparts as SP
-        spec = {"kind": "std", "family": self.std_family.currentData(), "size": self.std_size.currentText()}
-        if self.std_len.isVisible() and self.std_len.currentData():
-            spec["length"] = float(self.std_len.currentData())
+        length = self.std_len.currentData()             # (None: the part has no length, and the list is empty)
+        try:
+            spec = SP.spec(self.std_family.currentData(), self.std_size.currentText(), length)
+        except K.KernelError as e:                      # (the library changed since the panel was opened)
+            self.msg.setText(str(e))
+            return
         n = self.ctl.insert_std(spec, self.std_qty.value())
         if n:
             self.msg.setText(f"Inserted {n} × {SP.name(spec)}")

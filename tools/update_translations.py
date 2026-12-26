@@ -53,7 +53,8 @@ SIZE = re.compile(r"[A-Z]?[\d.]+(x[\d.]+)*|[A-Z]{2,4} ?\d+|mm|cm|m|in|ft|deg|rad
 
 # windows whose text is all translated, and the Qt calls that put text on them: a plain string there is a mistake
 DONE = ("mainwindow.py", "dialogs.py", "home.py", "panels.py", "palette.py", "shortcut_menu.py", "toolbar_layout.py",
-        "tab_groups.py", "frames_ui.py", "section.py", "splash.py", "menus.py")
+        "tab_groups.py", "frames_ui.py", "section.py", "splash.py", "menus.py", "profile_library_ui.py",
+        "stdparts_library_ui.py")
 QT_TEXT = {"setText", "setToolTip", "setWindowTitle", "setPlaceholderText", "setTitle", "addAction", "addSection",
            "addRow", "QLabel", "QPushButton", "QCheckBox", "QRadioButton", "QAction", "SelectionField"}
 NAMES_ONLY = {"freeshape"}                       # the logo
@@ -154,6 +155,10 @@ def in_tables() -> list[tuple[str, str]]:
     # the built-in profile families' names: the Frame dialog lists them from the library file, not from the code
     from freeshape import profile_library
     for fam in profile_library.builtin().values():
+        add(fam["label"])
+    # and the built-in standard parts families' names, which the Insert panel lists from theirs
+    from freeshape import stdparts
+    for fam in stdparts.builtin().values():
         add(fam["label"])
     return out
 

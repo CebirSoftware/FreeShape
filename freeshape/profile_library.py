@@ -42,7 +42,7 @@ import math
 import os
 import re
 
-from .i18n import SOURCE, language, tr
+from .i18n import N_, SOURCE, language, tr
 
 BUILTIN = os.path.join(os.path.dirname(__file__), "assets", "profiles.json")
 
@@ -53,7 +53,7 @@ def _g(x):
 
 SKETCH = "sketch"
 CONTOUR = "contour"
-SHAPE_LABELS = {SKETCH: "Parametric sketch", CONTOUR: "Sketched outlines"}
+SHAPE_LABELS = {SKETCH: N_("Parametric sketch"), CONTOUR: N_("Sketched outlines")}
 BOXES = ("c_w", "c_h", "c_t", "c_tf", "c_lip", "c_r")    # the Frame dialog's custom boxes
 NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*$")
 

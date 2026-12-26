@@ -233,3 +233,16 @@ def test_a_familys_own_translations_come_first(app):
     assert PL.shown_label(shs) == i18n.tr("Square tube (SHS)")        # none for French: the .ts files' one
     i18n.install(app, "en")
     assert PL.shown_label(shs) == "Square tube (SHS)" and PL.shown_label(mine) == "Box"
+
+
+def test_a_standard_part_familys_own_translations_come_first(app):
+    """The standard parts library's label_translations work as the profile library's do."""
+    from freeshape import stdparts as SP
+    nut = dict(SP.builtin()["iso4032"], label_translations={"de": "Sechskantmutter", "zh": "六角螺母"})
+    mine = dict(nut, id="mine", label="Jam nut", label_translations={"de": "Kontermutter"})
+    i18n.install(app, "de")
+    assert SP.shown_label(nut) == "Sechskantmutter" and SP.shown_label(mine) == "Kontermutter"
+    i18n.install(app, "zh_CN")
+    assert SP.shown_label(nut) == "六角螺母" and SP.shown_label(mine) == "Jam nut"
+    i18n.install(app, "en")
+    assert SP.shown_label(nut) == "Hex nut — ISO 4032" and SP.shown_label(mine) == "Jam nut"

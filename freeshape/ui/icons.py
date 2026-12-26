@@ -1332,6 +1332,22 @@ def draw(name: str, p: QPainter):
         p.setBrush(_paper())
         p.drawEllipse(QPointF(18.6, 8.5), 1.4, 1.4)
         p.drawLine(QPointF(22, 8.5), QPointF(26.5, 8.5))
+    elif name == "stdparts_library":
+        # the parts to choose from, on a sheet: a hex head screw from the side and a nut from above
+        _sheet(p, 3, 5, 26, 22)
+        p.setPen(_pen(INK, 1.2))
+        p.setBrush(_tones("blue")[0])
+        p.drawRect(QRectF(6, 9, 9, 3.5))
+        p.drawRect(QRectF(8.8, 12.5, 3.4, 11))
+        p.setPen(_pen(INK, 0.9))
+        for y in (15, 17.5, 20):
+            p.drawLine(QPointF(8.8, y), QPointF(12.2, y + 1))
+        p.setPen(_pen(BLUE, 2))
+        p.setBrush(Qt.NoBrush)
+        hexagon = [QPointF(22.2 + 4.6 * math.cos(math.radians(a)), 16 + 4.6 * math.sin(math.radians(a)))
+                   for a in range(0, 360, 60)]
+        p.drawPolygon(QPolygonF(hexagon))
+        p.drawEllipse(QPointF(22.2, 16), 2, 2)
     elif name == "profile_library":
         # the sections to choose from, on a sheet: an I-beam's and a square tube's
         _sheet(p, 3, 5, 26, 22)
@@ -1550,7 +1566,7 @@ BUILTIN_NAMES = (
     "detail_view", "dim", "dimension", "dir_flipped", "dir_normal", "draft", "drawing", "dxf", "ellipse",
     "ellipse_arc", "enclose", "end_cap", "error", "explode", "explode_part", "export", "extrude", "fill", "fillet",
     "finish_sketch", "fit", "fix", "flat", "flat_dxf", "folder", "frame", "frame_trim", "gusset", "helix",
-    "hexagon", "history", "hole", "cut_list", "cut_list_table", "tag_profile", "profile_library",
+    "hexagon", "history", "hole", "cut_list", "cut_list_table", "tag_profile", "profile_library", "stdparts_library",
     "import", "insert", "insert_dxf", "insert_image", "instance", "interference", "iso", "iso_view", "line",
     "line_mid", "linear_pattern", "loft", "m_ball", "m_cylindrical", "m_fastened", "m_planar", "m_revolute",
     "m_slider", "mate", "mate_connector", "measure", "measure_value", "mirror", "move", "move_face", "nest",

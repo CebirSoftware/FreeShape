@@ -3,6 +3,49 @@
 
 ## Unreleased
 
+- **The library windows can be translated** — the Profile library and Standard parts library windows' text, and
+  the built-in standard parts families' names, are in the language files now, waiting for their translations.
+- **Standard parts library window** — the Insert panel's *Library…* (or the assembly toolbar's button) opens the
+  families of standard parts to look through and change, as the Profile library does for sections: a family's
+  name, standard, how its parts are named, its colour, the lengths it comes in and its size table, with each size's
+  own range of lengths. A picture shows the part of the row you are on. Duplicate starts a family of your own from
+  one here; a built-in family you change, and any you add, go to your own `stdparts.json` when you Save, and
+  Restore puts a built-in one back. Save makes every size of the families you changed first and says which one
+  can't be made (a key shorter than it is wide, a set screw too short for its socket). Families come in and go out
+  as library files (JSON), size tables as spreadsheets (CSV, with the length ranges); an open Insert panel offers
+  what is saved straight away, and parts already inserted keep their size.
+- **Hex head bolts (ISO 4014)** — the Standard parts list has the bolt threaded only near its tip beside the fully
+  threaded hex head screw (ISO 4017), M3 to M20, each size in the lengths the standard gives it (M20 up to 200 mm).
+  The thread runs the standard's length b from the tip (2d + 6 up to 125 mm, 2d + 12 up to 200 mm) and is a face of
+  its own, so where it ends shows on the shank. Like the other screws, it slides out along its axis in an exploded
+  view.
+- **Standard parts library of your own** — the sizes of the assembly's standard parts are a library file now,
+  `freeshape/assets/stdparts.json`, in the form of the profile library's, and you can have one of your own:
+  `stdparts.json` in FreeShape's data folder. A family is one kind of part — socket head, countersunk, hex head
+  screw or bolt, hex nut, washer, pin, bearing or insert — with a table of sizes, the lengths it comes in and how
+  a part of it is named; a family of yours with the id of a built-in one takes its place, any other (inch sizes,
+  a maker's range) is added to the Insert panel's list. The file is read again whenever it changes, and the panel
+  says so if it can't be used. A family can carry its name in other languages, as profile families do. A part
+  inserted keeps its own copy of its size, so an assembly stays as it is when the library changes or is opened
+  where the library isn't; parts inserted before keep being made from the library.
+- **Cross recess and hexalobular socket screws** — the Standard parts list has pan head (ISO 7045) and countersunk
+  (ISO 7046-1) screws with a cross recess and cheese head screws with a hexalobular socket (ISO 14580), M3 to M10,
+  from the standards' tables. The recesses are drawn simply: the cross as two slots narrowing to a point at the
+  standard's penetration depth, the hexalobular socket as a six-pointed star its points and lobes across. Like the
+  other screws, they slide out head first in an exploded view.
+- **Retaining rings, keys and split pins** — the Standard parts list has retaining rings for shafts (DIN 471,
+  10 to 40 mm) and for bores (DIN 472, 10 to 52 mm), parallel keys with round ends (DIN 6885 A, 2×2 to 10×8, each
+  in its range of lengths) and split pins (ISO 1234, 1 to 8 mm). A ring is named as the standard designates it
+  (DIN 471 20 × 1.2) and drawn flat and as wide all round, with its two lugs and their holes; a split pin's eye is
+  a loop of square wire and its legs are as long as each other.
+- **More standard parts** — the Standard parts list has 15 families more, each from its standard's table, M3 to
+  M20 where the standard goes that far: button head socket screws (ISO 7380); hexagon socket set screws with a flat
+  (ISO 4026), cone (ISO 4027) or cup point (ISO 4029); threaded rod (DIN 975); thin nuts (ISO 4035), nylon insert
+  lock nuts (DIN 985), flange nuts (ISO 4161), domed cap nuts (DIN 1587) and square nuts (DIN 557); small and large
+  series washers (ISO 7092, ISO 7093) and split spring washers (DIN 127 B); parallel pins (ISO 2338) and slotted
+  spring pins (ISO 8752). Some are drawn simpler than they are: the spring washer flat, the nut's nylon collar a
+  plain cylinder, the thread of the rod and screws not at all. A set screw's socket is as deep as the standard has
+  it for its length, and set screws slide out socket first in an exploded view.
 - **Profile library of your own** — the Frame tool's standard sections are a library file now, and you can have
   one of your own: `profiles.json` in FreeShape's data folder, in the form of the built-in one
   (`freeshape/assets/profiles.json`). A family is a parametric sketch with a table of named sizes; a family of
